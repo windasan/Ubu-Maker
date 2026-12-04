@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /ubu-maker
+Disallow: /api/
+Disallow: /maker.html
+Disallow: /offline.html
+Sitemap: https://ubu.team/sitemap.xml

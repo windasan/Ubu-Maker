@@ -1,0 +1,170 @@
+{
+  "2026-11-09": {
+    "id": "capacity",
+    "title": "Elevate",
+    "author": "Robert Glazer",
+    "category": "Pengembangan diri",
+    "source": "https://www.f15library.com/books/elevate-2",
+    "focus": "Empat kapasitas; mulai dari satu kebiasaan kecil.",
+    "minutes": 12,
+    "application": "Praktik UVI: pilih satu prioritas belajar, satu kebiasaan menjaga energi, dan satu bentuk dukungan untuk rekan. Catat satu tindakan kecil yang realistis dilakukan hari ini.",
+    "questions": [
+      {
+        "prompt": "Empat kapasitas dalam bacaan adalah…",
+        "options": [
+          "Kecepatan, jabatan, gaji, popularitas",
+          "Spiritual, intelektual, fisik, emosional",
+          "Penjualan, biaya, stok, promosi"
+        ],
+        "correct": 1,
+        "explanation": "Keempat kapasitas saling mendukung pertumbuhan."
+      },
+      {
+        "prompt": "Contoh peningkatan kapasitas intelektual di UVI?",
+        "options": [
+          "Belajar membaca laporan lalu mencoba memakainya",
+          "Menambah jam kerja tanpa evaluasi",
+          "Menghindari pertanyaan baru"
+        ],
+        "correct": 0,
+        "explanation": "Belajar dan menerapkan pengetahuan membangun kapasitas."
+      },
+      {
+        "prompt": "Langkah awal paling realistis?",
+        "options": [
+          "Mengubah semua kebiasaan sekaligus",
+          "Menunggu motivasi sempurna",
+          "Satu kebiasaan kecil yang dilakukan konsisten"
+        ],
+        "correct": 2,
+        "explanation": "Mulai kecil dan berkelanjutan."
+      }
+    ]
+  },
+  "2026-11-16": {
+    "id": "atomic-habits",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "category": "Pengembangan diri",
+    "minutes": 10,
+    "source": "https://www.f15library.com/books/atomic-habits",
+    "focus": "Mulai dari kebiasaan kecil. Tempelkan tindakan baru pada rutinitas yang sudah berjalan dan permudah langkah pertamanya.",
+    "application": "Setelah mengunci kamar, langsung centang pemeriksaan terakhir pada daftar kerja.",
+    "questions": [
+      {
+        "prompt": "Bagaimana membuat kebiasaan baru mudah dimulai?",
+        "options": [
+          "Mulai dengan tindakan kecil",
+          "Tunggu motivasi tinggi",
+          "Tambah banyak target"
+        ],
+        "correct": 0,
+        "explanation": "Mulai dengan tindakan kecil."
+      },
+      {
+        "prompt": "Apa contoh mengaitkan kebiasaan?",
+        "options": [
+          "Ganti jadwal setiap hari",
+          "Setelah briefing, tulis satu prioritas",
+          "Tunda sampai akhir bulan"
+        ],
+        "correct": 1,
+        "explanation": "Setelah briefing, tulis satu prioritas."
+      },
+      {
+        "prompt": "Apa yang mendukung konsistensi?",
+        "options": [
+          "Sembunyikan pengingat",
+          "Ukur hasil setahun sekali",
+          "Letakkan daftar periksa dekat alat kerja"
+        ],
+        "correct": 2,
+        "explanation": "Letakkan daftar periksa dekat alat kerja."
+      }
+    ]
+  },
+  "2026-11-23": {
+    "id": "thanks-for-the-feedback",
+    "title": "Thanks for the Feedback",
+    "author": "Douglas Stone & Sheila Heen",
+    "category": "Pengembangan diri",
+    "minutes": 10,
+    "source": "https://www.f15library.com/books/thanks-for-the-feedback",
+    "focus": "Saat menerima masukan, minta contoh konkret. Pisahkan isi masukan dari reaksi pertama, lalu pilih satu perubahan untuk dicoba.",
+    "application": "Jika tamu menyebut check-in membingungkan, tanyakan langkah mana yang kurang jelas dan uji petunjuk baru.",
+    "questions": [
+      {
+        "prompt": "Masukan terasa terlalu umum. Apa langkah pertama?",
+        "options": [
+          "Minta contoh spesifik",
+          "Tebak maksudnya",
+          "Abaikan"
+        ],
+        "correct": 0,
+        "explanation": "Minta contoh spesifik."
+      },
+      {
+        "prompt": "Bagaimana mengolah kritik yang mengejutkan?",
+        "options": [
+          "Langsung membela diri",
+          "Pahami isinya setelah menenangkan diri",
+          "Nilai pribadi pemberi kritik"
+        ],
+        "correct": 1,
+        "explanation": "Pahami isinya setelah menenangkan diri."
+      },
+      {
+        "prompt": "Bagaimana menguji manfaat masukan?",
+        "options": [
+          "Simpan tanpa tindakan",
+          "Terapkan semuanya sekaligus",
+          "Coba satu perubahan dan amati hasilnya"
+        ],
+        "correct": 2,
+        "explanation": "Coba satu perubahan dan amati hasilnya."
+      }
+    ]
+  },
+  "2026-11-30": {
+    "id": "extreme-ownership",
+    "title": "Extreme Ownership",
+    "author": "Jocko Willink & Leif Babin",
+    "category": "Pengembangan diri",
+    "minutes": 10,
+    "source": "https://www.f15library.com/books/extreme-ownership",
+    "focus": "Ambil tanggung jawab atas bagian yang bisa kamu pengaruhi. Jelaskan prioritas dan pastikan semua orang memahami perannya.",
+    "application": "Saat perbaikan tertunda, sepakati siapa yang menindaklanjuti, tenggatnya, dan cara memeriksa hasilnya.",
+    "questions": [
+      {
+        "prompt": "Saat pekerjaan tertunda, apa langkah pertama?",
+        "options": [
+          "Periksa apa yang bisa kita perbaiki",
+          "Cari siapa yang salah",
+          "Tunggu keluhan"
+        ],
+        "correct": 0,
+        "explanation": "Periksa apa yang bisa kita perbaiki."
+      },
+      {
+        "prompt": "Apa yang membuat prioritas jelas?",
+        "options": [
+          "Anggap semua sama mendesak",
+          "Sepakati tugas terpenting dan penanggung jawab",
+          "Hindari keputusan"
+        ],
+        "correct": 1,
+        "explanation": "Sepakati tugas terpenting dan penanggung jawab."
+      },
+      {
+        "prompt": "Bagaimana menutup tindak lanjut?",
+        "options": [
+          "Cukup kirim instruksi",
+          "Tunggu pergantian shift",
+          "Periksa hasil dan kabari tim"
+        ],
+        "correct": 2,
+        "explanation": "Periksa hasil dan kabari tim."
+      }
+    ]
+  }
+}

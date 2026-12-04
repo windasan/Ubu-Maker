@@ -1,0 +1,573 @@
+{
+  "bank": [
+    {
+      "id": 1,
+      "group": "F",
+      "slide": 19,
+      "prompt": "Berapa pendapatan yang berhasil dibukukan UVI dan Buruj pada Oktober?",
+      "options": [
+        "Rp544,19 juta",
+        "Rp625,37 juta",
+        "Rp709,42 juta",
+        "Rp381,17 juta"
+      ],
+      "key": 0
+    },
+    {
+      "id": 2,
+      "group": "F",
+      "slide": 24,
+      "prompt": "Untuk merencanakan arus kas berikutnya, berapa saldo utang operasional villa pada laporan Oktober?",
+      "options": [
+        "Rp80,84 juta",
+        "Rp17,26 juta",
+        "Rp60,54 juta",
+        "Rp59,70 juta"
+      ],
+      "key": 0
+    },
+    {
+      "id": 3,
+      "group": "F",
+      "slide": 25,
+      "prompt": "Jika tim ingin mengembangkan layanan tambahan yang paling diminati berdasarkan pendapatannya, layanan mana yang menempati urutan pertama pada Oktober?",
+      "options": [
+        "BBQ",
+        "Bath bomb",
+        "Dekorasi",
+        "Jeep"
+      ],
+      "key": 0
+    },
+    {
+      "id": 4,
+      "group": "F",
+      "slide": 26,
+      "prompt": "Saat mencocokkan laporan pengembalian dana Oktober, villa mana yang tercatat untuk transaksi Rp6,48 juta?",
+      "options": [
+        "Donolayan",
+        "Harmonie",
+        "Prambanan",
+        "Alston"
+      ],
+      "key": 1
+    },
+    {
+      "id": 5,
+      "group": "F",
+      "slide": 30,
+      "prompt": "Berapa laba pengelolaan (profit management) yang tercatat pada Oktober?",
+      "options": [
+        "Rp6,94 juta",
+        "Rp25,50 juta",
+        "Rp80,84 juta",
+        "Rp17,26 juta"
+      ],
+      "key": 3
+    },
+    {
+      "id": 6,
+      "group": "S",
+      "slide": 46,
+      "prompt": "Berapa pesan masuk yang dihasilkan kampanye messaging pada Oktober?",
+      "options": [
+        "2.007",
+        "3.558",
+        "570",
+        "891"
+      ],
+      "key": 1
+    },
+    {
+      "id": 7,
+      "group": "S",
+      "slide": 49,
+      "prompt": "Tim ingin mempelajari kampanye yang menghasilkan 891 percakapan pada Oktober. Kampanye mana yang bisa dijadikan contoh?",
+      "options": [
+        "Ubu Villa Amarta",
+        "Ubu Villa Nara",
+        "Holiday – Catalog",
+        "Awareness Jogja"
+      ],
+      "key": 2
+    },
+    {
+      "id": 8,
+      "group": "S",
+      "slide": 61,
+      "prompt": "Berapa tamu yang kembali memesan pada Oktober?",
+      "options": [
+        "19",
+        "26",
+        "13",
+        "12"
+      ],
+      "key": 0
+    },
+    {
+      "id": 9,
+      "group": "S",
+      "slide": 68,
+      "prompt": "Dari setiap Rp100 pendapatan aktual Oktober, berapa persen yang berasal dari OTA?",
+      "options": [
+        "58,30%",
+        "47,64%",
+        "38,71%",
+        "53,87%"
+      ],
+      "key": 1
+    },
+    {
+      "id": 10,
+      "group": "S",
+      "slide": 69,
+      "prompt": "Menurut laporan Booking Channels, channel mana yang menyumbang closing terbanyak pada Oktober?",
+      "options": [
+        "Airbnb",
+        "Traveloka",
+        "Tiket.com",
+        "Agoda"
+      ],
+      "key": 2
+    },
+    {
+      "id": 11,
+      "group": "S",
+      "slide": 58,
+      "prompt": "Menurut slide 58 (Sales Forecast), dari 496 malam booking Oktober, berapa malam yang berasal dari OTA?",
+      "options": [
+        "518",
+        "252",
+        "498",
+        "388"
+      ],
+      "key": 1
+    },
+    {
+      "id": 12,
+      "group": "O",
+      "slide": 103,
+      "prompt": "Properti mana yang sedang disiapkan tim untuk menyambut tamu menginap sekaligus acara?",
+      "options": [
+        "Jiwana",
+        "Arcadia",
+        "Amarta",
+        "Nara"
+      ],
+      "key": 0
+    },
+    {
+      "id": 13,
+      "group": "O",
+      "slide": 115,
+      "prompt": "Berapa persen jadwal pemanasan genset yang terlaksana pada Oktober?",
+      "options": [
+        "89,47%",
+        "95,12%",
+        "83,33%",
+        "100%"
+      ],
+      "key": 0
+    },
+    {
+      "id": 14,
+      "group": "O",
+      "slide": 116,
+      "prompt": "Berapa villa yang mendapat perawatan fasilitas pada Oktober?",
+      "options": [
+        "19",
+        "8",
+        "14",
+        "11"
+      ],
+      "key": 3
+    },
+    {
+      "id": 15,
+      "group": "O",
+      "slide": 116,
+      "prompt": "Menurut rencana perbaikan November, villa mana yang akan mendapat sumur bor?",
+      "options": [
+        "Pulowatu",
+        "Donolayan",
+        "Nara",
+        "Alston"
+      ],
+      "key": 1
+    },
+    {
+      "id": 16,
+      "group": "O",
+      "slide": 120,
+      "prompt": "Sebelum membeli barang baru, langkah apa yang diprioritaskan tim Purchasing?",
+      "options": [
+        "Mengganti seluruh stok lama",
+        "Menunggu akhir tahun",
+        "Memaksimalkan stok yang tersedia",
+        "Memesan tanpa cek gudang"
+      ],
+      "key": 2
+    },
+    {
+      "id": 17,
+      "group": "O",
+      "slide": 127,
+      "prompt": "Properti mana yang masuk rencana pembelian batch kedua pada November?",
+      "options": [
+        "Wirokerten",
+        "Nara",
+        "Jiwana",
+        "Kiwakila"
+      ],
+      "key": 2
+    },
+    {
+      "id": 18,
+      "group": "H",
+      "slide": 129,
+      "prompt": "Berapa orang yang melamar menurut laporan rekrutmen Oktober?",
+      "options": [
+        "81",
+        "55",
+        "312",
+        "185"
+      ],
+      "key": 2
+    },
+    {
+      "id": 19,
+      "group": "H",
+      "slide": 129,
+      "prompt": "Platform apa yang mulai digunakan tim HR untuk payroll Oktober?",
+      "options": [
+        "Hotelmu",
+        "Talenta",
+        "Book&Link",
+        "SENTEC"
+      ],
+      "key": 1
+    },
+    {
+      "id": 20,
+      "group": "H",
+      "slide": 129,
+      "prompt": "Berapa kandidat Web Administrator yang mendapat tawaran kerja menurut laporan HR Oktober?",
+      "options": [
+        "5",
+        "3",
+        "2",
+        "4"
+      ],
+      "key": 2
+    },
+    {
+      "id": 21,
+      "group": "H",
+      "slide": 133,
+      "prompt": "Dari kandidat yang diundang wawancara, berapa persen yang hadir menurut laporan proses rekrutmen?",
+      "options": [
+        "53,8%",
+        "29,7%",
+        "58,3%",
+        "41,7%"
+      ],
+      "key": 2
+    },
+    {
+      "id": 22,
+      "group": "H",
+      "slide": 138,
+      "prompt": "Villa mana yang menerima Google Review terbanyak dalam rekap HR Oktober?",
+      "options": [
+        "Pulowatu",
+        "Nara",
+        "Alston",
+        "Amara"
+      ],
+      "key": 3
+    },
+    {
+      "id": 23,
+      "group": "WEB",
+      "prompt": "Persamaan utama konten kedua website adalah ...",
+      "options": [
+        "Keduanya hanya menyajikan lowongan kerja.",
+        "Keduanya menampilkan pilihan villa untuk menginap di Yogyakarta.",
+        "Keduanya hanya menjual tiket wisata.",
+        "Keduanya hanya memuat laporan internal."
+      ],
+      "key": 1
+    },
+    {
+      "id": 24,
+      "group": "WEB",
+      "prompt": "Perbedaan pengelompokan brand yang terlihat pada beranda adalah ...",
+      "options": [
+        "ubu.team menampilkan Ubu Villa dan Buruj Villa; ubuvilla.com menggunakan menu Our Ubu Villas.",
+        "ubu.team hanya menampilkan hotel; ubuvilla.com hanya menampilkan restoran.",
+        "Keduanya hanya menampilkan Buruj Villa.",
+        "ubuvilla.com menggunakan Ubu Maker sebagai menu utama villa."
+      ],
+      "key": 0
+    },
+    {
+      "id": 25,
+      "group": "WEB",
+      "prompt": "Kelompok layanan tambahan yang sama-sama ditampilkan adalah ...",
+      "options": [
+        "Tiket pesawat, visa, dan asuransi.",
+        "Laundry industri, katering kantor, dan gudang.",
+        "Fotografi, sewa mobil, dan paket BBQ.",
+        "Kursus bahasa, tiket konser, dan coworking."
+      ],
+      "key": 2
+    },
+    {
+      "id": 26,
+      "group": "WEB",
+      "prompt": "Perbedaan penyajian jalur reservasi yang terlihat adalah ...",
+      "options": [
+        "Keduanya hanya meminta tamu mengirim surat.",
+        "ubu.team menyatakan harga selalu final tanpa konfirmasi.",
+        "ubuvilla.com tidak menampilkan tombol reservasi.",
+        "ubu.team meminta konfirmasi tanggal/ketersediaan dengan tim; tombol Booking Now di ubuvilla.com mengarah ke Bookandlink."
+      ],
+      "key": 3
+    },
+    {
+      "id": 27,
+      "group": "WEB",
+      "prompt": "Bagaimana kedua website menyajikan peluang kerja sama pemilik properti?",
+      "options": [
+        "Hanya ubu.team yang menyebut pengelolaan properti.",
+        "Keduanya menawarkan kerja sama: ubu.team melalui Kerja Sama/Pengelolaan Properti; ubuvilla.com melalui Partnership/Join Our Ubu Villa Management.",
+        "Keduanya hanya menerima iklan kendaraan.",
+        "Hanya ubuvilla.com yang menyediakan informasi kerja sama."
+      ],
+      "key": 1
+    },
+    {
+      "id": 28,
+      "group": "WEB",
+      "prompt": "Pernyataan yang tepat tentang konten inspirasi perjalanan adalah ...",
+      "options": [
+        "Keduanya memuat akses blog; ubu.team juga menampilkan kartu artikel dan agenda Jogja di beranda.",
+        "Hanya ubuvilla.com yang memiliki akses blog.",
+        "ubu.team tidak menampilkan inspirasi perjalanan.",
+        "Kedua website hanya memuat berita olahraga."
+      ],
+      "key": 0
+    },
+    {
+      "id": 29,
+      "group": "WEB",
+      "prompt": "Informasi kontak apa yang sama pada kedua beranda?",
+      "options": [
+        "Keduanya menggunakan email HR sebagai kontak tamu.",
+        "Keduanya tidak mencantumkan email.",
+        "Email stay@ubuvilla.com dan nomor 082320003297 atau +6282320003297.",
+        "Keduanya hanya menyediakan alamat pos."
+      ],
+      "key": 2
+    },
+    {
+      "id": 30,
+      "group": "WEB",
+      "prompt": "Dari sisi otomasi alur kerja, perbedaan apa yang dapat diidentifikasi dari fitur ubu.team dan konten beranda ubuvilla.com yang ditinjau?",
+      "options": [
+        "Semua pembayaran dan reservasi di kedua website pasti selesai otomatis tanpa tim.",
+        "ubu.team menyediakan alur kuis dan laporan tim melalui Ubu Maker serta integrasi notifikasi email yang bergantung konfigurasi; beranda ubuvilla.com menonjolkan katalog, tautan booking, paket, dan kemitraan.",
+        "ubuvilla.com sama sekali tidak memiliki otomasi apa pun di backend.",
+        "Ubu Maker hanya memuat foto villa tanpa alur kerja."
+      ],
+      "key": 1
+    },
+    {
+      "id": 31,
+      "group": "WEB",
+      "prompt": "Apa perbedaan Ask Ubu di ubu.team dibanding konten beranda ubuvilla.com yang ditinjau?",
+      "options": [
+        "Ask Ubu otomatis menjamin harga dan mengonfirmasi semua reservasi.",
+        "Ask Ubu dapat membaca password dan data HR seluruh karyawan.",
+        "Keduanya terbukti memiliki chatbot AI yang sama hanya karena memuat kontak WhatsApp.",
+        "ubu.team menyediakan Ask Ubu sebagai AI concierge dengan opsi lanjut WhatsApp; pada beranda ubuvilla.com yang ditinjau tidak terlihat Ask Ubu. Harga dan reservasi tetap perlu dikonfirmasi ke tim."
+      ],
+      "key": 3
+    }
+  ],
+  "sets": {
+    "U01005": [
+      15,
+      18,
+      12,
+      19,
+      21,
+      17,
+      22
+    ],
+    "U01008": [
+      14,
+      12,
+      13,
+      3,
+      4,
+      1,
+      2
+    ],
+    "U01009": [
+      15,
+      12,
+      5,
+      3,
+      14,
+      11,
+      1
+    ],
+    "U01015": [
+      13,
+      1,
+      15,
+      18,
+      21,
+      3,
+      4
+    ],
+    "U01020": [
+      5,
+      22,
+      11,
+      20,
+      2,
+      6,
+      10
+    ],
+    "U01025": [
+      19,
+      22,
+      20,
+      1,
+      4,
+      5,
+      14
+    ],
+    "U01028": [
+      4,
+      18,
+      3,
+      9,
+      10,
+      20,
+      22
+    ],
+    "U01029": [
+      3,
+      12,
+      16,
+      20,
+      5,
+      2,
+      15
+    ],
+    "U01030": [
+      16,
+      22,
+      1,
+      21,
+      17,
+      4,
+      5
+    ],
+    "U01031": [
+      1,
+      8,
+      2,
+      19,
+      7,
+      3,
+      22
+    ],
+    "U01032": [
+      3,
+      7,
+      17,
+      5,
+      12,
+      4,
+      8
+    ],
+    "U01034": [
+      18,
+      16,
+      1,
+      4,
+      20,
+      13,
+      12
+    ],
+    "U01036": [
+      11,
+      1,
+      21,
+      19,
+      5,
+      2,
+      20
+    ],
+    "U01037": [
+      8,
+      7,
+      16,
+      11,
+      13,
+      14,
+      21
+    ],
+    "U01038": [
+      19,
+      22,
+      18,
+      17,
+      7,
+      20,
+      11
+    ],
+    "U01039": [
+      13,
+      5,
+      22,
+      1,
+      4,
+      18,
+      20
+    ],
+    "U01040": [
+      21,
+      16,
+      15,
+      1,
+      4,
+      5,
+      18
+    ],
+    "U01041": [
+      19,
+      12,
+      4,
+      3,
+      13,
+      16,
+      5
+    ],
+    "U01019": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "checked": "2026-10-16",
+  "listed": 24,
+  "configurations": {
+    "arcadia": [
+      6,
+      3,
+      2
+    ],
+    "balirejo": [
+      6,
+      3,
+      3
+    ],
+    "lemme": [
+      2,
+      1,
+      1
+    ],
+    "hnr-farm": [
+      2,
+      1,
+      1
+    ],
+    "little-haven": [
+      4,
+      2,
+      2
+    ],
+    "alston": [
+      4,
+      2,
+      2
+    ],
+    "pulowatu-3": [
+      6,
+      3,
+      3
+    ],
+    "padis": [
+      2,
+      1,
+      1
+    ],
+    "amarta": [
+      2,
+      1,
+      1
+    ],
+    "sujiva": [
+      2,
+      1,
+      1
+    ],
+    "pulowatu-1": [
+      2,
+      1,
+      1
+    ],
+    "pulowatu-2": [
+      8,
+      4,
+      4
+    ],
+    "dalem-jongke": [
+      18,
+      9,
+      9
+    ],
+    "gito-gati": [
+      8,
+      4,
+      5
+    ],
+    "amara": [
+      2,
+      1,
+      1
+    ],
+    "tropicola": [
+      6,
+      3,
+      4
+    ],
+    "coconut": [
+      2,
+      1,
+      1
+    ],
+    "nara": [
+      2,
+      1,
+      1
+    ],
+    "donolayan": [
+      8,
+      4,
+      4
+    ],
+    "blekik": [
+      4,
+      2,
+      2
+    ],
+    "california": [
+      4,
+      2,
+      2
+    ],
+    "ndalem-etnik": [
+      2,
+      1,
+      1
+    ],
+    "marrakech": [
+      4,
+      2,
+      2
+    ]
+  },
+  "metadata": {
+    "arcadia": [
+      "https://maps.app.goo.gl/PCuUxBSqYYMSXYxL6",
+      "Jl. C. Simanjuntak No.62, Terban, Gondokusuman, Yogyakarta",
+      200,
+      "ubu-villa-arcadia"
+    ],
+    "balirejo": [
+      "https://maps.app.goo.gl/3s8zvSPo6x7wiKWU8",
+      "Jl. Balirejo no.2, RT 021/007, Muja-Muju, Umbulharjo, Yogyakarta",
+      200,
+      "ubu-villa-balirejo"
+    ],
+    "lemme": [
+      "https://maps.app.goo.gl/53TfxsyUAzRWH29H9",
+      "Mantup, Baturetno, Banguntapan, Bantul, Yogyakarta 55197",
+      98,
+      "ubu-villa-lemme"
+    ],
+    "hnr-farm": [
+      "https://maps.app.goo.gl/HGNiFohXU1rPTAb3A",
+      "Kontingan, Sindumartani, Ngemplak, Sleman, Yogyakarta 55584",
+      null,
+      "ubu-villa-hnr-farm"
+    ],
+    "little-haven": [
+      "https://maps.app.goo.gl/HxeghsDiwc2PcRBLA",
+      "Jl. Kaliurang KM 19, RW.5, Gambiran, Pakembinangun, Pakem, Sleman, Yogyakarta 55582",
+      220,
+      "ubu-villa-little-haven"
+    ],
+    "pulowatu-3": [
+      "https://maps.app.goo.gl/E8XKCwPrCAen7P1v7",
+      "Jl. Turi Pulo Watu, Bunder, Purwobinangun, Pakem, Sleman, Yogyakarta 55551",
+      405,
+      "ubu-villa-pulowatu"
+    ]
+  },
+  "photos": {
+    "pulowatu-1": "https://ubuvilla.codeapps.xyz/upload/c_edit-11zon-1737435239.jpg",
+    "pulowatu-2": "https://ubuvilla.codeapps.xyz/upload/c_edit-2-11zon-2.jpg",
+    "pulowatu-3": "https://ubuvilla.codeapps.xyz/upload/c_edit-18-11zon-2.jpg",
+    "tropicola": "https://ubuvilla.codeapps.xyz/upload/c_copy-of-ubu04405.JPG"
+  },
+  "unreadable": [
+    "prambanan"
+  ],
+  "notListed": [
+    "jiwana",
+    "kinanthi",
+    "buruj-wirokerten",
+    "buruj-kiwakila"
+  ]
+}

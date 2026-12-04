@@ -1,0 +1,250 @@
+{
+  "capacity": [
+    {
+      "prompt": "Menjaga janji kepada tamu walau tidak ada yang mengawasi terutama melatih kapasitas apa?",
+      "options": [
+        "Spiritual, karena tindakan mengikuti nilai yang diyakini",
+        "Intelektual, karena janji perlu diingat",
+        "Fisik, karena janji disampaikan langsung"
+      ],
+      "correct": 0,
+      "explanation": "Spiritual, karena tindakan mengikuti nilai yang diyakini."
+    },
+    {
+      "prompt": "Rina mudah terpancing saat menerima komplain. Latihan mana paling sesuai untuk kapasitas emosional?",
+      "options": [
+        "Kenali reaksinya, lalu dengarkan kebutuhan tamu sebelum menjawab",
+        "Pelajari lebih banyak istilah reservasi",
+        "Tambah durasi latihan kebugaran"
+      ],
+      "correct": 0,
+      "explanation": "Kenali reaksinya, lalu dengarkan kebutuhan tamu sebelum menjawab."
+    },
+    {
+      "prompt": "Seorang staf sering kehilangan fokus di akhir shift. Langkah mana paling langsung mendukung kapasitas fisik?",
+      "options": [
+        "Atur istirahat dan pemulihan agar energi terjaga",
+        "Hafalkan kembali visi perusahaan",
+        "Ikuti kelas komunikasi tertulis"
+      ],
+      "correct": 0,
+      "explanation": "Atur istirahat dan pemulihan agar energi terjaga."
+    },
+    {
+      "prompt": "Setelah membaca teknik serah terima, bagaimana mengubah pengetahuan menjadi kemampuan?",
+      "options": [
+        "Uji teknik di satu shift lalu evaluasi hasilnya",
+        "Simpan tautan untuk laporan akhir bulan",
+        "Hitung jumlah halaman yang sudah dibaca"
+      ],
+      "correct": 0,
+      "explanation": "Uji teknik di satu shift lalu evaluasi hasilnya."
+    },
+    {
+      "prompt": "Seorang supervisor ingin menjadi pendengar yang lebih baik. Perubahan kecil mana paling mudah diamati?",
+      "options": [
+        "Rangkum ucapan rekan sebelum memberi tanggapan",
+        "Tetapkan target umum menjadi lebih sabar",
+        "Tambah jumlah rapat mingguan"
+      ],
+      "correct": 0,
+      "explanation": "Rangkum ucapan rekan sebelum memberi tanggapan."
+    },
+    {
+      "prompt": "Targetnya meningkatkan kapasitas intelektual tim. Bukti perkembangan mana paling relevan?",
+      "options": [
+        "Tim mampu menjelaskan dan memakai cara baru pada masalah nyata",
+        "Tim mengumpulkan banyak judul buku",
+        "Tim memperpanjang waktu briefing"
+      ],
+      "correct": 0,
+      "explanation": "Tim mampu menjelaskan dan memakai cara baru pada masalah nyata."
+    }
+  ],
+  "atomic-habits": [
+    {
+      "prompt": "Mengapa menyiapkan perlengkapan sebelum shift membantu kebiasaan baru?",
+      "options": [
+        "Mengurangi usaha untuk memulai tindakan",
+        "Membuat hadiah akhir lebih besar",
+        "Menghapus kebutuhan untuk mengulang"
+      ],
+      "correct": 0,
+      "explanation": "Mengurangi usaha untuk memulai tindakan."
+    },
+    {
+      "prompt": "Pengingat yang paling jelas untuk kebiasaan memeriksa kunci adalah…",
+      "options": [
+        "Saat menyimpan kunci di laci, langsung centang daftar",
+        "Saat ada waktu, periksa lagi",
+        "Saat target bulanan tercapai, cek kunci"
+      ],
+      "correct": 0,
+      "explanation": "Saat menyimpan kunci di laci, langsung centang daftar."
+    },
+    {
+      "prompt": "Target awal rutin merapikan gudang terasa terlalu berat. Mana versi terkecil yang tetap searah?",
+      "options": [
+        "Kembalikan satu alat ke tempat berlabel setelah dipakai",
+        "Susun ulang seluruh gudang pada hari pertama",
+        "Tunggu jadwal inspeksi besar"
+      ],
+      "correct": 0,
+      "explanation": "Kembalikan satu alat ke tempat berlabel setelah dipakai."
+    },
+    {
+      "prompt": "Catatan tindak lanjut sering terlupa karena formulir jauh dari meja. Apa perubahan pertama?",
+      "options": [
+        "Sediakan formulir di tempat serah terima",
+        "Perpanjang formulir agar lebih lengkap",
+        "Tambah target mingguan tanpa mengubah lokasi"
+      ],
+      "correct": 0,
+      "explanation": "Sediakan formulir di tempat serah terima."
+    },
+    {
+      "prompt": "Mana ukuran yang paling sesuai untuk memantau konsistensi kebiasaan baru?",
+      "options": [
+        "Jumlah shift ketika tindakan kecil benar-benar dilakukan",
+        "Jumlah rencana yang ditulis sebelum mulai",
+        "Jumlah orang yang pernah mendengar idenya"
+      ],
+      "correct": 0,
+      "explanation": "Jumlah shift ketika tindakan kecil benar-benar dilakukan."
+    },
+    {
+      "prompt": "Sesudah briefing, tim selalu kembali ke meja masing-masing. Bagaimana memasang kebiasaan baru pada rutinitas ini?",
+      "options": [
+        "Begitu duduk kembali, tulis satu tugas prioritas",
+        "Tulis prioritas saat inspirasi datang",
+        "Tunggu penilaian akhir bulan untuk mulai"
+      ],
+      "correct": 0,
+      "explanation": "Begitu duduk kembali, tulis satu tugas prioritas."
+    }
+  ],
+  "thanks-for-the-feedback": [
+    {
+      "prompt": "Seorang tamu berkata layanan terasa lambat. Pertanyaan mana paling membantu?",
+      "options": [
+        "Di tahap mana Bapak atau Ibu paling lama menunggu?",
+        "Apakah semua staf kami lambat?",
+        "Apakah ulasannya bisa diganti dahulu?"
+      ],
+      "correct": 0,
+      "explanation": "Di tahap mana Bapak atau Ibu paling lama menunggu?."
+    },
+    {
+      "prompt": "Masukan datang dari rekan yang pernah berselisih denganmu. Apa yang perlu diperiksa lebih dulu?",
+      "options": [
+        "Contoh perilaku dan dampak yang ia lihat",
+        "Seberapa akrab hubungan kalian",
+        "Berapa lama ia bekerja dibanding dirimu"
+      ],
+      "correct": 0,
+      "explanation": "Contoh perilaku dan dampak yang ia lihat."
+    },
+    {
+      "prompt": "Setelah mendapat masukan tentang pesan reservasi, percobaan apa yang paling terarah?",
+      "options": [
+        "Ubah satu petunjuk yang membingungkan lalu cek pertanyaan tamu berikutnya",
+        "Ganti semua template sekaligus",
+        "Hitung berapa banyak pesan yang sudah dikirim"
+      ],
+      "correct": 0,
+      "explanation": "Ubah satu petunjuk yang membingungkan lalu cek pertanyaan tamu berikutnya."
+    },
+    {
+      "prompt": "Seorang rekan menyebut briefing kurang jelas. Bagaimana memastikan kamu menangkap maksudnya?",
+      "options": [
+        "Rangkum pemahamanmu dan minta ia mengoreksi",
+        "Jelaskan panjang lebar alasan format lama",
+        "Langsung serahkan briefing kepada orang lain"
+      ],
+      "correct": 0,
+      "explanation": "Rangkum pemahamanmu dan minta ia mengoreksi."
+    },
+    {
+      "prompt": "Saat kritik memicu emosi kuat, tindakan pertama yang paling membantu belajar adalah…",
+      "options": [
+        "Ambil jeda singkat lalu tanyakan contoh konkretnya",
+        "Buat perubahan besar sebelum membahas detail",
+        "Bandingkan kritik itu dengan kekurangan pemberi masukan"
+      ],
+      "correct": 0,
+      "explanation": "Ambil jeda singkat lalu tanyakan contoh konkretnya."
+    },
+    {
+      "prompt": "Perubahan petunjuk check-in sudah diuji sepekan. Bagaimana menilai tindak lanjutnya?",
+      "options": [
+        "Periksa apakah tamu masih bingung pada langkah yang sama",
+        "Periksa apakah dokumen petunjuk menjadi lebih panjang",
+        "Hitung jumlah staf yang menerima salinan"
+      ],
+      "correct": 0,
+      "explanation": "Periksa apakah tamu masih bingung pada langkah yang sama."
+    }
+  ],
+  "extreme-ownership": [
+    {
+      "prompt": "Tim menghadapi dua masalah sekaligus. Apa yang membantu tim segera bertindak?",
+      "options": [
+        "Tetapkan prioritas pertama dan sampaikan alasannya",
+        "Buka kedua tugas tanpa penanggung jawab",
+        "Tunggu sampai seluruh informasi lengkap"
+      ],
+      "correct": 0,
+      "explanation": "Tetapkan prioritas pertama dan sampaikan alasannya."
+    },
+    {
+      "prompt": "Apa tanda bahwa tanggung jawab dalam serah terima sudah jelas?",
+      "options": [
+        "Penerima dapat menyebut tugasnya, tenggat, dan cara melapor",
+        "Semua orang telah menerima pesan grup",
+        "Daftar pekerjaan sudah panjang dan terperinci"
+      ],
+      "correct": 0,
+      "explanation": "Penerima dapat menyebut tugasnya, tenggat, dan cara melapor."
+    },
+    {
+      "prompt": "Vendor belum menyelesaikan perbaikan. Langkah mana berada dalam kendali tim villa?",
+      "options": [
+        "Tentukan siapa yang menghubungi vendor dan kapan memberi kabar kepada tamu",
+        "Janji perbaikan pasti selesai tanpa konfirmasi",
+        "Tunggu vendor menjelaskan sendiri kepada tamu"
+      ],
+      "correct": 0,
+      "explanation": "Tentukan siapa yang menghubungi vendor dan kapan memberi kabar kepada tamu."
+    },
+    {
+      "prompt": "Instruksi sulit dijalankan karena staf memahaminya secara berbeda. Apa langkah leader?",
+      "options": [
+        "Sederhanakan instruksi dan minta tim menjelaskan kembali",
+        "Kirim ulang pesan yang sama tanpa diskusi",
+        "Tanyakan siapa yang pertama salah memahami"
+      ],
+      "correct": 0,
+      "explanation": "Sederhanakan instruksi dan minta tim menjelaskan kembali."
+    },
+    {
+      "prompt": "Setelah masalah kamar selesai, bagaimana menutup tanggung jawab terhadap tamu?",
+      "options": [
+        "Verifikasi kondisi kamar dan sampaikan hasil kepada tamu",
+        "Tandai selesai segera setelah teknisi ditugaskan",
+        "Biarkan shift berikutnya mencari tahu"
+      ],
+      "correct": 0,
+      "explanation": "Verifikasi kondisi kamar dan sampaikan hasil kepada tamu."
+    },
+    {
+      "prompt": "Saat mengevaluasi kegagalan koordinasi, pertanyaan mana paling mendorong perbaikan?",
+      "options": [
+        "Bagian mana dari arahan dan tindak lanjut kita yang bisa diperjelas?",
+        "Siapa yang terakhir membaca pesan?",
+        "Siapa yang paling banyak menerima keluhan?"
+      ],
+      "correct": 0,
+      "explanation": "Bagian mana dari arahan dan tindak lanjut kita yang bisa diperjelas?."
+    }
+  ]
+}

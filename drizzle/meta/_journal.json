@@ -1,0 +1,62 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1792130915882,
+      "tag": "0000_strange_wong",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1792159791545,
+      "tag": "0001_clammy_morbius",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1792203949518,
+      "tag": "0002_eminent_captain_cross",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1792377303611,
+      "tag": "0003_outstanding_salo",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1794366052588,
+      "tag": "0004_calm_bug",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1794374713897,
+      "tag": "0005_hr_roster_platform_audits",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1794565800000,
+      "tag": "0006_archive_duplicate_villa_record",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1794826800000,
+      "tag": "0007_employment_status",
+      "breakpoints": true
+    }
+  ]
+}

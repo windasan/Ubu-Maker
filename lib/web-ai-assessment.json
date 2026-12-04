@@ -1,0 +1,16 @@
+{
+  "title": "Tes Web Developer dan Digital Improvement",
+  "intro": "Alokasi waktu 75–90 menit. Gunakan AI generatif untuk membantu membuat prototipe. Kerjakan di lingkungan pribadi atau sandbox dengan data dummy. Jawaban dinilai oleh reviewer manusia.",
+  "sections": [
+    {"id":"diagnosis","title":"Pahami cara kerja Ubu Villa","points":20,"prompt":"Dari pengalaman magang atau audit, jelaskan dua proses yang Anda pahami di ubu.team atau ubuvilla.com. Siapa pengguna tiap proses, apa langkahnya sekarang, dan di mana kendalanya? Berikan observasi konkret dan tandai asumsi yang masih perlu dikonfirmasi."},
+    {"id":"priorities","title":"Pilih prioritas digitalisasi","points":20,"prompt":"Ajukan tiga perbaikan. Urutkan menurut dampak, usaha, dan ketergantungan. Pilih satu untuk pilot dua minggu, tentukan PIC yang perlu diajak, serta satu indikator keberhasilan dengan cara mengukur kondisi awal dan hasil pilot."},
+    {"id":"prototype","title":"Buat satu prototipe dengan AI","points":30,"prompt":"Pilih satu alur kecil, misalnya checklist serah terima vila atau pencatatan laporan harian. Buat satu halaman responsif dengan data dummy, validasi input dan umpan balik yang jelas. Sertakan satu tautan demo atau kode yang dapat dibuka reviewer, petunjuk menjalankan, alat AI dan dua prompt yang dipakai. Jelaskan satu hasil AI yang Anda koreksi dan alasannya."},
+    {"id":"qa","title":"Uji dan siapkan rilis","points":20,"prompt":"Catat hasil nyata dan hasil yang diharapkan pada empat skenario: alur normal di HP, input kosong/salah, klik kirim dua kali, dan akses peran berbeda. Jika prototipe belum memiliki login, jelaskan pengujian akses di staging. Jelaskan apa yang perlu di-review sebelum rilis, cara memantau dampak, serta kapan dan bagaimana rollback."},
+    {"id":"firstMonth","title":"Rencana 30 hari dan handover","points":10,"prompt":"Apa yang Anda kerjakan dalam 30 hari pertama? Sebutkan satu hasil mingguan, dukungan atau akses yang diperlukan, dan cara menyerahkan dokumentasi serta melatih pengguna Office, Tuan Rumah, atau Intern yang terdampak."}
+  ],
+  "work": [
+    {"id":"compensation","title":"Ekspektasi remunerasi","prompt":"Tulis rentang Rp per bulan yang diharapkan (gross atau net), komponen atau benefit yang penting, dan bagian yang masih fleksibel."},
+    {"id":"availability","title":"Ketersediaan dan pola kerja","prompt":"Tulis tanggal mulai, jam kerja per minggu, preferensi onsite/hybrid/remote serta ketersediaan onsite di Yogyakarta dan untuk perbaikan mendesak."},
+    {"id":"support","title":"Ekspektasi peran dan dukungan","prompt":"Jelaskan preferensi bentuk kerja, pembagian fokus pengembangan web dan perbaikan proses, serta dukungan yang Anda perlukan seperti mentor, akun staging, atau lisensi AI."}
+  ]
+}

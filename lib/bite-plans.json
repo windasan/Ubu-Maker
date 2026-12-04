@@ -1,0 +1,1479 @@
+{
+  "2026-11-16": {
+    "week": "2026-11-16",
+    "startDate": "2026-11-16",
+    "title": "Mengelola diri dan shift",
+    "lessons": [
+      {
+        "id": "bite-0",
+        "title": "College Success · Prioritas",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/college-success",
+        "focus": "Prioritas. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pengembangan diri",
+        "application": "Dua tugas jatuh tempo bersamaan. Urutkan menurut tenggat dan dampak. Ukur hasilnya melalui indikator berikut: waktu tersedia sebelum tenggat. Langkah berikutnya: negosiasikan ulang satu tenggat.",
+        "questions": [
+          {
+            "prompt": "Dua tugas jatuh tempo bersamaan. Apa langkah pertama yang tepat?",
+            "options": [
+              "Urutkan menurut tenggat dan dampak",
+              "Catat permintaan, PIC dan status",
+              "Koordinasikan inspeksi sebelum serah kunci"
+            ],
+            "correct": 0,
+            "explanation": "Urutkan menurut tenggat dan dampak."
+          },
+          {
+            "prompt": "Dua tugas jatuh tempo bersamaan. Bukti apa yang paling relevan?",
+            "options": [
+              "Jumlah kamar lulus inspeksi pertama",
+              "Waktu tersedia sebelum tenggat",
+              "Konfirmasi pengantaran ke kamar"
+            ],
+            "correct": 1,
+            "explanation": "Waktu tersedia sebelum tenggat."
+          },
+          {
+            "prompt": "Dua tugas jatuh tempo bersamaan. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Tutup catatan sesudah dikonfirmasi",
+              "Perbaiki urutan pembersihan",
+              "Negosiasikan ulang satu tenggat"
+            ],
+            "correct": 2,
+            "explanation": "Negosiasikan ulang satu tenggat."
+          }
+        ]
+      },
+      {
+        "id": "bite-1",
+        "title": "Principles of Management · Delegasi",
+        "author": "OpenStax",
+        "source": "https://openstax.org/books/principles-management/pages/1-introduction",
+        "focus": "Delegasi. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Manajemen",
+        "application": "Pemeriksaan kamar sering terlewat. Tunjuk pemeriksa dan batas waktu. Ukur hasilnya melalui indikator berikut: kamar yang siap saat tamu tiba. Langkah berikutnya: tinjau hasil bersama pemeriksa.",
+        "questions": [
+          {
+            "prompt": "Pemeriksaan kamar sering terlewat. Apa langkah pertama yang tepat?",
+            "options": [
+              "Jelaskan akses kolam pada listing",
+              "Tunjuk pemeriksa dan batas waktu",
+              "Tampilkan fasilitas memasak yang tersedia"
+            ],
+            "correct": 1,
+            "explanation": "Tunjuk pemeriksa dan batas waktu."
+          },
+          {
+            "prompt": "Pemeriksaan kamar sering terlewat. Bukti apa yang paling relevan?",
+            "options": [
+              "Pertanyaan keluarga yang berubah menjadi reservasi",
+              "Jumlah pertanyaan tentang privasi kolam",
+              "Kamar yang siap saat tamu tiba"
+            ],
+            "correct": 2,
+            "explanation": "Kamar yang siap saat tamu tiba."
+          },
+          {
+            "prompt": "Pemeriksaan kamar sering terlewat. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Tinjau hasil bersama pemeriksa",
+              "Uji foto dapur pada halaman villa",
+              "Periksa kembali keterangan foto"
+            ],
+            "correct": 0,
+            "explanation": "Tinjau hasil bersama pemeriksa."
+          }
+        ]
+      },
+      {
+        "id": "bite-2",
+        "title": "Introduction to Tourism and Hospitality in BC · Serah terima",
+        "author": "BCcampus",
+        "source": "https://opentextbc.ca/introtourism2e/chapter/operations/",
+        "focus": "Serah terima. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Operasi villa",
+        "application": "Permintaan bantal hilang saat pergantian shift. Catat permintaan, PIC dan status. Ukur hasilnya melalui indikator berikut: konfirmasi pengantaran ke kamar. Langkah berikutnya: tutup catatan sesudah dikonfirmasi.",
+        "questions": [
+          {
+            "prompt": "Permintaan bantal hilang saat pergantian shift. Apa langkah pertama yang tepat?",
+            "options": [
+              "Minta contoh lalu rangkum kembali",
+              "Bahas contoh pesan dan dampaknya secara pribadi",
+              "Catat permintaan, PIC dan status"
+            ],
+            "correct": 2,
+            "explanation": "Catat permintaan, PIC dan status."
+          },
+          {
+            "prompt": "Permintaan bantal hilang saat pergantian shift. Bukti apa yang paling relevan?",
+            "options": [
+              "Konfirmasi pengantaran ke kamar",
+              "Konfirmasi rekan atas rangkuman",
+              "Contoh balasan yang lebih jelas"
+            ],
+            "correct": 0,
+            "explanation": "Konfirmasi pengantaran ke kamar."
+          },
+          {
+            "prompt": "Permintaan bantal hilang saat pergantian shift. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Latih satu respons bersama",
+              "Tutup catatan sesudah dikonfirmasi",
+              "Sepakati satu perubahan jadwal"
+            ],
+            "correct": 1,
+            "explanation": "Tutup catatan sesudah dikonfirmasi."
+          }
+        ]
+      },
+      {
+        "id": "bite-3",
+        "title": "Principles of Marketing · Segmen tamu",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/principles-marketing",
+        "focus": "Segmen tamu. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pemasaran",
+        "application": "Keluarga sering menanyakan dapur. Tampilkan fasilitas memasak yang tersedia. Ukur hasilnya melalui indikator berikut: pertanyaan keluarga yang berubah menjadi reservasi. Langkah berikutnya: uji foto dapur pada halaman villa.",
+        "questions": [
+          {
+            "prompt": "Keluarga sering menanyakan dapur. Apa langkah pertama yang tepat?",
+            "options": [
+              "Tampilkan fasilitas memasak yang tersedia",
+              "Coba jelaskan tanpa melihat catatan",
+              "Blokir waktu singkat bebas gangguan"
+            ],
+            "correct": 0,
+            "explanation": "Tampilkan fasilitas memasak yang tersedia."
+          },
+          {
+            "prompt": "Keluarga sering menanyakan dapur. Bukti apa yang paling relevan?",
+            "options": [
+              "Sesi belajar yang selesai",
+              "Pertanyaan keluarga yang berubah menjadi reservasi",
+              "Istilah yang dapat dijelaskan kembali"
+            ],
+            "correct": 1,
+            "explanation": "Pertanyaan keluarga yang berubah menjadi reservasi."
+          },
+          {
+            "prompt": "Keluarga sering menanyakan dapur. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Ulangi bagian yang terlupa besok",
+              "Atur ulang notifikasi nonmendesak",
+              "Uji foto dapur pada halaman villa"
+            ],
+            "correct": 2,
+            "explanation": "Uji foto dapur pada halaman villa."
+          }
+        ]
+      },
+      {
+        "id": "bite-4",
+        "title": "Organizational Behavior · Mendengar aktif",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/organizational-behavior",
+        "focus": "Mendengar aktif. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Kerja tim",
+        "application": "Rekan menyebut jadwal terlalu padat. Minta contoh lalu rangkum kembali. Ukur hasilnya melalui indikator berikut: konfirmasi rekan atas rangkuman. Langkah berikutnya: sepakati satu perubahan jadwal.",
+        "questions": [
+          {
+            "prompt": "Rekan menyebut jadwal terlalu padat. Apa langkah pertama yang tepat?",
+            "options": [
+              "Susun kebutuhan petugas dari jadwal kedatangan",
+              "Minta contoh lalu rangkum kembali",
+              "Bandingkan mutu dan total biaya"
+            ],
+            "correct": 1,
+            "explanation": "Minta contoh lalu rangkum kembali."
+          },
+          {
+            "prompt": "Rekan menyebut jadwal terlalu padat. Bukti apa yang paling relevan?",
+            "options": [
+              "Biaya per layanan yang memenuhi standar",
+              "Jumlah kedatangan per jam",
+              "Konfirmasi rekan atas rangkuman"
+            ],
+            "correct": 2,
+            "explanation": "Konfirmasi rekan atas rangkuman."
+          },
+          {
+            "prompt": "Rekan menyebut jadwal terlalu padat. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Sepakati satu perubahan jadwal",
+              "Catat alasan memilih vendor",
+              "Geser jadwal istirahat agar layanan terjaga"
+            ],
+            "correct": 0,
+            "explanation": "Sepakati satu perubahan jadwal."
+          }
+        ]
+      }
+    ]
+  },
+  "2026-11-23": {
+    "week": "2026-11-23",
+    "startDate": "2026-11-23",
+    "title": "Keputusan dan pengalaman tamu",
+    "lessons": [
+      {
+        "id": "bite-5",
+        "title": "College Success · Belajar mandiri",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/college-success",
+        "focus": "Belajar mandiri. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pengembangan diri",
+        "application": "Istilah baru cepat terlupa. Coba jelaskan tanpa melihat catatan. Ukur hasilnya melalui indikator berikut: istilah yang dapat dijelaskan kembali. Langkah berikutnya: ulangi bagian yang terlupa besok.",
+        "questions": [
+          {
+            "prompt": "Istilah baru cepat terlupa. Apa langkah pertama yang tepat?",
+            "options": [
+              "Koordinasikan inspeksi sebelum serah kunci",
+              "Tentukan titik pesan ulang",
+              "Coba jelaskan tanpa melihat catatan"
+            ],
+            "correct": 2,
+            "explanation": "Coba jelaskan tanpa melihat catatan."
+          },
+          {
+            "prompt": "Istilah baru cepat terlupa. Bukti apa yang paling relevan?",
+            "options": [
+              "Istilah yang dapat dijelaskan kembali",
+              "Jumlah kamar lulus inspeksi pertama",
+              "Pemakaian selama waktu tunggu"
+            ],
+            "correct": 0,
+            "explanation": "Istilah yang dapat dijelaskan kembali."
+          },
+          {
+            "prompt": "Istilah baru cepat terlupa. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Sesuaikan stok pengaman",
+              "Ulangi bagian yang terlupa besok",
+              "Perbaiki urutan pembersihan"
+            ],
+            "correct": 1,
+            "explanation": "Ulangi bagian yang terlupa besok."
+          }
+        ]
+      },
+      {
+        "id": "bite-6",
+        "title": "Principles of Management · Keputusan",
+        "author": "OpenStax",
+        "source": "https://openstax.org/books/principles-management/pages/1-introduction",
+        "focus": "Keputusan. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Manajemen",
+        "application": "Dua vendor memberi penawaran berbeda. Bandingkan mutu dan total biaya. Ukur hasilnya melalui indikator berikut: biaya per layanan yang memenuhi standar. Langkah berikutnya: catat alasan memilih vendor.",
+        "questions": [
+          {
+            "prompt": "Dua vendor memberi penawaran berbeda. Apa langkah pertama yang tepat?",
+            "options": [
+              "Bandingkan mutu dan total biaya",
+              "Jelaskan akses kolam pada listing",
+              "Bandingkan pendapatan sesudah komisi"
+            ],
+            "correct": 0,
+            "explanation": "Bandingkan mutu dan total biaya."
+          },
+          {
+            "prompt": "Dua vendor memberi penawaran berbeda. Bukti apa yang paling relevan?",
+            "options": [
+              "Pendapatan neto per pemesanan",
+              "Biaya per layanan yang memenuhi standar",
+              "Jumlah pertanyaan tentang privasi kolam"
+            ],
+            "correct": 1,
+            "explanation": "Biaya per layanan yang memenuhi standar."
+          },
+          {
+            "prompt": "Dua vendor memberi penawaran berbeda. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Periksa kembali keterangan foto",
+              "Uji alokasi kamar di kanal paling efektif",
+              "Catat alasan memilih vendor"
+            ],
+            "correct": 2,
+            "explanation": "Catat alasan memilih vendor."
+          }
+        ]
+      },
+      {
+        "id": "bite-7",
+        "title": "Introduction to Tourism and Hospitality in BC · Kesiapan kamar",
+        "author": "BCcampus",
+        "source": "https://opentextbc.ca/introtourism2e/chapter/operations/",
+        "focus": "Kesiapan kamar. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Operasi villa",
+        "application": "Tamu tiba ketika lantai masih basah. Koordinasikan inspeksi sebelum serah kunci. Ukur hasilnya melalui indikator berikut: jumlah kamar lulus inspeksi pertama. Langkah berikutnya: perbaiki urutan pembersihan.",
+        "questions": [
+          {
+            "prompt": "Tamu tiba ketika lantai masih basah. Apa langkah pertama yang tepat?",
+            "options": [
+              "Sepakati kondisi pemberian early check-in",
+              "Koordinasikan inspeksi sebelum serah kunci",
+              "Bahas contoh pesan dan dampaknya secara pribadi"
+            ],
+            "correct": 1,
+            "explanation": "Koordinasikan inspeksi sebelum serah kunci."
+          },
+          {
+            "prompt": "Tamu tiba ketika lantai masih basah. Bukti apa yang paling relevan?",
+            "options": [
+              "Contoh balasan yang lebih jelas",
+              "Jumlah janji yang bisa dipenuhi",
+              "Jumlah kamar lulus inspeksi pertama"
+            ],
+            "correct": 2,
+            "explanation": "Jumlah kamar lulus inspeksi pertama."
+          },
+          {
+            "prompt": "Tamu tiba ketika lantai masih basah. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Perbaiki urutan pembersihan",
+              "Latih satu respons bersama",
+              "Perbarui contoh pesan reservasi"
+            ],
+            "correct": 0,
+            "explanation": "Perbaiki urutan pembersihan."
+          }
+        ]
+      },
+      {
+        "id": "bite-8",
+        "title": "Principles of Marketing · Janji produk",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/principles-marketing",
+        "focus": "Janji produk. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pemasaran",
+        "application": "Foto kolam membuat tamu mengira kolam privat. Jelaskan akses kolam pada listing. Ukur hasilnya melalui indikator berikut: jumlah pertanyaan tentang privasi kolam. Langkah berikutnya: periksa kembali keterangan foto.",
+        "questions": [
+          {
+            "prompt": "Foto kolam membuat tamu mengira kolam privat. Apa langkah pertama yang tepat?",
+            "options": [
+              "Blokir waktu singkat bebas gangguan",
+              "Tetapkan waktu dan lokasi membaca",
+              "Jelaskan akses kolam pada listing"
+            ],
+            "correct": 2,
+            "explanation": "Jelaskan akses kolam pada listing."
+          },
+          {
+            "prompt": "Foto kolam membuat tamu mengira kolam privat. Bukti apa yang paling relevan?",
+            "options": [
+              "Jumlah pertanyaan tentang privasi kolam",
+              "Sesi belajar yang selesai",
+              "Hari saat rencana benar-benar dilakukan"
+            ],
+            "correct": 0,
+            "explanation": "Jumlah pertanyaan tentang privasi kolam."
+          },
+          {
+            "prompt": "Foto kolam membuat tamu mengira kolam privat. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Kaitkan membaca dengan rutinitas pagi",
+              "Periksa kembali keterangan foto",
+              "Atur ulang notifikasi nonmendesak"
+            ],
+            "correct": 1,
+            "explanation": "Periksa kembali keterangan foto."
+          }
+        ]
+      },
+      {
+        "id": "bite-9",
+        "title": "Organizational Behavior · Umpan balik",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/organizational-behavior",
+        "focus": "Umpan balik. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Kerja tim",
+        "application": "Pesan balasan terdengar ketus. Bahas contoh pesan dan dampaknya secara pribadi. Ukur hasilnya melalui indikator berikut: contoh balasan yang lebih jelas. Langkah berikutnya: latih satu respons bersama.",
+        "questions": [
+          {
+            "prompt": "Pesan balasan terdengar ketus. Apa langkah pertama yang tepat?",
+            "options": [
+              "Bahas contoh pesan dan dampaknya secara pribadi",
+              "Susun kebutuhan petugas dari jadwal kedatangan",
+              "Bandingkan biaya dengan malam kamar terisi"
+            ],
+            "correct": 0,
+            "explanation": "Bahas contoh pesan dan dampaknya secara pribadi."
+          },
+          {
+            "prompt": "Pesan balasan terdengar ketus. Bukti apa yang paling relevan?",
+            "options": [
+              "Biaya linen per malam terisi",
+              "Contoh balasan yang lebih jelas",
+              "Jumlah kedatangan per jam"
+            ],
+            "correct": 1,
+            "explanation": "Contoh balasan yang lebih jelas."
+          },
+          {
+            "prompt": "Pesan balasan terdengar ketus. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Geser jadwal istirahat agar layanan terjaga",
+              "Selidiki selisih terbesar",
+              "Latih satu respons bersama"
+            ],
+            "correct": 2,
+            "explanation": "Latih satu respons bersama."
+          }
+        ]
+      }
+    ]
+  },
+  "2026-11-30": {
+    "week": "2026-11-30",
+    "startDate": "2026-11-30",
+    "title": "Fokus dan kesiapan operasi",
+    "lessons": [
+      {
+        "id": "bite-10",
+        "title": "College Success · Fokus",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/college-success",
+        "focus": "Fokus. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pengembangan diri",
+        "application": "Notifikasi memotong waktu belajar. Blokir waktu singkat bebas gangguan. Ukur hasilnya melalui indikator berikut: sesi belajar yang selesai. Langkah berikutnya: atur ulang notifikasi nonmendesak.",
+        "questions": [
+          {
+            "prompt": "Notifikasi memotong waktu belajar. Apa langkah pertama yang tepat?",
+            "options": [
+              "Telusuri riwayat perbaikan unit",
+              "Blokir waktu singkat bebas gangguan",
+              "Tentukan titik pesan ulang"
+            ],
+            "correct": 1,
+            "explanation": "Blokir waktu singkat bebas gangguan."
+          },
+          {
+            "prompt": "Notifikasi memotong waktu belajar. Bukti apa yang paling relevan?",
+            "options": [
+              "Pemakaian selama waktu tunggu",
+              "Frekuensi masalah berulang",
+              "Sesi belajar yang selesai"
+            ],
+            "correct": 2,
+            "explanation": "Sesi belajar yang selesai."
+          },
+          {
+            "prompt": "Notifikasi memotong waktu belajar. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Atur ulang notifikasi nonmendesak",
+              "Sesuaikan stok pengaman",
+              "Jadwalkan pemeriksaan akar masalah"
+            ],
+            "correct": 0,
+            "explanation": "Atur ulang notifikasi nonmendesak."
+          }
+        ]
+      },
+      {
+        "id": "bite-11",
+        "title": "Principles of Management · Perencanaan",
+        "author": "OpenStax",
+        "source": "https://openstax.org/books/principles-management/pages/1-introduction",
+        "focus": "Perencanaan. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Manajemen",
+        "application": "Akhir pekan diperkirakan ramai. Susun kebutuhan petugas dari jadwal kedatangan. Ukur hasilnya melalui indikator berikut: jumlah kedatangan per jam. Langkah berikutnya: geser jadwal istirahat agar layanan terjaga.",
+        "questions": [
+          {
+            "prompt": "Akhir pekan diperkirakan ramai. Apa langkah pertama yang tepat?",
+            "options": [
+              "Bandingkan pendapatan sesudah komisi",
+              "Hitung kontribusi setelah biaya variabel",
+              "Susun kebutuhan petugas dari jadwal kedatangan"
+            ],
+            "correct": 2,
+            "explanation": "Susun kebutuhan petugas dari jadwal kedatangan."
+          },
+          {
+            "prompt": "Akhir pekan diperkirakan ramai. Bukti apa yang paling relevan?",
+            "options": [
+              "Jumlah kedatangan per jam",
+              "Pendapatan neto per pemesanan",
+              "Kontribusi per malam tersedia"
+            ],
+            "correct": 0,
+            "explanation": "Jumlah kedatangan per jam."
+          },
+          {
+            "prompt": "Akhir pekan diperkirakan ramai. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Uji diskon pada tanggal sepi",
+              "Geser jadwal istirahat agar layanan terjaga",
+              "Uji alokasi kamar di kanal paling efektif"
+            ],
+            "correct": 1,
+            "explanation": "Geser jadwal istirahat agar layanan terjaga."
+          }
+        ]
+      },
+      {
+        "id": "bite-12",
+        "title": "Introduction to Tourism and Hospitality in BC · Persediaan",
+        "author": "BCcampus",
+        "source": "https://opentextbc.ca/introtourism2e/chapter/operations/",
+        "focus": "Persediaan. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Operasi villa",
+        "application": "Sabun habis sebelum kiriman tiba. Tentukan titik pesan ulang. Ukur hasilnya melalui indikator berikut: pemakaian selama waktu tunggu. Langkah berikutnya: sesuaikan stok pengaman.",
+        "questions": [
+          {
+            "prompt": "Sabun habis sebelum kiriman tiba. Apa langkah pertama yang tepat?",
+            "options": [
+              "Tentukan titik pesan ulang",
+              "Sepakati kondisi pemberian early check-in",
+              "Sediakan pendamping saat shift pertama"
+            ],
+            "correct": 0,
+            "explanation": "Tentukan titik pesan ulang."
+          },
+          {
+            "prompt": "Sabun habis sebelum kiriman tiba. Bukti apa yang paling relevan?",
+            "options": [
+              "Pertanyaan yang berhasil diselesaikan",
+              "Pemakaian selama waktu tunggu",
+              "Jumlah janji yang bisa dipenuhi"
+            ],
+            "correct": 1,
+            "explanation": "Pemakaian selama waktu tunggu."
+          },
+          {
+            "prompt": "Sabun habis sebelum kiriman tiba. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Perbarui contoh pesan reservasi",
+              "Jadwalkan percakapan singkat setelah shift",
+              "Sesuaikan stok pengaman"
+            ],
+            "correct": 2,
+            "explanation": "Sesuaikan stok pengaman."
+          }
+        ]
+      },
+      {
+        "id": "bite-13",
+        "title": "Principles of Marketing · Kanal penjualan",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/principles-marketing",
+        "focus": "Kanal penjualan. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pemasaran",
+        "application": "Dua kanal menghasilkan omzet sama. Bandingkan pendapatan sesudah komisi. Ukur hasilnya melalui indikator berikut: pendapatan neto per pemesanan. Langkah berikutnya: uji alokasi kamar di kanal paling efektif.",
+        "questions": [
+          {
+            "prompt": "Dua kanal menghasilkan omzet sama. Apa langkah pertama yang tepat?",
+            "options": [
+              "Catat pemicu dan satu perubahan kebiasaan",
+              "Bandingkan pendapatan sesudah komisi",
+              "Tetapkan waktu dan lokasi membaca"
+            ],
+            "correct": 1,
+            "explanation": "Bandingkan pendapatan sesudah komisi."
+          },
+          {
+            "prompt": "Dua kanal menghasilkan omzet sama. Bukti apa yang paling relevan?",
+            "options": [
+              "Hari saat rencana benar-benar dilakukan",
+              "Selisih kas sesudah perubahan",
+              "Pendapatan neto per pemesanan"
+            ],
+            "correct": 2,
+            "explanation": "Pendapatan neto per pemesanan."
+          },
+          {
+            "prompt": "Dua kanal menghasilkan omzet sama. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Uji alokasi kamar di kanal paling efektif",
+              "Kaitkan membaca dengan rutinitas pagi",
+              "Ulangi pemeriksaan pada akhir pekan"
+            ],
+            "correct": 0,
+            "explanation": "Uji alokasi kamar di kanal paling efektif."
+          }
+        ]
+      },
+      {
+        "id": "bite-14",
+        "title": "Organizational Behavior · Konflik",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/organizational-behavior",
+        "focus": "Konflik. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Kerja tim",
+        "application": "Sales dan operasi berbeda janji check-in. Sepakati kondisi pemberian early check-in. Ukur hasilnya melalui indikator berikut: jumlah janji yang bisa dipenuhi. Langkah berikutnya: perbarui contoh pesan reservasi.",
+        "questions": [
+          {
+            "prompt": "Sales dan operasi berbeda janji check-in. Apa langkah pertama yang tepat?",
+            "options": [
+              "Bandingkan biaya dengan malam kamar terisi",
+              "Tetapkan satu pencatat pesanan",
+              "Sepakati kondisi pemberian early check-in"
+            ],
+            "correct": 2,
+            "explanation": "Sepakati kondisi pemberian early check-in."
+          },
+          {
+            "prompt": "Sales dan operasi berbeda janji check-in. Bukti apa yang paling relevan?",
+            "options": [
+              "Jumlah janji yang bisa dipenuhi",
+              "Biaya linen per malam terisi",
+              "Jumlah pesanan ganda"
+            ],
+            "correct": 0,
+            "explanation": "Jumlah janji yang bisa dipenuhi."
+          },
+          {
+            "prompt": "Sales dan operasi berbeda janji check-in. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Gunakan status menunggu dan diterima",
+              "Perbarui contoh pesan reservasi",
+              "Selidiki selisih terbesar"
+            ],
+            "correct": 1,
+            "explanation": "Perbarui contoh pesan reservasi."
+          }
+        ]
+      }
+    ]
+  },
+  "2026-12-07": {
+    "week": "2026-12-07",
+    "startDate": "2026-12-07",
+    "title": "Kebiasaan dan biaya villa",
+    "lessons": [
+      {
+        "id": "bite-15",
+        "title": "College Success · Tujuan pribadi",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/college-success",
+        "focus": "Tujuan pribadi. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pengembangan diri",
+        "application": "Rencana membaca selalu tertunda. Tetapkan waktu dan lokasi membaca. Ukur hasilnya melalui indikator berikut: hari saat rencana benar-benar dilakukan. Langkah berikutnya: kaitkan membaca dengan rutinitas pagi.",
+        "questions": [
+          {
+            "prompt": "Rencana membaca selalu tertunda. Apa langkah pertama yang tepat?",
+            "options": [
+              "Tetapkan waktu dan lokasi membaca",
+              "Telusuri riwayat perbaikan unit",
+              "Tawarkan solusi sementara dan waktu pembaruan"
+            ],
+            "correct": 0,
+            "explanation": "Tetapkan waktu dan lokasi membaca."
+          },
+          {
+            "prompt": "Rencana membaca selalu tertunda. Bukti apa yang paling relevan?",
+            "options": [
+              "Konfirmasi tamu setelah perbaikan",
+              "Hari saat rencana benar-benar dilakukan",
+              "Frekuensi masalah berulang"
+            ],
+            "correct": 1,
+            "explanation": "Hari saat rencana benar-benar dilakukan."
+          },
+          {
+            "prompt": "Rencana membaca selalu tertunda. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Jadwalkan pemeriksaan akar masalah",
+              "Catat tindak lanjut keluhan",
+              "Kaitkan membaca dengan rutinitas pagi"
+            ],
+            "correct": 2,
+            "explanation": "Kaitkan membaca dengan rutinitas pagi."
+          }
+        ]
+      },
+      {
+        "id": "bite-16",
+        "title": "Principles of Management · Pengendalian",
+        "author": "OpenStax",
+        "source": "https://openstax.org/books/principles-management/pages/1-introduction",
+        "focus": "Pengendalian. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Manajemen",
+        "application": "Tagihan laundry naik tajam. Bandingkan biaya dengan malam kamar terisi. Ukur hasilnya melalui indikator berikut: biaya linen per malam terisi. Langkah berikutnya: selidiki selisih terbesar.",
+        "questions": [
+          {
+            "prompt": "Tagihan laundry naik tajam. Apa langkah pertama yang tepat?",
+            "options": [
+              "Tunjukkan meja dan hasil uji koneksi terbaru",
+              "Bandingkan biaya dengan malam kamar terisi",
+              "Hitung kontribusi setelah biaya variabel"
+            ],
+            "correct": 1,
+            "explanation": "Bandingkan biaya dengan malam kamar terisi."
+          },
+          {
+            "prompt": "Tagihan laundry naik tajam. Bukti apa yang paling relevan?",
+            "options": [
+              "Kontribusi per malam tersedia",
+              "Pertanyaan tamu tentang fasilitas kerja",
+              "Biaya linen per malam terisi"
+            ],
+            "correct": 2,
+            "explanation": "Biaya linen per malam terisi."
+          },
+          {
+            "prompt": "Tagihan laundry naik tajam. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Selidiki selisih terbesar",
+              "Uji diskon pada tanggal sepi",
+              "Perbarui informasi ketika kondisi berubah"
+            ],
+            "correct": 0,
+            "explanation": "Selidiki selisih terbesar."
+          }
+        ]
+      },
+      {
+        "id": "bite-17",
+        "title": "Introduction to Tourism and Hospitality in BC · Pemeliharaan",
+        "author": "BCcampus",
+        "source": "https://opentextbc.ca/introtourism2e/chapter/operations/",
+        "focus": "Pemeliharaan. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Operasi villa",
+        "application": "AC yang sama berulang kali bocor. Telusuri riwayat perbaikan unit. Ukur hasilnya melalui indikator berikut: frekuensi masalah berulang. Langkah berikutnya: jadwalkan pemeriksaan akar masalah.",
+        "questions": [
+          {
+            "prompt": "AC yang sama berulang kali bocor. Apa langkah pertama yang tepat?",
+            "options": [
+              "Sediakan pendamping saat shift pertama",
+              "Sebut PIC dan tenggat untuk setiap keputusan",
+              "Telusuri riwayat perbaikan unit"
+            ],
+            "correct": 2,
+            "explanation": "Telusuri riwayat perbaikan unit."
+          },
+          {
+            "prompt": "AC yang sama berulang kali bocor. Bukti apa yang paling relevan?",
+            "options": [
+              "Frekuensi masalah berulang",
+              "Pertanyaan yang berhasil diselesaikan",
+              "Tindakan yang selesai pada waktunya"
+            ],
+            "correct": 0,
+            "explanation": "Frekuensi masalah berulang."
+          },
+          {
+            "prompt": "AC yang sama berulang kali bocor. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Mulai rapat berikut dengan tinjauan tindakan",
+              "Jadwalkan pemeriksaan akar masalah",
+              "Jadwalkan percakapan singkat setelah shift"
+            ],
+            "correct": 1,
+            "explanation": "Jadwalkan pemeriksaan akar masalah."
+          }
+        ]
+      },
+      {
+        "id": "bite-18",
+        "title": "Principles of Marketing · Harga",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/principles-marketing",
+        "focus": "Harga. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pemasaran",
+        "application": "Promo menaikkan okupansi tetapi kas menurun. Hitung kontribusi setelah biaya variabel. Ukur hasilnya melalui indikator berikut: kontribusi per malam tersedia. Langkah berikutnya: uji diskon pada tanggal sepi.",
+        "questions": [
+          {
+            "prompt": "Promo menaikkan okupansi tetapi kas menurun. Apa langkah pertama yang tepat?",
+            "options": [
+              "Hitung kontribusi setelah biaya variabel",
+              "Catat pemicu dan satu perubahan kebiasaan",
+              "Tempatkan tugas fokus pada waktu paling segar"
+            ],
+            "correct": 0,
+            "explanation": "Hitung kontribusi setelah biaya variabel."
+          },
+          {
+            "prompt": "Promo menaikkan okupansi tetapi kas menurun. Bukti apa yang paling relevan?",
+            "options": [
+              "Jumlah tugas fokus selesai",
+              "Kontribusi per malam tersedia",
+              "Selisih kas sesudah perubahan"
+            ],
+            "correct": 1,
+            "explanation": "Kontribusi per malam tersedia."
+          },
+          {
+            "prompt": "Promo menaikkan okupansi tetapi kas menurun. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Ulangi pemeriksaan pada akhir pekan",
+              "Uji pola selama lima hari",
+              "Uji diskon pada tanggal sepi"
+            ],
+            "correct": 2,
+            "explanation": "Uji diskon pada tanggal sepi."
+          }
+        ]
+      },
+      {
+        "id": "bite-19",
+        "title": "Organizational Behavior · Motivasi",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/organizational-behavior",
+        "focus": "Motivasi. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Kerja tim",
+        "application": "Petugas baru jarang bertanya. Sediakan pendamping saat shift pertama. Ukur hasilnya melalui indikator berikut: pertanyaan yang berhasil diselesaikan. Langkah berikutnya: jadwalkan percakapan singkat setelah shift.",
+        "questions": [
+          {
+            "prompt": "Petugas baru jarang bertanya. Apa langkah pertama yang tepat?",
+            "options": [
+              "Petakan langkah dari kedatangan sampai kunci",
+              "Sediakan pendamping saat shift pertama",
+              "Tetapkan satu pencatat pesanan"
+            ],
+            "correct": 1,
+            "explanation": "Sediakan pendamping saat shift pertama."
+          },
+          {
+            "prompt": "Petugas baru jarang bertanya. Bukti apa yang paling relevan?",
+            "options": [
+              "Jumlah pesanan ganda",
+              "Waktu tunggu pada tiap langkah",
+              "Pertanyaan yang berhasil diselesaikan"
+            ],
+            "correct": 2,
+            "explanation": "Pertanyaan yang berhasil diselesaikan."
+          },
+          {
+            "prompt": "Petugas baru jarang bertanya. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Jadwalkan percakapan singkat setelah shift",
+              "Gunakan status menunggu dan diterima",
+              "Uji perbaikan di langkah paling lambat"
+            ],
+            "correct": 0,
+            "explanation": "Jadwalkan percakapan singkat setelah shift."
+          }
+        ]
+      }
+    ]
+  },
+  "2026-12-14": {
+    "week": "2026-12-14",
+    "startDate": "2026-12-14",
+    "title": "Layanan yang dapat diandalkan",
+    "lessons": [
+      {
+        "id": "bite-20",
+        "title": "College Success · Refleksi",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/college-success",
+        "focus": "Refleksi. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pengembangan diri",
+        "application": "Kesalahan pencatatan kas terulang. Catat pemicu dan satu perubahan kebiasaan. Ukur hasilnya melalui indikator berikut: selisih kas sesudah perubahan. Langkah berikutnya: ulangi pemeriksaan pada akhir pekan.",
+        "questions": [
+          {
+            "prompt": "Kesalahan pencatatan kas terulang. Apa langkah pertama yang tepat?",
+            "options": [
+              "Tawarkan solusi sementara dan waktu pembaruan",
+              "Hitung okupansi delapan dibagi sepuluh",
+              "Catat pemicu dan satu perubahan kebiasaan"
+            ],
+            "correct": 2,
+            "explanation": "Catat pemicu dan satu perubahan kebiasaan."
+          },
+          {
+            "prompt": "Kesalahan pencatatan kas terulang. Bukti apa yang paling relevan?",
+            "options": [
+              "Selisih kas sesudah perubahan",
+              "Konfirmasi tamu setelah perbaikan",
+              "Okupansi sebesar delapan puluh persen"
+            ],
+            "correct": 0,
+            "explanation": "Selisih kas sesudah perubahan."
+          },
+          {
+            "prompt": "Kesalahan pencatatan kas terulang. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Bandingkan dengan periode setara",
+              "Ulangi pemeriksaan pada akhir pekan",
+              "Catat tindak lanjut keluhan"
+            ],
+            "correct": 1,
+            "explanation": "Ulangi pemeriksaan pada akhir pekan."
+          }
+        ]
+      },
+      {
+        "id": "bite-21",
+        "title": "Principles of Management · Koordinasi",
+        "author": "OpenStax",
+        "source": "https://openstax.org/books/principles-management/pages/1-introduction",
+        "focus": "Koordinasi. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Manajemen",
+        "application": "Dua orang memesan barang yang sama. Tetapkan satu pencatat pesanan. Ukur hasilnya melalui indikator berikut: jumlah pesanan ganda. Langkah berikutnya: gunakan status menunggu dan diterima.",
+        "questions": [
+          {
+            "prompt": "Dua orang memesan barang yang sama. Apa langkah pertama yang tepat?",
+            "options": [
+              "Tetapkan satu pencatat pesanan",
+              "Tunjukkan meja dan hasil uji koneksi terbaru",
+              "Pelajari alasan kunjungan dan pengalaman tinggal"
+            ],
+            "correct": 0,
+            "explanation": "Tetapkan satu pencatat pesanan."
+          },
+          {
+            "prompt": "Dua orang memesan barang yang sama. Bukti apa yang paling relevan?",
+            "options": [
+              "Proporsi reservasi dari tamu berulang",
+              "Jumlah pesanan ganda",
+              "Pertanyaan tamu tentang fasilitas kerja"
+            ],
+            "correct": 1,
+            "explanation": "Jumlah pesanan ganda."
+          },
+          {
+            "prompt": "Dua orang memesan barang yang sama. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Perbarui informasi ketika kondisi berubah",
+              "Uji penawaran yang relevan",
+              "Gunakan status menunggu dan diterima"
+            ],
+            "correct": 2,
+            "explanation": "Gunakan status menunggu dan diterima."
+          }
+        ]
+      },
+      {
+        "id": "bite-22",
+        "title": "Introduction to Tourism and Hospitality in BC · Pemulihan layanan",
+        "author": "BCcampus",
+        "source": "https://opentextbc.ca/introtourism2e/chapter/operations/",
+        "focus": "Pemulihan layanan. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Operasi villa",
+        "application": "Air panas mati saat tamu menginap. Tawarkan solusi sementara dan waktu pembaruan. Ukur hasilnya melalui indikator berikut: konfirmasi tamu setelah perbaikan. Langkah berikutnya: catat tindak lanjut keluhan.",
+        "questions": [
+          {
+            "prompt": "Air panas mati saat tamu menginap. Apa langkah pertama yang tepat?",
+            "options": [
+              "Jelaskan batas kewenangan dan jalur eskalasi",
+              "Tawarkan solusi sementara dan waktu pembaruan",
+              "Sebut PIC dan tenggat untuk setiap keputusan"
+            ],
+            "correct": 1,
+            "explanation": "Tawarkan solusi sementara dan waktu pembaruan."
+          },
+          {
+            "prompt": "Air panas mati saat tamu menginap. Bukti apa yang paling relevan?",
+            "options": [
+              "Tindakan yang selesai pada waktunya",
+              "Kasus yang selesai sesuai kewenangan",
+              "Konfirmasi tamu setelah perbaikan"
+            ],
+            "correct": 2,
+            "explanation": "Konfirmasi tamu setelah perbaikan."
+          },
+          {
+            "prompt": "Air panas mati saat tamu menginap. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Catat tindak lanjut keluhan",
+              "Mulai rapat berikut dengan tinjauan tindakan",
+              "Tinjau satu keputusan bersama"
+            ],
+            "correct": 0,
+            "explanation": "Catat tindak lanjut keluhan."
+          }
+        ]
+      },
+      {
+        "id": "bite-23",
+        "title": "Principles of Marketing · Bukti manfaat",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/principles-marketing",
+        "focus": "Bukti manfaat. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pemasaran",
+        "application": "Iklan menyebut cocok untuk bekerja. Tunjukkan meja dan hasil uji koneksi terbaru. Ukur hasilnya melalui indikator berikut: pertanyaan tamu tentang fasilitas kerja. Langkah berikutnya: perbarui informasi ketika kondisi berubah.",
+        "questions": [
+          {
+            "prompt": "Iklan menyebut cocok untuk bekerja. Apa langkah pertama yang tepat?",
+            "options": [
+              "Tempatkan tugas fokus pada waktu paling segar",
+              "Coba satu ide di rumah dan di tempat kerja",
+              "Tunjukkan meja dan hasil uji koneksi terbaru"
+            ],
+            "correct": 2,
+            "explanation": "Tunjukkan meja dan hasil uji koneksi terbaru."
+          },
+          {
+            "prompt": "Iklan menyebut cocok untuk bekerja. Bukti apa yang paling relevan?",
+            "options": [
+              "Pertanyaan tamu tentang fasilitas kerja",
+              "Jumlah tugas fokus selesai",
+              "Catatan hasil percobaan pertama"
+            ],
+            "correct": 0,
+            "explanation": "Pertanyaan tamu tentang fasilitas kerja."
+          },
+          {
+            "prompt": "Iklan menyebut cocok untuk bekerja. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Pilih kebiasaan yang layak diteruskan",
+              "Perbarui informasi ketika kondisi berubah",
+              "Uji pola selama lima hari"
+            ],
+            "correct": 1,
+            "explanation": "Perbarui informasi ketika kondisi berubah."
+          }
+        ]
+      },
+      {
+        "id": "bite-24",
+        "title": "Organizational Behavior · Kerja tim",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/organizational-behavior",
+        "focus": "Kerja tim. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Kerja tim",
+        "application": "Rapat berakhir tanpa tindakan. Sebut PIC dan tenggat untuk setiap keputusan. Ukur hasilnya melalui indikator berikut: tindakan yang selesai pada waktunya. Langkah berikutnya: mulai rapat berikut dengan tinjauan tindakan.",
+        "questions": [
+          {
+            "prompt": "Rapat berakhir tanpa tindakan. Apa langkah pertama yang tepat?",
+            "options": [
+              "Sebut PIC dan tenggat untuk setiap keputusan",
+              "Petakan langkah dari kedatangan sampai kunci",
+              "Bandingkan hasil dengan kondisi awal"
+            ],
+            "correct": 0,
+            "explanation": "Sebut PIC dan tenggat untuk setiap keputusan."
+          },
+          {
+            "prompt": "Rapat berakhir tanpa tindakan. Bukti apa yang paling relevan?",
+            "options": [
+              "Perubahan ukuran hasil yang disepakati",
+              "Tindakan yang selesai pada waktunya",
+              "Waktu tunggu pada tiap langkah"
+            ],
+            "correct": 1,
+            "explanation": "Tindakan yang selesai pada waktunya."
+          },
+          {
+            "prompt": "Rapat berakhir tanpa tindakan. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Uji perbaikan di langkah paling lambat",
+              "Pilih praktik yang akan distandarkan",
+              "Mulai rapat berikut dengan tinjauan tindakan"
+            ],
+            "correct": 2,
+            "explanation": "Mulai rapat berikut dengan tinjauan tindakan."
+          }
+        ]
+      }
+    ]
+  },
+  "2026-12-21": {
+    "week": "2026-12-21",
+    "startDate": "2026-12-21",
+    "title": "Menguji perbaikan",
+    "lessons": [
+      {
+        "id": "bite-25",
+        "title": "College Success · Energi",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/college-success",
+        "focus": "Energi. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pengembangan diri",
+        "application": "Tugas sulit selalu dijadwalkan saat lelah. Tempatkan tugas fokus pada waktu paling segar. Ukur hasilnya melalui indikator berikut: jumlah tugas fokus selesai. Langkah berikutnya: uji pola selama lima hari.",
+        "questions": [
+          {
+            "prompt": "Tugas sulit selalu dijadwalkan saat lelah. Apa langkah pertama yang tepat?",
+            "options": [
+              "Tinjau pendapatan per malam tersedia",
+              "Tempatkan tugas fokus pada waktu paling segar",
+              "Hitung okupansi delapan dibagi sepuluh"
+            ],
+            "correct": 1,
+            "explanation": "Tempatkan tugas fokus pada waktu paling segar."
+          },
+          {
+            "prompt": "Tugas sulit selalu dijadwalkan saat lelah. Bukti apa yang paling relevan?",
+            "options": [
+              "Okupansi sebesar delapan puluh persen",
+              "Pendapatan kamar dibagi malam tersedia",
+              "Jumlah tugas fokus selesai"
+            ],
+            "correct": 2,
+            "explanation": "Jumlah tugas fokus selesai."
+          },
+          {
+            "prompt": "Tugas sulit selalu dijadwalkan saat lelah. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Uji pola selama lima hari",
+              "Bandingkan dengan periode setara",
+              "Bandingkan villa pada periode yang setara"
+            ],
+            "correct": 0,
+            "explanation": "Uji pola selama lima hari."
+          }
+        ]
+      },
+      {
+        "id": "bite-26",
+        "title": "Principles of Management · Perbaikan proses",
+        "author": "OpenStax",
+        "source": "https://openstax.org/books/principles-management/pages/1-introduction",
+        "focus": "Perbaikan proses. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Manajemen",
+        "application": "Durasi check-in sangat bervariasi. Petakan langkah dari kedatangan sampai kunci. Ukur hasilnya melalui indikator berikut: waktu tunggu pada tiap langkah. Langkah berikutnya: uji perbaikan di langkah paling lambat.",
+        "questions": [
+          {
+            "prompt": "Durasi check-in sangat bervariasi. Apa langkah pertama yang tepat?",
+            "options": [
+              "Pelajari alasan kunjungan dan pengalaman tinggal",
+              "Uji petunjuk kedatangan bersama pengguna baru",
+              "Petakan langkah dari kedatangan sampai kunci"
+            ],
+            "correct": 2,
+            "explanation": "Petakan langkah dari kedatangan sampai kunci."
+          },
+          {
+            "prompt": "Durasi check-in sangat bervariasi. Bukti apa yang paling relevan?",
+            "options": [
+              "Waktu tunggu pada tiap langkah",
+              "Proporsi reservasi dari tamu berulang",
+              "Jumlah tamu yang perlu menelepon untuk arah"
+            ],
+            "correct": 0,
+            "explanation": "Waktu tunggu pada tiap langkah."
+          },
+          {
+            "prompt": "Durasi check-in sangat bervariasi. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Perbarui pesan sebelum kedatangan",
+              "Uji perbaikan di langkah paling lambat",
+              "Uji penawaran yang relevan"
+            ],
+            "correct": 1,
+            "explanation": "Uji perbaikan di langkah paling lambat."
+          }
+        ]
+      },
+      {
+        "id": "bite-27",
+        "title": "Introduction to Tourism and Hospitality in BC · Okupansi",
+        "author": "BCcampus",
+        "source": "https://opentextbc.ca/introtourism2e/chapter/operations/",
+        "focus": "Okupansi. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Operasi villa",
+        "application": "Delapan dari sepuluh malam tersedia terjual. Hitung okupansi delapan dibagi sepuluh. Ukur hasilnya melalui indikator berikut: okupansi sebesar delapan puluh persen. Langkah berikutnya: bandingkan dengan periode setara.",
+        "questions": [
+          {
+            "prompt": "Delapan dari sepuluh malam tersedia terjual. Apa langkah pertama yang tepat?",
+            "options": [
+              "Hitung okupansi delapan dibagi sepuluh",
+              "Jelaskan batas kewenangan dan jalur eskalasi",
+              "Urutkan menurut tenggat dan dampak"
+            ],
+            "correct": 0,
+            "explanation": "Hitung okupansi delapan dibagi sepuluh."
+          },
+          {
+            "prompt": "Delapan dari sepuluh malam tersedia terjual. Bukti apa yang paling relevan?",
+            "options": [
+              "Waktu tersedia sebelum tenggat",
+              "Okupansi sebesar delapan puluh persen",
+              "Kasus yang selesai sesuai kewenangan"
+            ],
+            "correct": 1,
+            "explanation": "Okupansi sebesar delapan puluh persen."
+          },
+          {
+            "prompt": "Delapan dari sepuluh malam tersedia terjual. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Tinjau satu keputusan bersama",
+              "Negosiasikan ulang satu tenggat",
+              "Bandingkan dengan periode setara"
+            ],
+            "correct": 2,
+            "explanation": "Bandingkan dengan periode setara."
+          }
+        ]
+      },
+      {
+        "id": "bite-28",
+        "title": "Principles of Marketing · Retensi",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/principles-marketing",
+        "focus": "Retensi. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pemasaran",
+        "application": "Tamu lama jarang kembali. Pelajari alasan kunjungan dan pengalaman tinggal. Ukur hasilnya melalui indikator berikut: proporsi reservasi dari tamu berulang. Langkah berikutnya: uji penawaran yang relevan.",
+        "questions": [
+          {
+            "prompt": "Tamu lama jarang kembali. Apa langkah pertama yang tepat?",
+            "options": [
+              "Tunjuk pemeriksa dan batas waktu",
+              "Pelajari alasan kunjungan dan pengalaman tinggal",
+              "Coba satu ide di rumah dan di tempat kerja"
+            ],
+            "correct": 1,
+            "explanation": "Pelajari alasan kunjungan dan pengalaman tinggal."
+          },
+          {
+            "prompt": "Tamu lama jarang kembali. Bukti apa yang paling relevan?",
+            "options": [
+              "Catatan hasil percobaan pertama",
+              "Kamar yang siap saat tamu tiba",
+              "Proporsi reservasi dari tamu berulang"
+            ],
+            "correct": 2,
+            "explanation": "Proporsi reservasi dari tamu berulang."
+          },
+          {
+            "prompt": "Tamu lama jarang kembali. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Uji penawaran yang relevan",
+              "Pilih kebiasaan yang layak diteruskan",
+              "Tinjau hasil bersama pemeriksa"
+            ],
+            "correct": 0,
+            "explanation": "Uji penawaran yang relevan."
+          }
+        ]
+      },
+      {
+        "id": "bite-29",
+        "title": "Organizational Behavior · Kepemimpinan",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/organizational-behavior",
+        "focus": "Kepemimpinan. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Kerja tim",
+        "application": "Petugas ragu mengambil keputusan kecil. Jelaskan batas kewenangan dan jalur eskalasi. Ukur hasilnya melalui indikator berikut: kasus yang selesai sesuai kewenangan. Langkah berikutnya: tinjau satu keputusan bersama.",
+        "questions": [
+          {
+            "prompt": "Petugas ragu mengambil keputusan kecil. Apa langkah pertama yang tepat?",
+            "options": [
+              "Bandingkan hasil dengan kondisi awal",
+              "Catat permintaan, PIC dan status",
+              "Jelaskan batas kewenangan dan jalur eskalasi"
+            ],
+            "correct": 2,
+            "explanation": "Jelaskan batas kewenangan dan jalur eskalasi."
+          },
+          {
+            "prompt": "Petugas ragu mengambil keputusan kecil. Bukti apa yang paling relevan?",
+            "options": [
+              "Kasus yang selesai sesuai kewenangan",
+              "Perubahan ukuran hasil yang disepakati",
+              "Konfirmasi pengantaran ke kamar"
+            ],
+            "correct": 0,
+            "explanation": "Kasus yang selesai sesuai kewenangan."
+          },
+          {
+            "prompt": "Petugas ragu mengambil keputusan kecil. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Tutup catatan sesudah dikonfirmasi",
+              "Tinjau satu keputusan bersama",
+              "Pilih praktik yang akan distandarkan"
+            ],
+            "correct": 1,
+            "explanation": "Tinjau satu keputusan bersama."
+          }
+        ]
+      }
+    ]
+  },
+  "2026-12-28": {
+    "week": "2026-12-28",
+    "startDate": "2026-12-28",
+    "title": "Membawa hasil belajar ke tahun depan",
+    "lessons": [
+      {
+        "id": "bite-30",
+        "title": "College Success · Transfer belajar",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/college-success",
+        "focus": "Transfer belajar. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pengembangan diri",
+        "application": "Bacaan menarik tetapi cepat dilupakan. Coba satu ide di rumah dan di tempat kerja. Ukur hasilnya melalui indikator berikut: catatan hasil percobaan pertama. Langkah berikutnya: pilih kebiasaan yang layak diteruskan.",
+        "questions": [
+          {
+            "prompt": "Bacaan menarik tetapi cepat dilupakan. Apa langkah pertama yang tepat?",
+            "options": [
+              "Coba satu ide di rumah dan di tempat kerja",
+              "Tinjau pendapatan per malam tersedia",
+              "Tampilkan fasilitas memasak yang tersedia"
+            ],
+            "correct": 0,
+            "explanation": "Coba satu ide di rumah dan di tempat kerja."
+          },
+          {
+            "prompt": "Bacaan menarik tetapi cepat dilupakan. Bukti apa yang paling relevan?",
+            "options": [
+              "Pertanyaan keluarga yang berubah menjadi reservasi",
+              "Catatan hasil percobaan pertama",
+              "Pendapatan kamar dibagi malam tersedia"
+            ],
+            "correct": 1,
+            "explanation": "Catatan hasil percobaan pertama."
+          },
+          {
+            "prompt": "Bacaan menarik tetapi cepat dilupakan. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Bandingkan villa pada periode yang setara",
+              "Uji foto dapur pada halaman villa",
+              "Pilih kebiasaan yang layak diteruskan"
+            ],
+            "correct": 2,
+            "explanation": "Pilih kebiasaan yang layak diteruskan."
+          }
+        ]
+      },
+      {
+        "id": "bite-31",
+        "title": "Principles of Management · Evaluasi program",
+        "author": "OpenStax",
+        "source": "https://openstax.org/books/principles-management/pages/1-introduction",
+        "focus": "Evaluasi program. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Manajemen",
+        "application": "Tim mencoba tiga perbaikan sekaligus. Bandingkan hasil dengan kondisi awal. Ukur hasilnya melalui indikator berikut: perubahan ukuran hasil yang disepakati. Langkah berikutnya: pilih praktik yang akan distandarkan.",
+        "questions": [
+          {
+            "prompt": "Tim mencoba tiga perbaikan sekaligus. Apa langkah pertama yang tepat?",
+            "options": [
+              "Minta contoh lalu rangkum kembali",
+              "Bandingkan hasil dengan kondisi awal",
+              "Uji petunjuk kedatangan bersama pengguna baru"
+            ],
+            "correct": 1,
+            "explanation": "Bandingkan hasil dengan kondisi awal."
+          },
+          {
+            "prompt": "Tim mencoba tiga perbaikan sekaligus. Bukti apa yang paling relevan?",
+            "options": [
+              "Jumlah tamu yang perlu menelepon untuk arah",
+              "Konfirmasi rekan atas rangkuman",
+              "Perubahan ukuran hasil yang disepakati"
+            ],
+            "correct": 2,
+            "explanation": "Perubahan ukuran hasil yang disepakati."
+          },
+          {
+            "prompt": "Tim mencoba tiga perbaikan sekaligus. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Pilih praktik yang akan distandarkan",
+              "Perbarui pesan sebelum kedatangan",
+              "Sepakati satu perubahan jadwal"
+            ],
+            "correct": 0,
+            "explanation": "Pilih praktik yang akan distandarkan."
+          }
+        ]
+      },
+      {
+        "id": "bite-32",
+        "title": "Introduction to Tourism and Hospitality in BC · Kinerja villa",
+        "author": "BCcampus",
+        "source": "https://opentextbc.ca/introtourism2e/chapter/operations/",
+        "focus": "Kinerja villa. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Operasi villa",
+        "application": "Harga rata-rata naik tetapi banyak malam kosong. Tinjau pendapatan per malam tersedia. Ukur hasilnya melalui indikator berikut: pendapatan kamar dibagi malam tersedia. Langkah berikutnya: bandingkan villa pada periode yang setara.",
+        "questions": [
+          {
+            "prompt": "Harga rata-rata naik tetapi banyak malam kosong. Apa langkah pertama yang tepat?",
+            "options": [
+              "Urutkan menurut tenggat dan dampak",
+              "Coba jelaskan tanpa melihat catatan",
+              "Tinjau pendapatan per malam tersedia"
+            ],
+            "correct": 2,
+            "explanation": "Tinjau pendapatan per malam tersedia."
+          },
+          {
+            "prompt": "Harga rata-rata naik tetapi banyak malam kosong. Bukti apa yang paling relevan?",
+            "options": [
+              "Pendapatan kamar dibagi malam tersedia",
+              "Waktu tersedia sebelum tenggat",
+              "Istilah yang dapat dijelaskan kembali"
+            ],
+            "correct": 0,
+            "explanation": "Pendapatan kamar dibagi malam tersedia."
+          },
+          {
+            "prompt": "Harga rata-rata naik tetapi banyak malam kosong. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Ulangi bagian yang terlupa besok",
+              "Bandingkan villa pada periode yang setara",
+              "Negosiasikan ulang satu tenggat"
+            ],
+            "correct": 1,
+            "explanation": "Bandingkan villa pada periode yang setara."
+          }
+        ]
+      },
+      {
+        "id": "bite-33",
+        "title": "Principles of Marketing · Ulasan tamu",
+        "author": "OpenStax",
+        "source": "https://openstax.org/details/books/principles-marketing",
+        "focus": "Ulasan tamu. Baca bagian terkait dalam buku dan contoh penerapan berikut.",
+        "minutes": 10,
+        "category": "Pemasaran",
+        "application": "Ulasan berulang menyebut petunjuk lokasi membingungkan. Uji petunjuk kedatangan bersama pengguna baru. Ukur hasilnya melalui indikator berikut: jumlah tamu yang perlu menelepon untuk arah. Langkah berikutnya: perbarui pesan sebelum kedatangan.",
+        "questions": [
+          {
+            "prompt": "Ulasan berulang menyebut petunjuk lokasi membingungkan. Apa langkah pertama yang tepat?",
+            "options": [
+              "Uji petunjuk kedatangan bersama pengguna baru",
+              "Tunjuk pemeriksa dan batas waktu",
+              "Bandingkan mutu dan total biaya"
+            ],
+            "correct": 0,
+            "explanation": "Uji petunjuk kedatangan bersama pengguna baru."
+          },
+          {
+            "prompt": "Ulasan berulang menyebut petunjuk lokasi membingungkan. Bukti apa yang paling relevan?",
+            "options": [
+              "Biaya per layanan yang memenuhi standar",
+              "Jumlah tamu yang perlu menelepon untuk arah",
+              "Kamar yang siap saat tamu tiba"
+            ],
+            "correct": 1,
+            "explanation": "Jumlah tamu yang perlu menelepon untuk arah."
+          },
+          {
+            "prompt": "Ulasan berulang menyebut petunjuk lokasi membingungkan. Apa tindak lanjut yang sesuai?",
+            "options": [
+              "Tinjau hasil bersama pemeriksa",
+              "Catat alasan memilih vendor",
+              "Perbarui pesan sebelum kedatangan"
+            ],
+            "correct": 2,
+            "explanation": "Perbarui pesan sebelum kedatangan."
+          }
+        ]
+      }
+    ]
+  }
+}

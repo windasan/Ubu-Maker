@@ -1,0 +1,3 @@
+# Ubu editorial photos
+
+Use varied, relevant photos from Jogja: rice fields, mountains, coast, Tugu, education, markets, and everyday life. Prefer modest clothing and family-friendly scenes; avoid alcohol, gambling and sexualized imagery. Reduce temple/church photos; use religious architecture only for articles specifically discussing that location. Do not repeat the same cover among the latest four stories. Use real property photos for villa listings. Mark illustrative photos when they show a different location from the article subject. Retain photo source and license records; optimize local WebP assets.

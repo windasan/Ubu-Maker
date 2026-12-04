@@ -1,0 +1,301 @@
+{
+  "title": "Bertumbuh bersama · diri, tim, dan pengelolaan villa",
+  "startDate": "2026-11-11",
+  "week": "2026-11-09",
+  "lessons": [
+    {
+      "id": "capacity",
+      "title": "Elevate",
+      "author": "Robert Glazer",
+      "category": "Pengembangan diri",
+      "source": "https://www.f15library.com/books/elevate-2",
+      "focus": "Empat kapasitas; mulai dari satu kebiasaan kecil.",
+      "minutes": 12,
+      "application": "Praktik UVI: pilih satu prioritas belajar, satu kebiasaan menjaga energi, dan satu bentuk dukungan untuk rekan. Catat satu tindakan kecil yang realistis dilakukan hari ini.",
+      "questions": [
+        {
+          "prompt": "Empat kapasitas dalam bacaan adalah…",
+          "options": [
+            "Kecepatan, jabatan, gaji, popularitas",
+            "Spiritual, intelektual, fisik, emosional",
+            "Penjualan, biaya, stok, promosi"
+          ],
+          "correct": 1,
+          "explanation": "Keempat kapasitas saling mendukung pertumbuhan."
+        },
+        {
+          "prompt": "Contoh peningkatan kapasitas intelektual di UVI?",
+          "options": [
+            "Belajar membaca laporan lalu mencoba memakainya",
+            "Menambah jam kerja tanpa evaluasi",
+            "Menghindari pertanyaan baru"
+          ],
+          "correct": 0,
+          "explanation": "Belajar dan menerapkan pengetahuan membangun kapasitas."
+        },
+        {
+          "prompt": "Langkah awal paling realistis?",
+          "options": [
+            "Mengubah semua kebiasaan sekaligus",
+            "Menunggu motivasi sempurna",
+            "Satu kebiasaan kecil yang dilakukan konsisten"
+          ],
+          "correct": 2,
+          "explanation": "Mulai kecil dan berkelanjutan."
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "title": "Business Writing Tips",
+      "author": "Robert Bullard",
+      "category": "Soft skill · komunikasi",
+      "source": "https://www.f15library.com/books/business-writing-tips",
+      "focus": "Baca bagian tujuan, pembaca, dan pesan utama.",
+      "minutes": 12,
+      "application": "Praktik UVI: saat handover chat tamu, tulis kebutuhan, tanggal menginap, status pembayaran, dan tindakan berikutnya. Gunakan bahasa sederhana dan jelas.",
+      "questions": [
+        {
+          "prompt": "Sebelum menulis pesan bisnis, tentukan…",
+          "options": [
+            "Tujuan dan pembacanya",
+            "Panjang pesan maksimal",
+            "Istilah paling rumit"
+          ],
+          "correct": 0,
+          "explanation": "Tulisan disesuaikan dengan tujuan dan kebutuhan pembaca."
+        },
+        {
+          "prompt": "Pembukaan penawaran villa sebaiknya…",
+          "options": [
+            "Menyimpan manfaat sampai akhir",
+            "Langsung menjelaskan manfaat yang relevan",
+            "Berisi singkatan internal"
+          ],
+          "correct": 1,
+          "explanation": "Pembaca perlu segera memahami manfaatnya."
+        },
+        {
+          "prompt": "Handover paling jelas memuat…",
+          "options": [
+            "Sudah dichat saja",
+            "Banyak emoji tanpa konteks",
+            "Status tamu dan tindakan berikutnya"
+          ],
+          "correct": 2,
+          "explanation": "Konteks dan tindakan membantu rekan melanjutkan pekerjaan."
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "How to Say Anything to Anyone",
+      "author": "Shari Harley",
+      "category": "Soft skill · kerja sama",
+      "source": "https://www.f15library.com/books/how-to-say-anything-to-anyone",
+      "focus": "Baca bagian aturan main dan bertanya daripada menebak.",
+      "minutes": 13,
+      "application": "Praktik UVI: jika tugas tertunda, klarifikasi hambatan kepada penanggung jawab. Sepakati ekspektasi dan waktu tindak lanjut tanpa memberi label buruk pada orangnya.",
+      "questions": [
+        {
+          "prompt": "Saat rekan tidak membalas pesan, langkah pertama?",
+          "options": [
+            "Menebak ia tidak peduli",
+            "Mengeluh ke semua orang",
+            "Bertanya dan mengklarifikasi"
+          ],
+          "correct": 2,
+          "explanation": "Klarifikasi mengurangi tindakan berdasarkan asumsi."
+        },
+        {
+          "prompt": "Mengapa aturan kerja perlu disepakati di awal?",
+          "options": [
+            "Agar ekspektasi dan masukan jelas",
+            "Agar tidak perlu komunikasi lagi",
+            "Agar semua orang selalu setuju"
+          ],
+          "correct": 0,
+          "explanation": "Kesepakatan membuat umpan balik lebih mudah dipahami."
+        },
+        {
+          "prompt": "Masukan yang membantu berfokus pada…",
+          "options": [
+            "Label pribadi",
+            "Perilaku spesifik dan perbaikan",
+            "Gosip tim"
+          ],
+          "correct": 1,
+          "explanation": "Bahas perilaku dan tindak lanjut, bukan menyerang pribadi."
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "The Checklist Manifesto",
+      "author": "Atul Gawande",
+      "category": "Technical skill · operasional villa",
+      "source": "https://www.f15library.com/books/the-checklist-manifesto",
+      "focus": "Baca bagian daftar periksa dan koordinasi tim.",
+      "minutes": 13,
+      "application": "Praktik UVI: sebelum tamu masuk, gunakan checklist titik penting seperti linen, kamar mandi, akses masuk, dan fasilitas yang dijanjikan. Catat siapa memeriksa serta eskalasi temuan yang belum selesai.",
+      "questions": [
+        {
+          "prompt": "Fungsi utama checklist adalah…",
+          "options": [
+            "Menggantikan semua keahlian",
+            "Mengurangi langkah penting yang terlupa",
+            "Menambah dokumen tanpa tindakan"
+          ],
+          "correct": 1,
+          "explanation": "Checklist mendukung orang terampil agar langkah penting tidak terlewat."
+        },
+        {
+          "prompt": "Jika pemeriksaan menemukan masalah yang belum selesai?",
+          "options": [
+            "Centang selesai agar cepat",
+            "Sembunyikan dari shift berikutnya",
+            "Catat, tentukan PIC, dan eskalasi"
+          ],
+          "correct": 2,
+          "explanation": "Temuan harus ditindaklanjuti sebelum dinyatakan selesai."
+        },
+        {
+          "prompt": "Untuk masalah tak terduga lintas divisi, checklist perlu mendukung…",
+          "options": [
+            "Komunikasi dan koordinasi",
+            "Keputusan sepihak tanpa informasi",
+            "Penghapusan tanggung jawab"
+          ],
+          "correct": 0,
+          "explanation": "Koordinasi diperlukan ketika masalah melibatkan banyak pihak."
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Financial Intelligence",
+      "author": "Karen Berman & Joe Knight",
+      "category": "Technical skill · keuangan",
+      "source": "https://www.f15library.com/books/financial-intelligence",
+      "focus": "Baca bagian laba-rugi dan kas.",
+      "minutes": 18,
+      "application": "Latihan UVI: pendapatan Rp10 juta dan beban Rp7 juta menghasilkan laba Rp3 juta. Jika sebagian pembayaran belum diterima, saldo kas dapat berbeda. Cocokkan transaksi, bukti, dan periode sebelum menyimpulkan kinerja villa.",
+      "questions": [
+        {
+          "prompt": "Pendapatan Rp10 juta dikurangi beban Rp7 juta menghasilkan laba…",
+          "options": [
+            "Rp17 juta",
+            "Rp7 juta",
+            "Rp3 juta"
+          ],
+          "correct": 2,
+          "explanation": "Laba = pendapatan dikurangi beban."
+        },
+        {
+          "prompt": "Apakah laba positif menjamin kas cukup?",
+          "options": [
+            "Tidak, waktu penerimaan dan pembayaran dapat berbeda",
+            "Ya, selalu",
+            "Kas dan laba adalah angka yang sama"
+          ],
+          "correct": 0,
+          "explanation": "Laba dan kas berbeda karena waktu dan sifat transaksi."
+        },
+        {
+          "prompt": "Saat meninjau laporan, yang perlu diperiksa adalah…",
+          "options": [
+            "Hanya warna grafik",
+            "Asumsi, bukti transaksi, dan periodenya",
+            "Hanya pendapatan tertinggi"
+          ],
+          "correct": 1,
+          "explanation": "Angka perlu konteks dan dasar yang dapat diperiksa."
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "title": "Contagious",
+      "author": "Jonah Berger",
+      "category": "Technical skill · pemasaran",
+      "source": "https://www.f15library.com/books/contagious",
+      "focus": "Baca tentang manfaat praktis dan cerita yang mudah dibagikan.",
+      "minutes": 15,
+      "application": "Praktik UVI: buat konten yang membantu tamu merencanakan liburan dan menunjukkan pengalaman villa secara jujur. Hubungkan konten ke penawaran yang relevan; ukur pertanyaan masuk dan booking, selain views.",
+      "questions": [
+        {
+          "prompt": "Konten yang bermanfaat bagi calon tamu adalah…",
+          "options": [
+            "Tips memilih villa sesuai kebutuhan keluarga",
+            "Janji fasilitas yang tidak tersedia",
+            "Views tinggi tanpa kaitan villa"
+          ],
+          "correct": 0,
+          "explanation": "Manfaat praktis memberi alasan untuk membagikan konten."
+        },
+        {
+          "prompt": "Cerita promosi yang baik menghubungkan cerita dengan…",
+          "options": [
+            "Produk yang sama sekali berbeda",
+            "Pengalaman dan nilai villa yang nyata",
+            "Klaim tanpa bukti"
+          ],
+          "correct": 1,
+          "explanation": "Cerita perlu membawa pesan yang relevan dengan produknya."
+        },
+        {
+          "prompt": "Untuk UVI, ukuran hasil konten sebaiknya mencakup…",
+          "options": [
+            "Likes saja",
+            "Jumlah posting saja",
+            "Lead dan booking yang dapat ditelusuri"
+          ],
+          "correct": 2,
+          "explanation": "Ukur hubungan kegiatan pemasaran dengan hasil bisnis."
+        }
+      ]
+    },
+    {
+      "id": "revenue",
+      "title": "Revenue Management for the Hospitality Industry",
+      "author": "David K. Hayes, Joshua D. Hayes & Peggy A. Hayes",
+      "category": "Technical skill · harga & okupansi",
+      "source": "https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/revenue-management-for-the-hospitality-industry-978-1-119-79077-8",
+      "focus": "Referensi buku di penerbit; gunakan materi praktik UVI di bawah untuk kuis. Buku lengkap dapat memerlukan pembelian.",
+      "minutes": 10,
+      "application": "Materi praktik UVI: okupansi = malam terjual ÷ malam tersedia. ADR = pendapatan akomodasi ÷ malam terjual. RevPAN = pendapatan akomodasi ÷ malam villa tersedia. Contoh satu villa tersedia 10 malam, terjual 6 malam, pendapatan Rp6 juta: okupansi 60%, ADR Rp1 juta, RevPAN Rp600 ribu. Pertimbangkan permintaan, musim, biaya channel, dan margin saat menyesuaikan harga; jangan mengejar penuh saja.",
+      "questions": [
+        {
+          "prompt": "Dari 10 malam tersedia, terjual 6. Okupansinya?",
+          "options": [
+            "40%",
+            "60%",
+            "100%"
+          ],
+          "correct": 1,
+          "explanation": "6 ÷ 10 × 100% = 60%."
+        },
+        {
+          "prompt": "Pendapatan Rp6 juta dari 6 malam terjual. ADR?",
+          "options": [
+            "Rp600 ribu",
+            "Rp6 juta",
+            "Rp1 juta"
+          ],
+          "correct": 2,
+          "explanation": "Rp6 juta ÷ 6 = Rp1 juta per malam terjual."
+        },
+        {
+          "prompt": "Dalam contoh tersebut, RevPAN adalah…",
+          "options": [
+            "Rp600 ribu",
+            "Rp1 juta",
+            "Rp6 juta"
+          ],
+          "correct": 0,
+          "explanation": "Rp6 juta ÷ 10 malam tersedia = Rp600 ribu."
+        }
+      ]
+    }
+  ]
+}

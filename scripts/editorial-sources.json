@@ -1,0 +1,26 @@
+{
+  "jogja": "https://images.unsplash.com/photo-1578469550956-0e16b69c6a3d?auto=format&w=1400&q=80",
+  "service-photo": "https://images.unsplash.com/photo-1552264192-1d51a4407c0b?auto=format&w=600&q=80",
+  "service-bbq": "https://images.unsplash.com/photo-1608517906802-bf5b6ae4bba6?auto=format&w=600&q=80",
+  "forest": "https://www.indonesia.travel/contentassets/3cd90d5e43d14dc899d4d26e38c46f7d/9-2.jpg",
+  "jogja-sawah": {
+    "page": "https://unsplash.com/photos/hpm2mVWHXx8",
+    "photographer": "Mike Panton",
+    "license": "Unsplash License"
+  },
+  "jogja-pantai": {
+    "page": "https://unsplash.com/photos/v2K3q4m1VqA",
+    "photographer": "Febryan Chandra Gunawan",
+    "license": "Unsplash License"
+  },
+  "jogja-gunung": {
+    "page": "https://unsplash.com/photos/7FdIrQ3bnZM",
+    "photographer": "Jeffrey Thümann",
+    "license": "Unsplash License"
+  },
+  "jogja-tugu": {
+    "page": "https://unsplash.com/photos/kCKI6QeD6tw",
+    "photographer": "Lusia Komala Widiastuti",
+    "license": "Unsplash License"
+  }
+}
