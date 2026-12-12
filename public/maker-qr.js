@@ -1,54 +1,67 @@
 var MakerQR = (() => {
   var __getOwnPropNames = Object.getOwnPropertyNames;
-  var __commonJS = (cb, mod) => function __require() {
-    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
-  };
+  var __commonJS = (cb, mod) =>
+    function __require() {
+      return (
+        mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = {exports: {}}).exports, mod),
+        mod.exports
+      );
+    };
 
   // ../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRMode.js
   var require_QRMode = __commonJS({
-    "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRMode.js"(exports, module) {
+    '../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRMode.js'(
+      exports,
+      module,
+    ) {
       module.exports = {
         MODE_NUMBER: 1 << 0,
         MODE_ALPHA_NUM: 1 << 1,
         MODE_8BIT_BYTE: 1 << 2,
-        MODE_KANJI: 1 << 3
+        MODE_KANJI: 1 << 3,
       };
-    }
+    },
   });
 
   // ../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QR8bitByte.js
   var require_QR8bitByte = __commonJS({
-    "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QR8bitByte.js"(exports, module) {
+    '../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QR8bitByte.js'(
+      exports,
+      module,
+    ) {
       var QRMode = require_QRMode();
       function QR8bitByte(data) {
         this.mode = QRMode.MODE_8BIT_BYTE;
         this.data = data;
       }
       QR8bitByte.prototype = {
-        getLength: function() {
+        getLength: function () {
           return this.data.length;
         },
-        write: function(buffer) {
+        write: function (buffer) {
           for (var i = 0; i < this.data.length; i++) {
             buffer.put(this.data.charCodeAt(i), 8);
           }
-        }
+        },
       };
       module.exports = QR8bitByte;
-    }
+    },
   });
 
   // ../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRMath.js
   var require_QRMath = __commonJS({
-    "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRMath.js"(exports, module) {
+    '../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRMath.js'(
+      exports,
+      module,
+    ) {
       var QRMath = {
-        glog: function(n) {
+        glog: function (n) {
           if (n < 1) {
-            throw new Error("glog(" + n + ")");
+            throw new Error('glog(' + n + ')');
           }
           return QRMath.LOG_TABLE[n];
         },
-        gexp: function(n) {
+        gexp: function (n) {
           while (n < 0) {
             n += 255;
           }
@@ -58,14 +71,18 @@ var MakerQR = (() => {
           return QRMath.EXP_TABLE[n];
         },
         EXP_TABLE: new Array(256),
-        LOG_TABLE: new Array(256)
+        LOG_TABLE: new Array(256),
       };
       for (i = 0; i < 8; i++) {
         QRMath.EXP_TABLE[i] = 1 << i;
       }
       var i;
       for (i = 8; i < 256; i++) {
-        QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4] ^ QRMath.EXP_TABLE[i - 5] ^ QRMath.EXP_TABLE[i - 6] ^ QRMath.EXP_TABLE[i - 8];
+        QRMath.EXP_TABLE[i] =
+          QRMath.EXP_TABLE[i - 4] ^
+          QRMath.EXP_TABLE[i - 5] ^
+          QRMath.EXP_TABLE[i - 6] ^
+          QRMath.EXP_TABLE[i - 8];
       }
       var i;
       for (i = 0; i < 255; i++) {
@@ -73,16 +90,19 @@ var MakerQR = (() => {
       }
       var i;
       module.exports = QRMath;
-    }
+    },
   });
 
   // ../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRPolynomial.js
   var require_QRPolynomial = __commonJS({
-    "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRPolynomial.js"(exports, module) {
+    '../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRPolynomial.js'(
+      exports,
+      module,
+    ) {
       var QRMath = require_QRMath();
       function QRPolynomial(num, shift) {
         if (num.length === void 0) {
-          throw new Error(num.length + "/" + shift);
+          throw new Error(num.length + '/' + shift);
         }
         var offset = 0;
         while (offset < num.length && num[offset] === 0) {
@@ -94,13 +114,13 @@ var MakerQR = (() => {
         }
       }
       QRPolynomial.prototype = {
-        get: function(index) {
+        get: function (index) {
           return this.num[index];
         },
-        getLength: function() {
+        getLength: function () {
           return this.num.length;
         },
-        multiply: function(e) {
+        multiply: function (e) {
           var num = new Array(this.getLength() + e.getLength() - 1);
           for (var i = 0; i < this.getLength(); i++) {
             for (var j = 0; j < e.getLength(); j++) {
@@ -109,7 +129,7 @@ var MakerQR = (() => {
           }
           return new QRPolynomial(num, 0);
         },
-        mod: function(e) {
+        mod: function (e) {
           if (this.getLength() - e.getLength() < 0) {
             return this;
           }
@@ -122,15 +142,18 @@ var MakerQR = (() => {
             num[x] ^= QRMath.gexp(QRMath.glog(e.get(x)) + ratio);
           }
           return new QRPolynomial(num, 0).mod(e);
-        }
+        },
       };
       module.exports = QRPolynomial;
-    }
+    },
   });
 
   // ../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRMaskPattern.js
   var require_QRMaskPattern = __commonJS({
-    "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRMaskPattern.js"(exports, module) {
+    '../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRMaskPattern.js'(
+      exports,
+      module,
+    ) {
       module.exports = {
         PATTERN000: 0,
         PATTERN001: 1,
@@ -139,14 +162,17 @@ var MakerQR = (() => {
         PATTERN100: 4,
         PATTERN101: 5,
         PATTERN110: 6,
-        PATTERN111: 7
+        PATTERN111: 7,
       };
-    }
+    },
   });
 
   // ../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRUtil.js
   var require_QRUtil = __commonJS({
-    "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRUtil.js"(exports, module) {
+    '../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRUtil.js'(
+      exports,
+      module,
+    ) {
       var QRMode = require_QRMode();
       var QRPolynomial = require_QRPolynomial();
       var QRMath = require_QRMath();
@@ -192,26 +218,27 @@ var MakerQR = (() => {
           [6, 28, 54, 80, 106, 132, 158],
           [6, 32, 58, 84, 110, 136, 162],
           [6, 26, 54, 82, 110, 138, 166],
-          [6, 30, 58, 86, 114, 142, 170]
+          [6, 30, 58, 86, 114, 142, 170],
         ],
-        G15: 1 << 10 | 1 << 8 | 1 << 5 | 1 << 4 | 1 << 2 | 1 << 1 | 1 << 0,
-        G18: 1 << 12 | 1 << 11 | 1 << 10 | 1 << 9 | 1 << 8 | 1 << 5 | 1 << 2 | 1 << 0,
-        G15_MASK: 1 << 14 | 1 << 12 | 1 << 10 | 1 << 4 | 1 << 1,
-        getBCHTypeInfo: function(data) {
+        G15: (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+        G18:
+          (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+        G15_MASK: (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1),
+        getBCHTypeInfo: function (data) {
           var d = data << 10;
           while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
-            d ^= QRUtil.G15 << QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15);
+            d ^= QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15));
           }
-          return (data << 10 | d) ^ QRUtil.G15_MASK;
+          return ((data << 10) | d) ^ QRUtil.G15_MASK;
         },
-        getBCHTypeNumber: function(data) {
+        getBCHTypeNumber: function (data) {
           var d = data << 12;
           while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
-            d ^= QRUtil.G18 << QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18);
+            d ^= QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18));
           }
-          return data << 12 | d;
+          return (data << 12) | d;
         },
-        getBCHDigit: function(data) {
+        getBCHDigit: function (data) {
           var digit = 0;
           while (data !== 0) {
             digit++;
@@ -219,10 +246,10 @@ var MakerQR = (() => {
           }
           return digit;
         },
-        getPatternPosition: function(typeNumber) {
+        getPatternPosition: function (typeNumber) {
           return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
         },
-        getMask: function(maskPattern, i, j) {
+        getMask: function (maskPattern, i, j) {
           switch (maskPattern) {
             case QRMaskPattern.PATTERN000:
               return (i + j) % 2 === 0;
@@ -235,23 +262,23 @@ var MakerQR = (() => {
             case QRMaskPattern.PATTERN100:
               return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0;
             case QRMaskPattern.PATTERN101:
-              return i * j % 2 + i * j % 3 === 0;
+              return ((i * j) % 2) + ((i * j) % 3) === 0;
             case QRMaskPattern.PATTERN110:
-              return (i * j % 2 + i * j % 3) % 2 === 0;
+              return (((i * j) % 2) + ((i * j) % 3)) % 2 === 0;
             case QRMaskPattern.PATTERN111:
-              return (i * j % 3 + (i + j) % 2) % 2 === 0;
+              return (((i * j) % 3) + ((i + j) % 2)) % 2 === 0;
             default:
-              throw new Error("bad maskPattern:" + maskPattern);
+              throw new Error('bad maskPattern:' + maskPattern);
           }
         },
-        getErrorCorrectPolynomial: function(errorCorrectLength) {
+        getErrorCorrectPolynomial: function (errorCorrectLength) {
           var a = new QRPolynomial([1], 0);
           for (var i = 0; i < errorCorrectLength; i++) {
             a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0));
           }
           return a;
         },
-        getLengthInBits: function(mode, type) {
+        getLengthInBits: function (mode, type) {
           if (1 <= type && type < 10) {
             switch (mode) {
               case QRMode.MODE_NUMBER:
@@ -263,7 +290,7 @@ var MakerQR = (() => {
               case QRMode.MODE_KANJI:
                 return 8;
               default:
-                throw new Error("mode:" + mode);
+                throw new Error('mode:' + mode);
             }
           } else if (type < 27) {
             switch (mode) {
@@ -276,7 +303,7 @@ var MakerQR = (() => {
               case QRMode.MODE_KANJI:
                 return 10;
               default:
-                throw new Error("mode:" + mode);
+                throw new Error('mode:' + mode);
             }
           } else if (type < 41) {
             switch (mode) {
@@ -289,13 +316,13 @@ var MakerQR = (() => {
               case QRMode.MODE_KANJI:
                 return 12;
               default:
-                throw new Error("mode:" + mode);
+                throw new Error('mode:' + mode);
             }
           } else {
-            throw new Error("type:" + type);
+            throw new Error('type:' + type);
           }
         },
-        getLostPoint: function(qrCode) {
+        getLostPoint: function (qrCode) {
           var moduleCount = qrCode.getModuleCount();
           var lostPoint = 0;
           var row = 0;
@@ -339,14 +366,30 @@ var MakerQR = (() => {
           }
           for (row = 0; row < moduleCount; row++) {
             for (col = 0; col < moduleCount - 6; col++) {
-              if (qrCode.isDark(row, col) && !qrCode.isDark(row, col + 1) && qrCode.isDark(row, col + 2) && qrCode.isDark(row, col + 3) && qrCode.isDark(row, col + 4) && !qrCode.isDark(row, col + 5) && qrCode.isDark(row, col + 6)) {
+              if (
+                qrCode.isDark(row, col) &&
+                !qrCode.isDark(row, col + 1) &&
+                qrCode.isDark(row, col + 2) &&
+                qrCode.isDark(row, col + 3) &&
+                qrCode.isDark(row, col + 4) &&
+                !qrCode.isDark(row, col + 5) &&
+                qrCode.isDark(row, col + 6)
+              ) {
                 lostPoint += 40;
               }
             }
           }
           for (col = 0; col < moduleCount; col++) {
             for (row = 0; row < moduleCount - 6; row++) {
-              if (qrCode.isDark(row, col) && !qrCode.isDark(row + 1, col) && qrCode.isDark(row + 2, col) && qrCode.isDark(row + 3, col) && qrCode.isDark(row + 4, col) && !qrCode.isDark(row + 5, col) && qrCode.isDark(row + 6, col)) {
+              if (
+                qrCode.isDark(row, col) &&
+                !qrCode.isDark(row + 1, col) &&
+                qrCode.isDark(row + 2, col) &&
+                qrCode.isDark(row + 3, col) &&
+                qrCode.isDark(row + 4, col) &&
+                !qrCode.isDark(row + 5, col) &&
+                qrCode.isDark(row + 6, col)
+              ) {
                 lostPoint += 40;
               }
             }
@@ -359,30 +402,36 @@ var MakerQR = (() => {
               }
             }
           }
-          var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+          var ratio = Math.abs((100 * darkCount) / moduleCount / moduleCount - 50) / 5;
           lostPoint += ratio * 10;
           return lostPoint;
-        }
+        },
       };
       module.exports = QRUtil;
-    }
+    },
   });
 
   // ../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel.js
   var require_QRErrorCorrectLevel = __commonJS({
-    "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel.js"(exports, module) {
+    '../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel.js'(
+      exports,
+      module,
+    ) {
       module.exports = {
         L: 1,
         M: 0,
         Q: 3,
-        H: 2
+        H: 2,
       };
-    }
+    },
   });
 
   // ../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRRSBlock.js
   var require_QRRSBlock = __commonJS({
-    "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRRSBlock.js"(exports, module) {
+    '../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRRSBlock.js'(
+      exports,
+      module,
+    ) {
       var QRErrorCorrectLevel = require_QRErrorCorrectLevel();
       function QRRSBlock(totalCount, dataCount) {
         this.totalCount = totalCount;
@@ -408,7 +457,7 @@ var MakerQR = (() => {
         [1, 70, 44],
         [2, 35, 17],
         [2, 35, 13],
-        // 4		
+        // 4
         [1, 100, 80],
         [2, 50, 32],
         [2, 50, 24],
@@ -423,7 +472,7 @@ var MakerQR = (() => {
         [4, 43, 27],
         [4, 43, 19],
         [4, 43, 15],
-        // 7		
+        // 7
         [2, 98, 78],
         [4, 49, 31],
         [2, 32, 14, 4, 33, 15],
@@ -438,7 +487,7 @@ var MakerQR = (() => {
         [3, 58, 36, 2, 59, 37],
         [4, 36, 16, 4, 37, 17],
         [4, 36, 12, 4, 37, 13],
-        // 10		
+        // 10
         [2, 86, 68, 2, 87, 69],
         [4, 69, 43, 1, 70, 44],
         [6, 43, 19, 2, 44, 20],
@@ -592,12 +641,14 @@ var MakerQR = (() => {
         [19, 148, 118, 6, 149, 119],
         [18, 75, 47, 31, 76, 48],
         [34, 54, 24, 34, 55, 25],
-        [20, 45, 15, 61, 46, 16]
+        [20, 45, 15, 61, 46, 16],
       ];
-      QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+      QRRSBlock.getRSBlocks = function (typeNumber, errorCorrectLevel) {
         var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
         if (rsBlock === void 0) {
-          throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+          throw new Error(
+            'bad rs block @ typeNumber:' + typeNumber + '/errorCorrectLevel:' + errorCorrectLevel,
+          );
         }
         var length = rsBlock.length / 3;
         var list = [];
@@ -611,7 +662,7 @@ var MakerQR = (() => {
         }
         return list;
       };
-      QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+      QRRSBlock.getRsBlockTable = function (typeNumber, errorCorrectLevel) {
         switch (errorCorrectLevel) {
           case QRErrorCorrectLevel.L:
             return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
@@ -626,47 +677,53 @@ var MakerQR = (() => {
         }
       };
       module.exports = QRRSBlock;
-    }
+    },
   });
 
   // ../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRBitBuffer.js
   var require_QRBitBuffer = __commonJS({
-    "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRBitBuffer.js"(exports, module) {
+    '../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/QRBitBuffer.js'(
+      exports,
+      module,
+    ) {
       function QRBitBuffer() {
         this.buffer = [];
         this.length = 0;
       }
       QRBitBuffer.prototype = {
-        get: function(index) {
+        get: function (index) {
           var bufIndex = Math.floor(index / 8);
-          return (this.buffer[bufIndex] >>> 7 - index % 8 & 1) == 1;
+          return ((this.buffer[bufIndex] >>> (7 - (index % 8))) & 1) == 1;
         },
-        put: function(num, length) {
+        put: function (num, length) {
           for (var i = 0; i < length; i++) {
-            this.putBit((num >>> length - i - 1 & 1) == 1);
+            this.putBit(((num >>> (length - i - 1)) & 1) == 1);
           }
         },
-        getLengthInBits: function() {
+        getLengthInBits: function () {
           return this.length;
         },
-        putBit: function(bit) {
+        putBit: function (bit) {
           var bufIndex = Math.floor(this.length / 8);
           if (this.buffer.length <= bufIndex) {
             this.buffer.push(0);
           }
           if (bit) {
-            this.buffer[bufIndex] |= 128 >>> this.length % 8;
+            this.buffer[bufIndex] |= 128 >>> (this.length % 8);
           }
           this.length++;
-        }
+        },
       };
       module.exports = QRBitBuffer;
-    }
+    },
   });
 
   // ../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/index.js
   var require_index = __commonJS({
-    "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/index.js"(exports, module) {
+    '../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode/index.js'(
+      exports,
+      module,
+    ) {
       var QR8bitByte = require_QR8bitByte();
       var QRUtil = require_QRUtil();
       var QRPolynomial = require_QRPolynomial();
@@ -681,21 +738,21 @@ var MakerQR = (() => {
         this.dataList = [];
       }
       QRCode.prototype = {
-        addData: function(data) {
+        addData: function (data) {
           var newData = new QR8bitByte(data);
           this.dataList.push(newData);
           this.dataCache = null;
         },
-        isDark: function(row, col) {
+        isDark: function (row, col) {
           if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
-            throw new Error(row + "," + col);
+            throw new Error(row + ',' + col);
           }
           return this.modules[row][col];
         },
-        getModuleCount: function() {
+        getModuleCount: function () {
           return this.moduleCount;
         },
-        make: function() {
+        make: function () {
           if (this.typeNumber < 1) {
             var typeNumber = 1;
             for (typeNumber = 1; typeNumber < 40; typeNumber++) {
@@ -711,14 +768,13 @@ var MakerQR = (() => {
                 buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber));
                 data.write(buffer);
               }
-              if (buffer.getLengthInBits() <= totalDataCount * 8)
-                break;
+              if (buffer.getLengthInBits() <= totalDataCount * 8) break;
             }
             this.typeNumber = typeNumber;
           }
           this.makeImpl(false, this.getBestMaskPattern());
         },
-        makeImpl: function(test, maskPattern) {
+        makeImpl: function (test, maskPattern) {
           this.moduleCount = this.typeNumber * 4 + 17;
           this.modules = new Array(this.moduleCount);
           for (var row = 0; row < this.moduleCount; row++) {
@@ -737,16 +793,24 @@ var MakerQR = (() => {
             this.setupTypeNumber(test);
           }
           if (this.dataCache === null) {
-            this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+            this.dataCache = QRCode.createData(
+              this.typeNumber,
+              this.errorCorrectLevel,
+              this.dataList,
+            );
           }
           this.mapData(this.dataCache, maskPattern);
         },
-        setupPositionProbePattern: function(row, col) {
+        setupPositionProbePattern: function (row, col) {
           for (var r = -1; r <= 7; r++) {
             if (row + r <= -1 || this.moduleCount <= row + r) continue;
             for (var c = -1; c <= 7; c++) {
               if (col + c <= -1 || this.moduleCount <= col + c) continue;
-              if (0 <= r && r <= 6 && (c === 0 || c === 6) || 0 <= c && c <= 6 && (r === 0 || r === 6) || 2 <= r && r <= 4 && 2 <= c && c <= 4) {
+              if (
+                (0 <= r && r <= 6 && (c === 0 || c === 6)) ||
+                (0 <= c && c <= 6 && (r === 0 || r === 6)) ||
+                (2 <= r && r <= 4 && 2 <= c && c <= 4)
+              ) {
                 this.modules[row + r][col + c] = true;
               } else {
                 this.modules[row + r][col + c] = false;
@@ -754,7 +818,7 @@ var MakerQR = (() => {
             }
           }
         },
-        getBestMaskPattern: function() {
+        getBestMaskPattern: function () {
           var minLostPoint = 0;
           var pattern = 0;
           for (var i = 0; i < 8; i++) {
@@ -767,7 +831,7 @@ var MakerQR = (() => {
           }
           return pattern;
         },
-        createMovieClip: function(target_mc, instance_name, depth) {
+        createMovieClip: function (target_mc, instance_name, depth) {
           var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
           var cs = 1;
           this.make();
@@ -788,7 +852,7 @@ var MakerQR = (() => {
           }
           return qr_mc;
         },
-        setupTimingPattern: function() {
+        setupTimingPattern: function () {
           for (var r = 8; r < this.moduleCount - 8; r++) {
             if (this.modules[r][6] !== null) {
               continue;
@@ -802,7 +866,7 @@ var MakerQR = (() => {
             this.modules[6][c] = c % 2 === 0;
           }
         },
-        setupPositionAdjustPattern: function() {
+        setupPositionAdjustPattern: function () {
           var pos = QRUtil.getPatternPosition(this.typeNumber);
           for (var i = 0; i < pos.length; i++) {
             for (var j = 0; j < pos.length; j++) {
@@ -813,7 +877,7 @@ var MakerQR = (() => {
               }
               for (var r = -2; r <= 2; r++) {
                 for (var c = -2; c <= 2; c++) {
-                  if (Math.abs(r) === 2 || Math.abs(c) === 2 || r === 0 && c === 0) {
+                  if (Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0)) {
                     this.modules[row + r][col + c] = true;
                   } else {
                     this.modules[row + r][col + c] = false;
@@ -823,24 +887,24 @@ var MakerQR = (() => {
             }
           }
         },
-        setupTypeNumber: function(test) {
+        setupTypeNumber: function (test) {
           var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
           var mod;
           for (var i = 0; i < 18; i++) {
-            mod = !test && (bits >> i & 1) === 1;
-            this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+            mod = !test && ((bits >> i) & 1) === 1;
+            this.modules[Math.floor(i / 3)][(i % 3) + this.moduleCount - 8 - 3] = mod;
           }
           for (var x = 0; x < 18; x++) {
-            mod = !test && (bits >> x & 1) === 1;
-            this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+            mod = !test && ((bits >> x) & 1) === 1;
+            this.modules[(x % 3) + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
           }
         },
-        setupTypeInfo: function(test, maskPattern) {
-          var data = this.errorCorrectLevel << 3 | maskPattern;
+        setupTypeInfo: function (test, maskPattern) {
+          var data = (this.errorCorrectLevel << 3) | maskPattern;
           var bits = QRUtil.getBCHTypeInfo(data);
           var mod;
           for (var v = 0; v < 15; v++) {
-            mod = !test && (bits >> v & 1) === 1;
+            mod = !test && ((bits >> v) & 1) === 1;
             if (v < 6) {
               this.modules[v][8] = mod;
             } else if (v < 8) {
@@ -850,7 +914,7 @@ var MakerQR = (() => {
             }
           }
           for (var h = 0; h < 15; h++) {
-            mod = !test && (bits >> h & 1) === 1;
+            mod = !test && ((bits >> h) & 1) === 1;
             if (h < 8) {
               this.modules[8][this.moduleCount - h - 1] = mod;
             } else if (h < 9) {
@@ -861,7 +925,7 @@ var MakerQR = (() => {
           }
           this.modules[this.moduleCount - 8][8] = !test;
         },
-        mapData: function(data, maskPattern) {
+        mapData: function (data, maskPattern) {
           var inc = -1;
           var row = this.moduleCount - 1;
           var bitIndex = 7;
@@ -873,7 +937,7 @@ var MakerQR = (() => {
                 if (this.modules[row][col - c] === null) {
                   var dark = false;
                   if (byteIndex < data.length) {
-                    dark = (data[byteIndex] >>> bitIndex & 1) === 1;
+                    dark = ((data[byteIndex] >>> bitIndex) & 1) === 1;
                   }
                   var mask = QRUtil.getMask(maskPattern, row, col - c);
                   if (mask) {
@@ -895,11 +959,11 @@ var MakerQR = (() => {
               }
             }
           }
-        }
+        },
       };
       QRCode.PAD0 = 236;
       QRCode.PAD1 = 17;
-      QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+      QRCode.createData = function (typeNumber, errorCorrectLevel, dataList) {
         var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
         var buffer = new QRBitBuffer();
         for (var i = 0; i < dataList.length; i++) {
@@ -913,7 +977,9 @@ var MakerQR = (() => {
           totalDataCount += rsBlocks[x].dataCount;
         }
         if (buffer.getLengthInBits() > totalDataCount * 8) {
-          throw new Error("code length overflow. (" + buffer.getLengthInBits() + ">" + totalDataCount * 8 + ")");
+          throw new Error(
+            'code length overflow. (' + buffer.getLengthInBits() + '>' + totalDataCount * 8 + ')',
+          );
         }
         if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
           buffer.put(0, 4);
@@ -933,7 +999,7 @@ var MakerQR = (() => {
         }
         return QRCode.createBytes(buffer, rsBlocks);
       };
-      QRCode.createBytes = function(buffer, rsBlocks) {
+      QRCode.createBytes = function (buffer, rsBlocks) {
         var offset = 0;
         var maxDcCount = 0;
         var maxEcCount = 0;
@@ -981,7 +1047,7 @@ var MakerQR = (() => {
         return data;
       };
       module.exports = QRCode;
-    }
+    },
   });
   return require_index();
 })();

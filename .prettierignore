@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules
+dist
+.next
+.vinext
+.wrangler
+.sites-runtime
+.agents
+outputs
+work
+
+# Vendored upstream sources are kept byte-identical to their package.
+build/sites-vite-plugin.ts
+
+# Data and generated files are not source: reformatting them changes payloads.
+*.json

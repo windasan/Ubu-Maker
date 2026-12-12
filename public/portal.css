@@ -1,1 +1,585 @@
-:root{--ink:#183e4d;--muted:#657982;--paper:#fff;--gold:#ef7c31;--line:#e1e9ed}body{font:15px/1.6 Arial,sans-serif;background:#fff}h1,h2,h3,.logo{font-family:Arial,sans-serif;font-weight:750;letter-spacing:-.6px}h1{font-size:clamp(30px,4vw,48px)}h2{font-size:clamp(24px,3vw,30px)}h3{font-size:21px}.wrap{max-width:1320px;padding-inline:5%}.demo{background:#edf8fa;color:#46727c;padding:5px;font-size:10px}header{background:#fff}.nav{min-height:78px;gap:18px}.identity{gap:8px}.identity img{width:48px;height:48px}.identity span{font-family:Arial;font-size:19px;font-weight:800}.identity small{font-size:8px}.navlinks{letter-spacing:0;font-size:12px;gap:18px}.language{border-radius:8px}.btn{background:#f0782e;border-color:#f0782e;border-radius:8px;font-weight:700;padding:12px 19px;color:white}.btn:hover{background:#d86320}.btn.outline{background:white;color:#00899c;border-color:#b7dce2}.productnav{background:white;border-bottom:1px solid var(--line)}.productnav .wrap{display:flex;gap:30px;overflow:auto;white-space:nowrap;padding-block:11px;font-size:13px;font-weight:700}.productnav a:hover{color:#00899c}.portalhero{background:linear-gradient(90deg,#005d77ef 0%,#008daacb 53%,#00506b22 100%),url('assets/donolayan.jpg') center 56%/cover;padding:44px 0 35px}.portalheading{color:white;max-width:780px}.portalheading h1{line-height:1.16;margin:14px 0}.portalheading p{margin:15px 0 25px;color:#e8f9fc}.portalhero .searchbox{margin:0;border-radius:14px;box-shadow:0 10px 35px #003b4b33}.searchbox{border:1px solid var(--line);border-radius:12px;margin-top:0;padding:23px}.tabs{gap:25px}.tab{font-size:14px;font-weight:700}.tab.active{color:#008b9e;border-color:#008b9e}input,select,textarea{border-radius:8px}label{letter-spacing:0;font-size:12px}section{padding:40px 0}.portalpromos{padding-bottom:12px}.promogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.promotile{min-height:202px;padding:25px;border-radius:14px;background:linear-gradient(120deg,#e0f6fa,#b5eaf1);position:relative;overflow:hidden}.promotile h3{font-size:25px;line-height:1.2}.promotile small{font-size:10px;font-weight:700;letter-spacing:1px}.promotile p{font-size:13px}.promotile b{font-size:12px}.promotile.photo{background:linear-gradient(90deg,#153d40df,#153d4040),url('assets/nara.jpg') center/cover;color:white}.promotile.peach{background:linear-gradient(120deg,#fff0d9,#ffdbb5)}.portalproperties{grid-template-columns:repeat(4,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #163d4c08;transition:transform .2s}.card:hover{transform:translateY(-3px)}.card img{height:195px}.cardbody{padding:17px}.card h3{font-size:18px}.cardtop{font-size:10px;letter-spacing:0}.cardbottom{display:block}.cardbottom strong{color:#e36c24;font-size:19px}.cardbottom>a{display:block;color:#00859b;font-size:12px;font-weight:700;margin-top:7px}.subtle{background:#f3f8fa}.extrasgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.extra{background:white;padding:24px;border:1px solid var(--line);border-radius:12px;display:flex;gap:18px}.extraicon{background:#e8f7fa;color:#008b9e;min-width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:26px}.extra h3{font-size:18px}.extra p{font-size:13px;color:var(--muted)}.extra a{font-size:12px;color:#008b9e;font-weight:bold}.brand{border-radius:12px;background:#f3fafb;padding:25px}.brand:nth-child(2){background:#f6f4ec}.brand h3{font-size:27px}.brandlogo{max-height:52px}.hotelspot{margin-top:24px}.hotelcard{display:grid;grid-template-columns:1fr 1.7fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;gap:30px}.hotelcard>div:last-child{padding:24px}.hotelcard p{font-size:13px}.hotelart{min-height:275px;background:linear-gradient(145deg,#104861,#00a4ad);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;position:relative;overflow:hidden}.hotelart:before{content:'';position:absolute;width:210px;height:220px;border:12px solid #ffffff18;transform:rotate(-20deg)}.hotelart span{font-size:45px;text-align:center;line-height:1.2;letter-spacing:6px;z-index:1}.hotelart b{font-size:17px}.hotelart small{font-size:9px;letter-spacing:1px;margin-top:35px}.roomgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.roomcard{padding:28px;border:1px solid var(--line);border-radius:12px}.roomcard strong{font-size:24px;color:#e36c24}.hotelresults .searchbox{margin-bottom:25px}.breakfast{display:flex;align-items:center;gap:12px;margin:20px 0}.breakfast input{width:20px;min-height:20px}.summary{background:#eef8fa;border-radius:12px}.partnerbanner{background:#e8f5f8;border-radius:14px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}.article img{border-radius:12px}.article h3{font-size:20px}.article p{font-size:14px}.article>a:last-child{color:#008b9e}.sectionhead{padding-top:35px}.sectionhead h1{font-size:38px}.notice{border-radius:9px}.filtergrid{background:#f1f7f9;border-radius:12px;padding:20px}footer{background:#153b4a;color:#d7e6ec}.footgrid .note,.legal{color:#b1c8d2}footer .identity img{background:#fff;border-radius:9px}footer .legalnav{border-color:#365767}.floatbar .btn{font-size:12px}.floatbar{bottom:12px}.eyebrow{letter-spacing:2px}.offer{border-radius:12px;background:#e6f6fa}.booksteps .active{border-color:#008b9e}html[dir=rtl] .navlinks{margin-left:0;margin-right:auto}@media(max-width:1000px){.portalproperties{grid-template-columns:repeat(2,1fr)}.extrasgrid{grid-template-columns:1fr}.navlinks{gap:11px}.promotile{padding:20px}.promotile h3{font-size:21px}}@media(max-width:640px){.nav{min-height:68px}.identity span{font-size:16px}.identity img{width:40px;height:40px}.productnav .wrap{gap:24px;font-size:12px}.portalhero{padding:28px 0 24px;background:linear-gradient(110deg,#005d77ed,#008daaab),url('assets/donolayan.jpg') center/cover}.portalheading h1{font-size:31px}.portalheading p{font-size:13px}.portalhero .searchbox{padding:16px}.tabs{gap:18px}.tab{font-size:12px}.searchgrid{gap:10px}.promogrid{display:flex;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.promotile{min-width:85%;scroll-snap-align:start}.portalproperties{grid-template-columns:1fr 1fr;gap:10px}.card img{height:135px}.cardbody{padding:12px}.card h3{font-size:15px}.card p{font-size:11px}.cardbottom strong{font-size:15px}.cardtop{display:block}.cardtop span+span{display:none}.cardbottom .note{font-size:10px}.cardbottom>a{font-size:11px}.hotelcard{grid-template-columns:1fr;gap:0}.hotelart{min-height:200px}.roomgrid{grid-template-columns:1fr}.row{gap:5px;margin-bottom:16px}.row h2{margin-bottom:6px}.row>a{font-size:12px}.partnerbanner{display:block}.partnerbanner .btn{margin-top:10px}.sectionhead h1{font-size:29px}.floatbar{right:10px}.floatbar .btn{padding:9px 12px}.footgrid{gap:20px}section{padding:30px 0}.extra{padding:18px}.searchgrid label:first-child{grid-column:1/-1}}
+:root {
+  --ink: #183e4d;
+  --muted: #657982;
+  --paper: #fff;
+  --gold: #ef7c31;
+  --line: #e1e9ed;
+}
+body {
+  font:
+    15px/1.6 Arial,
+    sans-serif;
+  background: #fff;
+}
+h1,
+h2,
+h3,
+.logo {
+  font-family: Arial, sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 48px);
+}
+h2 {
+  font-size: clamp(24px, 3vw, 30px);
+}
+h3 {
+  font-size: 21px;
+}
+.wrap {
+  max-width: 1320px;
+  padding-inline: 5%;
+}
+.demo {
+  background: #edf8fa;
+  color: #46727c;
+  padding: 5px;
+  font-size: 10px;
+}
+header {
+  background: #fff;
+}
+.nav {
+  min-height: 78px;
+  gap: 18px;
+}
+.identity {
+  gap: 8px;
+}
+.identity img {
+  width: 48px;
+  height: 48px;
+}
+.identity span {
+  font-family: Arial;
+  font-size: 19px;
+  font-weight: 800;
+}
+.identity small {
+  font-size: 8px;
+}
+.navlinks {
+  letter-spacing: 0;
+  font-size: 12px;
+  gap: 18px;
+}
+.language {
+  border-radius: 8px;
+}
+.btn {
+  background: #f0782e;
+  border-color: #f0782e;
+  border-radius: 8px;
+  font-weight: 700;
+  padding: 12px 19px;
+  color: white;
+}
+.btn:hover {
+  background: #d86320;
+}
+.btn.outline {
+  background: white;
+  color: #00899c;
+  border-color: #b7dce2;
+}
+.productnav {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.productnav .wrap {
+  display: flex;
+  gap: 30px;
+  overflow: auto;
+  white-space: nowrap;
+  padding-block: 11px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.productnav a:hover {
+  color: #00899c;
+}
+.portalhero {
+  background:
+    linear-gradient(90deg, #005d77ef 0%, #008daacb 53%, #00506b22 100%),
+    url('assets/donolayan.jpg') center 56% / cover;
+  padding: 44px 0 35px;
+}
+.portalheading {
+  color: white;
+  max-width: 780px;
+}
+.portalheading h1 {
+  line-height: 1.16;
+  margin: 14px 0;
+}
+.portalheading p {
+  margin: 15px 0 25px;
+  color: #e8f9fc;
+}
+.portalhero .searchbox {
+  margin: 0;
+  border-radius: 14px;
+  box-shadow: 0 10px 35px #003b4b33;
+}
+.searchbox {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-top: 0;
+  padding: 23px;
+}
+.tabs {
+  gap: 25px;
+}
+.tab {
+  font-size: 14px;
+  font-weight: 700;
+}
+.tab.active {
+  color: #008b9e;
+  border-color: #008b9e;
+}
+input,
+select,
+textarea {
+  border-radius: 8px;
+}
+label {
+  letter-spacing: 0;
+  font-size: 12px;
+}
+section {
+  padding: 40px 0;
+}
+.portalpromos {
+  padding-bottom: 12px;
+}
+.promogrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.promotile {
+  min-height: 202px;
+  padding: 25px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #e0f6fa, #b5eaf1);
+  position: relative;
+  overflow: hidden;
+}
+.promotile h3 {
+  font-size: 25px;
+  line-height: 1.2;
+}
+.promotile small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.promotile p {
+  font-size: 13px;
+}
+.promotile b {
+  font-size: 12px;
+}
+.promotile.photo {
+  background:
+    linear-gradient(90deg, #153d40df, #153d4040),
+    url('assets/nara.jpg') center/cover;
+  color: white;
+}
+.promotile.peach {
+  background: linear-gradient(120deg, #fff0d9, #ffdbb5);
+}
+.portalproperties {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px #163d4c08;
+  transition: transform 0.2s;
+}
+.card:hover {
+  transform: translateY(-3px);
+}
+.card img {
+  height: 195px;
+}
+.cardbody {
+  padding: 17px;
+}
+.card h3 {
+  font-size: 18px;
+}
+.cardtop {
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.cardbottom {
+  display: block;
+}
+.cardbottom strong {
+  color: #e36c24;
+  font-size: 19px;
+}
+.cardbottom > a {
+  display: block;
+  color: #00859b;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 7px;
+}
+.subtle {
+  background: #f3f8fa;
+}
+.extrasgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.extra {
+  background: white;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  gap: 18px;
+}
+.extraicon {
+  background: #e8f7fa;
+  color: #008b9e;
+  min-width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+}
+.extra h3 {
+  font-size: 18px;
+}
+.extra p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.extra a {
+  font-size: 12px;
+  color: #008b9e;
+  font-weight: bold;
+}
+.brand {
+  border-radius: 12px;
+  background: #f3fafb;
+  padding: 25px;
+}
+.brand:nth-child(2) {
+  background: #f6f4ec;
+}
+.brand h3 {
+  font-size: 27px;
+}
+.brandlogo {
+  max-height: 52px;
+}
+.hotelspot {
+  margin-top: 24px;
+}
+.hotelcard {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  gap: 30px;
+}
+.hotelcard > div:last-child {
+  padding: 24px;
+}
+.hotelcard p {
+  font-size: 13px;
+}
+.hotelart {
+  min-height: 275px;
+  background: linear-gradient(145deg, #104861, #00a4ad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.hotelart:before {
+  content: '';
+  position: absolute;
+  width: 210px;
+  height: 220px;
+  border: 12px solid #ffffff18;
+  transform: rotate(-20deg);
+}
+.hotelart span {
+  font-size: 45px;
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: 6px;
+  z-index: 1;
+}
+.hotelart b {
+  font-size: 17px;
+}
+.hotelart small {
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-top: 35px;
+}
+.roomgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.roomcard {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.roomcard strong {
+  font-size: 24px;
+  color: #e36c24;
+}
+.hotelresults .searchbox {
+  margin-bottom: 25px;
+}
+.breakfast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+.breakfast input {
+  width: 20px;
+  min-height: 20px;
+}
+.summary {
+  background: #eef8fa;
+  border-radius: 12px;
+}
+.partnerbanner {
+  background: #e8f5f8;
+  border-radius: 14px;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.article img {
+  border-radius: 12px;
+}
+.article h3 {
+  font-size: 20px;
+}
+.article p {
+  font-size: 14px;
+}
+.article > a:last-child {
+  color: #008b9e;
+}
+.sectionhead {
+  padding-top: 35px;
+}
+.sectionhead h1 {
+  font-size: 38px;
+}
+.notice {
+  border-radius: 9px;
+}
+.filtergrid {
+  background: #f1f7f9;
+  border-radius: 12px;
+  padding: 20px;
+}
+footer {
+  background: #153b4a;
+  color: #d7e6ec;
+}
+.footgrid .note,
+.legal {
+  color: #b1c8d2;
+}
+footer .identity img {
+  background: #fff;
+  border-radius: 9px;
+}
+footer .legalnav {
+  border-color: #365767;
+}
+.floatbar .btn {
+  font-size: 12px;
+}
+.floatbar {
+  bottom: 12px;
+}
+.eyebrow {
+  letter-spacing: 2px;
+}
+.offer {
+  border-radius: 12px;
+  background: #e6f6fa;
+}
+.booksteps .active {
+  border-color: #008b9e;
+}
+html[dir='rtl'] .navlinks {
+  margin-left: 0;
+  margin-right: auto;
+}
+@media (max-width: 1000px) {
+  .portalproperties {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .extrasgrid {
+    grid-template-columns: 1fr;
+  }
+  .navlinks {
+    gap: 11px;
+  }
+  .promotile {
+    padding: 20px;
+  }
+  .promotile h3 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 640px) {
+  .nav {
+    min-height: 68px;
+  }
+  .identity span {
+    font-size: 16px;
+  }
+  .identity img {
+    width: 40px;
+    height: 40px;
+  }
+  .productnav .wrap {
+    gap: 24px;
+    font-size: 12px;
+  }
+  .portalhero {
+    padding: 28px 0 24px;
+    background:
+      linear-gradient(110deg, #005d77ed, #008daaab),
+      url('assets/donolayan.jpg') center/cover;
+  }
+  .portalheading h1 {
+    font-size: 31px;
+  }
+  .portalheading p {
+    font-size: 13px;
+  }
+  .portalhero .searchbox {
+    padding: 16px;
+  }
+  .tabs {
+    gap: 18px;
+  }
+  .tab {
+    font-size: 12px;
+  }
+  .searchgrid {
+    gap: 10px;
+  }
+  .promogrid {
+    display: flex;
+    overflow: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+  .promotile {
+    min-width: 85%;
+    scroll-snap-align: start;
+  }
+  .portalproperties {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .card img {
+    height: 135px;
+  }
+  .cardbody {
+    padding: 12px;
+  }
+  .card h3 {
+    font-size: 15px;
+  }
+  .card p {
+    font-size: 11px;
+  }
+  .cardbottom strong {
+    font-size: 15px;
+  }
+  .cardtop {
+    display: block;
+  }
+  .cardtop span + span {
+    display: none;
+  }
+  .cardbottom .note {
+    font-size: 10px;
+  }
+  .cardbottom > a {
+    font-size: 11px;
+  }
+  .hotelcard {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .hotelart {
+    min-height: 200px;
+  }
+  .roomgrid {
+    grid-template-columns: 1fr;
+  }
+  .row {
+    gap: 5px;
+    margin-bottom: 16px;
+  }
+  .row h2 {
+    margin-bottom: 6px;
+  }
+  .row > a {
+    font-size: 12px;
+  }
+  .partnerbanner {
+    display: block;
+  }
+  .partnerbanner .btn {
+    margin-top: 10px;
+  }
+  .sectionhead h1 {
+    font-size: 29px;
+  }
+  .floatbar {
+    right: 10px;
+  }
+  .floatbar .btn {
+    padding: 9px 12px;
+  }
+  .footgrid {
+    gap: 20px;
+  }
+  section {
+    padding: 30px 0;
+  }
+  .extra {
+    padding: 18px;
+  }
+  .searchgrid label:first-child {
+    grid-column: 1/-1;
+  }
+}
