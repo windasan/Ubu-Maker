@@ -9,8 +9,19 @@ dist
 outputs
 work
 
-# Vendored upstream sources are kept byte-identical to their package.
+# Vendored trees are kept byte-identical to their upstream package.
+vendor
+public/vendor
+public/office-export
+components/ui
 build/sites-vite-plugin.ts
 
 # Data and generated files are not source: reformatting them changes payloads.
 *.json
+public/*.webmanifest
+pnpm-lock.yaml
+
+# Markdown and the served HTML pages keep their current layout.
+*.md
+public/*.html
+public/my-bite
