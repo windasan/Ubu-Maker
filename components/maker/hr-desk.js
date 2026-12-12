@@ -142,17 +142,15 @@
               'afterend',
               '<p><button id="hr-wa" class="secondary">Siapkan undangan WhatsApp</button></p>',
             );
-        root
-          .querySelector('#hr-promote')
-          ?.addEventListener('click', () =>
-            window.openStaffTransition(root, api, {
-              path: 'promote',
-              id: x.id,
-              name: d.name,
-              back: () => edit(id),
-              done: home,
-            }),
-          );
+        root.querySelector('#hr-promote')?.addEventListener('click', () =>
+          window.openStaffTransition(root, api, {
+            path: 'promote',
+            id: x.id,
+            name: d.name,
+            back: () => edit(id),
+            done: home,
+          }),
+        );
         root
           .querySelector('#hr-wa')
           ?.addEventListener('click', () =>

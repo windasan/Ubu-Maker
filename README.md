@@ -3,6 +3,7 @@
 Public villa catalog and concierge, with a protected Ubu Maker staff portal. Preserves existing Sites project and public access expiry.
 
 ## Runtime
+
 - Vinext/Cloudflare Worker, D1 binding `DB`.
 - Secret `OPENAI_API_KEY` is configured in Sites. Never commit it.
 - Existing public design retained as small vanilla JS/CSS; server-rendered HTML for 30 public URLs. React hydration is not required for the public pages.
@@ -14,14 +15,17 @@ Public villa catalog and concierge, with a protected Ubu Maker staff portal. Pre
 - AI only recommends catalog lodging, with official WhatsApp handoff. Date-sensitive Jogja queries enable web search and citations. Public chat capped at 12 requests/IP/hour and 200/day overall.
 
 ## Catalog evidence
+
 28 entries. 25 from the official ubuvilla.com catalog including existing four, plus Ubu Kinanthi, Buruj Wirokerten and KiwaKila from named listing sources retained per record. Instagram feeds could not be retrieved; completeness and current management are not claimed. Photos are retained only when previously verified; new entries show clear photo-pending tiles. No invented prices or capacities.
 Admin reviews set active/review/inactive; inactive entries are excluded from public server-rendered cards/details, client results and AI recommendations. Some direct OTA links verified; request remaining villa-specific links through Ubu WhatsApp.
 
 ## PWA and SEO
+
 Manifest, 192/512 icons and maskable icon, browser install prompt, offline page, and Ubu Maker shortcut. Only offline page and icons are cached. Account/API traffic bypasses service worker caching. Public pages have canonical, metadata, OG and Organization JSON-LD, sitemap and robots. Ubu Maker/API noindex and no-store. No claim of Google indexing/Search Console verification.
 Maps are ordinary external links, no eager map SDK. Chat code lazy-loaded. Images resized and compressed. Public JS+CSS budget 200 KB before compression. No measured Lighthouse/Core Web Vitals score; browser QA unavailable in this environment.
 
 ## Verification/build
+
 `node scripts/prepare-public.cjs`
 `node tests/auth.mjs` (isolated Miniflare D1 test data only)
 `node <sites-plugin>/scripts/build-site.mjs`
@@ -64,13 +68,12 @@ Daily Report business actions are now `supervisor_acknowledge` followed by `hr_a
 
 `tests/organization.mjs`, `tests/reports.mjs`, `tests/chief.mjs` and `tests/staff-groups.mjs` verify the updated access paths. Browser QA uses temporary synthetic fixtures, which are removed before packaging. The legacy auth/private-profile suites and full TypeScript check already fail on the unmodified source; compare the baseline before attributing these to the workspace change.
 
-
 ## HR data approvals and Ubu Maker to Be (17 November 2026)
 
 - `hr-access.ts` derives team access from enabled HR/HR & GA assignments (interns excluded). HR supervisors, including Vestika U01009, apply changes directly; HR team members including Shafira U01032 submit proposals. Kunto retains owner oversight; Nandar receives notifications and management selection decisions.
 - `hr-desk.ts` stores proposals, before/after values, version guards and review history. Optional values can be cleared. Deleting a person means deactivation/archive; records are retained. Contacts update both roster and member profiles, invalidate existing invitation/reset links where relevant, and deactivation revokes sessions. Existing login accounts retain employee IDs. Creating a personnel record does not create a login account.
 - `hiring.ts` stores positions, private PDF CVs, human-reviewed candidate data, stage history and HR-to-management approvals. HR Supervisor explicitly submits a candidate for management review; Nandar or Kunto records a final decision. No automatic candidate ranking or hiring decisions.
-- `public/hiring.js` reads text PDFs locally with bundled PDF.js 6.5.438. The form fills only empty fields and requires human confirmation. Scanned/image PDFs use manual entry; no OCR or external AI service is configured. CV files are limited to 4 MB; automatic extraction to 30 pages. PDFs are downloaded as authenticated attachments, never public links.
+- `components/maker/hiring.js` reads text PDFs locally with bundled PDF.js 6.5.438. The form fills only empty fields and requires human confirmation. Scanned/image PDFs use manual entry; no OCR or external AI service is configured. CV files are limited to 4 MB; automatic extraction to 30 pages. PDFs are downloaded as authenticated attachments, never public links.
 - `maker_notifications` powers in-app HR/recruitment updates and unread counts. This does not claim email, WhatsApp or OS push delivery. New automation must continue to follow the Apps Script owner rule in AGENTS.md.
 - Web Administrator 2026 remains available as a read-only archive; old score writes and assessment ingestion are closed. Its previous reviewer permissions remain intact.
 - Runtime table creation uses `CREATE TABLE IF NOT EXISTS` on authenticated endpoints; existing data bindings are unchanged. HR tables include `hr_changes`, `hr_revisions`, `hr_person_details`, `maker_notifications`, `hiring_positions`, `hiring_candidates`, and `hiring_events`.

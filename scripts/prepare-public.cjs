@@ -50,7 +50,7 @@ const ctx = {
 };
 vm.createContext(ctx);
 for (const name of ['catalog', 'app', 'portal', 'upgrade', 'compact'])
-  vm.runInContext(fs.readFileSync(`public/${name}.js`, 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(`components/public/${name}.js`, 'utf8'), ctx);
 const catalog = JSON.parse(fs.readFileSync('lib/catalog.json', 'utf8'));
 const posts = JSON.parse(fs.readFileSync('lib/blog-posts.json', 'utf8'));
 const routes = [

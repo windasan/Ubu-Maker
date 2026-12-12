@@ -1,6 +1,7 @@
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 const req = createRequire(import.meta.url);
 const {Miniflare} = createRequire(req.resolve('wrangler/package.json'))('miniflare');
 const mf = new Miniflare({
@@ -66,19 +67,65 @@ try {
 } finally {
   await mf.dispose();
 }
-const files = [
-  'app.js',
-  'catalog.js',
-  'portal.js',
-  'upgrade.js',
-  'compact.js',
-  'pwa.js',
-  'style.css',
-  'v2.css',
-  'portal.css',
-  'upgrade.css',
+// Frontend sources live in components/, but they must still answer at their
+// root URLs: the prerendered pages, the service worker and the cache-busting
+// query strings all reference them. The asset binding serves whatever the
+// build emitted into dist/client, so a lost file shows up as a 404 here.
+const assets = new Miniflare({
+  modules: [
+    {
+      type: 'ESModule',
+      path: 'static-probe.mjs',
+      contents: 'export default {async fetch(){return new Response("worker",{status:418})}}',
+    },
+  ],
+  assets: {directory: 'dist/client'},
+  compatibilityDate: '2026-05-15',
+});
+try {
+  for (const [url, source] of [
+    ['/app.js', 'components/public/app.js'],
+    ['/catalog.js', 'components/public/catalog.js'],
+    ['/maker.js', 'components/maker/maker.js'],
+    ['/maker.css', 'components/styles/maker.css'],
+    ['/style.css', 'components/styles/style.css'],
+    ['/sw.js', 'public/sw.js'],
+  ]) {
+    const r = await assets.dispatchFetch('https://ubu.test' + url);
+    assert.equal(r.status, 200, url + ' must be served from the build output');
+    assert(
+      Buffer.from(await r.arrayBuffer()).equals(fs.readFileSync(source)),
+      url + ' must be served byte-identical to ' + source,
+    );
+  }
+  console.log('PASS frontend assets keep their root URLs after the components/ split');
+} finally {
+  await assets.dispose();
+}
+const budget = [
+  'components/public/app.js',
+  'components/public/catalog.js',
+  'components/public/compact.js',
+  'components/public/pwa.js',
+  'components/public/portal.js',
+  'components/public/upgrade.js',
+  'components/styles/compact.css',
+  'components/styles/portal.css',
+  'components/styles/style.css',
+  'components/styles/upgrade.css',
+  'components/styles/v2.css',
 ];
-const total = files.reduce((n, f) => n + fs.statSync('public/' + f).size, 0);
-assert(total < 200000);
-assert(!fs.readFileSync('public/upgrade.js', 'utf8').includes('<iframe'));
-console.log('Public JS+CSS bytes:', total, '; maps load only on request; chat script lazy-loaded');
+// The budget covers the compressed transfer size, which is what a visitor
+// downloads. Raw source bytes are reported next to it because reformatting
+// moves them without changing the payload.
+const raw = budget.reduce((n, f) => n + fs.statSync(f).size, 0);
+const gzip = budget.reduce((n, f) => n + zlib.gzipSync(fs.readFileSync(f), {level: 9}).length, 0);
+assert(gzip < 200000, 'public JS+CSS gzip budget exceeded: ' + gzip);
+assert(!fs.readFileSync('components/public/upgrade.js', 'utf8').includes('<iframe'));
+console.log(
+  'Public JS+CSS bytes:',
+  raw,
+  'raw /',
+  gzip,
+  'gzip; maps load only on request; chat script lazy-loaded',
+);

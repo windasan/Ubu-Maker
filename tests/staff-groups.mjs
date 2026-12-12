@@ -42,7 +42,7 @@ const context = vm.createContext({
   },
   document: {querySelector: () => host, createElement: element},
 });
-vm.runInContext(fs.readFileSync('public/directory-tools.js', 'utf8'), context);
+vm.runInContext(fs.readFileSync('components/maker/directory-tools.js', 'utf8'), context);
 for (const [input, expected] of [
   ['Kantor', 'Office'],
   ['Office', 'Office'],
@@ -93,7 +93,7 @@ search.input();
 assert(rows.every(r => r.hidden));
 assert.equal(count.textContent, '0 pegawai');
 // Run the audit module in the shared browser scope, outside maker.js's closure.
-vm.runInContext(fs.readFileSync('public/hr-work.js', 'utf8'), context);
+vm.runInContext(fs.readFileSync('components/maker/hr-work.js', 'utf8'), context);
 const roster = ['Kantor', 'Villa full-operate', 'Internship'].map((category, i) => ({
   id: String(i),
   category,
@@ -140,7 +140,7 @@ assert.equal(
 );
 assert.equal(notice.children[1].textContent, 'Muat ulang daftar');
 assert(!host.innerHTML.includes('is not defined'));
-assert(fs.readFileSync('public/maker.js', 'utf8').includes('Kuis & Survei'));
+assert(fs.readFileSync('components/maker/maker.js', 'utf8').includes('Kuis & Survei'));
 console.log(
   'PASS shared employee categories, category switching, search, and audit roster rendering',
 );
