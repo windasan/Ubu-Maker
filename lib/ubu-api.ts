@@ -462,10 +462,13 @@ export async function api(req: Request, path: string) {
       if (count.count > 1) return json({message});
       const token = random(),
         digest = await hash(token);
-      await db()
-        .prepare('INSERT INTO resets VALUES (?,?,?)')
-        .bind(digest, u.id, now() + 1800)
-        .run();
+      await db().batch([
+        // Only the newest recovery link stays usable.
+        db().prepare('DELETE FROM resets WHERE member=?').bind(u.id),
+        db()
+          .prepare('INSERT INTO resets VALUES (?,?,?)')
+          .bind(digest, u.id, now() + 1800),
+      ]);
       try {
         await sendRecoveryEmail(E(), u, token);
         await log(u, 'password.recovery.emailed', u.id);
@@ -935,10 +938,13 @@ export async function api(req: Request, path: string) {
         fail('Pemulihan email belum aktif. Hubungkan Apps Script Ubu Maker terlebih dahulu.', 503);
       const token = random(),
         digest = await hash(token);
-      await db()
-        .prepare('INSERT INTO resets VALUES (?,?,?)')
-        .bind(digest, t.id, now() + 1800)
-        .run();
+      await db().batch([
+        // Only the newest recovery link stays usable.
+        db().prepare('DELETE FROM resets WHERE member=?').bind(t.id),
+        db()
+          .prepare('INSERT INTO resets VALUES (?,?,?)')
+          .bind(digest, t.id, now() + 1800),
+      ]);
       try {
         await sendRecoveryEmail(E(), t, token);
       } catch {
@@ -967,6 +973,8 @@ export async function api(req: Request, path: string) {
           .prepare('UPDATE members SET password=? WHERE id=?')
           .bind(await password(validPass(b.password)), u.id),
         db().prepare('DELETE FROM sessions WHERE member=?').bind(u.id),
+        // An outstanding recovery link must not survive the password change.
+        db().prepare('DELETE FROM resets WHERE member=?').bind(u.id),
       ]);
       return json({message: 'Password Kunto diperbarui. Silakan login.'});
     }

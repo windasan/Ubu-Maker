@@ -145,13 +145,18 @@ async function invite(db: any, r: any, h: any, wa = false) {
   if (!row || row.status !== 'active' || row.confirmed || row.password_changed)
     fail('Akun tidak memerlukan verifikasi awal.', 409);
   const token = h.random(),
-    password = recoveryPassword(),
-    expires = now() + 86400;
+    expires = now() + 86400,
+    password = wa ? '' : recoveryPassword();
+  // A WhatsApp invitation carries only the activation link: the member sets
+  // their own password, so no temporary password is created that could travel
+  // inside a chat message or a URL. The email channel sends both through Apps
+  // Script, so the browser never sees them.
+  const inviteHash = wa ? 'whatsapp-activation' : await h.password(password);
   const locked = await db
     .prepare(
       'UPDATE employee_onboarding SET expires=?,invite_token=?,invite_hash=? WHERE member=? AND expires<=? AND confirmed=0 AND password_changed=0 RETURNING employee',
     )
-    .bind(expires, await h.hash(token), await h.password(password), r.member, now())
+    .bind(expires, await h.hash(token), inviteHash, r.member, now())
     .first();
   if (!locked) fail('Undangan masih berlaku.', 409);
   try {
@@ -185,12 +190,11 @@ async function invite(db: any, r: any, h: any, wa = false) {
           encodeURIComponent(
             'Halo ' +
               r.name +
-              ', silakan verifikasi akun pribadi Ubu Maker dalam 24 jam. ID ' +
+              ', silakan aktifkan akun pribadi Ubu Maker dalam 24 jam. ID ' +
               r.employee +
-              ', password sementara ' +
-              password +
-              '. https://ubu.team/ubu-maker#verify=' +
-              token,
+              '. https://ubu.team/ubu-maker#activate=' +
+              token +
+              '. Buat password pribadi Anda sendiri di tautan tersebut.',
           ),
       }
     : {sent: true};
