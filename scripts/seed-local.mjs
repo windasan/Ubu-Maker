@@ -8,7 +8,7 @@
 //   node scripts/seed-local.mjs            # migrate + seed
 //   node scripts/seed-local.mjs --reset    # wipe local D1 first, then seed
 //
-// Accounts use the same PBKDF2 format as lib/ubu-api.ts so they log in
+// Accounts use the same PBKDF2 format as lib/api/_context.ts so they log in
 // through the normal /api/login endpoint.
 
 import {execFileSync} from 'node:child_process';
@@ -27,7 +27,7 @@ const DATABASE_ID = '00000000-0000-4000-8000-000000000000';
 const args = process.argv.slice(2);
 const reset = args.includes('--reset');
 
-// --- password helpers (mirror lib/ubu-api.ts) --------------------------
+// --- password helpers (mirror lib/api/_context.ts) --------------------
 
 const encoder = new TextEncoder();
 

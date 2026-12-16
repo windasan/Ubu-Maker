@@ -31,6 +31,7 @@ Maps are ordinary external links, no eager map SDK. Chat code lazy-loaded. Image
 `node <sites-plugin>/scripts/build-site.mjs`
 `node tests/build.mjs`
 `node tests/public-routing.mjs` (path routing, canonical URLs, legacy `#/` links)
+`node tests/api-routes.mjs` (API route table order, onboarding gate whitelist)
 The schema migration is generated via Drizzle. Added case-insensitive nickname uniqueness in the first, not-yet-applied migration.
 
 ## Ubu Team automation (17 October 2026)

@@ -24,11 +24,11 @@ Prinsip: **pindahkan dulu, ubah perilaku belakangan.** Setiap langkah harus bisa
 
 Kode saat ini tidak bisa direview: baris sepanjang 2.439 karakter di `lib/ubu-api.ts`, 3.343 di `lib/report-api.ts`, 4.882 di `public/maker.js`. Refactor tanpa formatting menghasilkan diff yang mustahil diverifikasi.
 
-- [ ] Tambahkan Prettier sebagai devDependency + file `.prettierrc`
-- [ ] Format `lib/`, `app/`, `public/*.js`, `scripts/`, `tests/`
-- [ ] **Commit terpisah** (`:art: chore: format with prettier`) —_diff besar tapi mekanis
-- [ ] Pastikan `node tests/build.mjs` tetap lulus setelah format
-- [ ] Catat baseline: jumlah baris, ukuran `public/`, hasil semua test
+- [x] Tambahkan Prettier sebagai devDependency + file `.prettierrc`
+- [x] Format `lib/`, `app/`, `public/*.js`, `scripts/`, `tests/`
+- [x] **Commit terpisah** (`:art: chore: format with prettier`) —_diff besar tapi mekanis
+- [x] Pastikan `node tests/build.mjs` tetap lulus setelah format
+- [x] Catat baseline: jumlah baris, ukuran `public/`, hasil semua test
 
 > ⚠️ Jangan
  gabungkan commit format dengan refactor fungsional. Selalu pisahkan.
@@ -44,13 +44,13 @@ components/
   styles/         # style.css, v2.css, portal.css, upgrade.css, compact.css, maker.css
 ```
 
-- [ ] `git mv public/{app,catalog,portal,upgrade,compact,chat,pwa}.js components/public/`
-- [ ] `git mv public/{maker,reports,hr-desk,hiring,...}.js components/maker/`
-- [ ] `git mv public/*.css components/styles/`
-- [ ] Perbarui semua `<script src>` / `<link href>` di `public/maker.html`, `public/owner-maintenance.html`, `public/offline.html`
-- [ ] Perbarui `scripts/prepare-public.cjs` (baca dari `components/public/`)
-- [ ] Perbarui `tests/build.mjs` (daftar file anggaran JS+CSS)
-- [ ] Verifikasi: `node tests/build.mjs` lulus (anggaran < 200 KB)
+- [x] `git mv public/{app,catalog,portal,upgrade,compact,chat,pwa}.js components/public/`
+- [x] `git mv public/{maker,reports,hr-desk,hiring,...}.js components/maker/`
+- [x] `git mv public/*.css components/styles/`
+- [x] Perbarui semua `<script src>` / `<link href>` di `public/maker.html`, `public/owner-maintenance.html`, `public/offline.html`
+- [x] Perbarui `scripts/prepare-public.cjs` (baca dari `components/public/`)
+- [x] Perbarui `tests/build.mjs` (daftar file anggaran JS+CSS)
+- [x] Verifikasi: `node tests/build.mjs` lulus (anggaran < 200 KB)
 
 > ⚠️ `public/*.js` dimuat via `<script>` non-module. Memindah file **tidak** mengubah urutan muat — jaga urutan tag persis.
 
@@ -71,10 +71,31 @@ lib/api/
   misc.ts          # maintenance/*, creative/*, owner-review/*, automation/*
 ```
 
-- [ ] Ekstrak helper ke `lib/api/_context.ts` (tidak mengubah logika)
-- [ ] Ubah if-chain menjadi tabel `{ prefix, methods, handler, auth }`
-- [ ] **Perhatikan urutan**: `preview/` dievaluasi sebelum blok lain; `makerDemo()` mengintervensi sebelum autentikasi. Pertahankan urutan persis.
-- [ ] Uji: `node tests/auth.mjs`, `node tests/reports.mjs`, `node tests/hr-desk-hiring.mjs`
+- [x] Ekstrak helper ke `lib/api/_context.ts` (tidak mengubah logika)
+- [x] Ubah if-chain menjadi tabel `{ prefix, methods, handler, auth }`
+- [x] **Perhatikan urutan**: `preview/` dievaluasi sebelum blok lain; `makerDemo()` mengintervensi sebelum autentikasi. Pertahankan urutan persis.
+- [x] Uji: `node tests/auth.mjs`, `node tests/reports.mjs`, `node tests/hr-desk-hiring.mjs`
+
+**Selesai 16 Desember 2026.** `lib/ubu-api.ts` (1.079 baris) dihapus dan diganti
+`lib/api/`. `lib/api/_router.ts` memegang tabel rute dalam urutan dispatch asli,
+dibagi dua: `EARLY_ROUTES` (9 rute yang menjawab sebelum gate onboarding) dan
+`ROUTES` (37 rute sisanya). `_context.ts` memegang helper bersama; `auth`,
+`people`, `catalog`, `hr`, `reports`, `people-ops`, `org`, dan `misc` memegang
+handler. Tiap rute mendeklarasikan `path`/`prefix`, `method`, `auth` (`member`
+atau daftar peran), dan `gate` bila handler butuh onboarding gate eksplisit.
+
+Tiga detail yang tidak terlihat dari daftar di atas dan harus dijaga:
+
+1. **Daftar `NO_GATE`** berisi 12 path yang melewati onboarding gate. Path lain
+   tetap digate untuk anggota yang login dan onboardingsnya belum selesai.
+2. **`elevate/push` dan `notifications/subscribe`** harus dievaluasi sebelum
+   prefix `elevate/`, kalau tidak keduanya tertangkap prefix tersebut.
+3. **`preview/` hanya menjawab GET**; method lain jatuh ke 404.
+
+`tests/api-routes.mjs` mengunci urutan tabel, daftar `NO_GATE`, dan 46
+resolusi path. Verifikasi: 20 suite, 13 lulus dan 7 gagal — ketujuhnya gagal
+identik pada baseline yang tidak dimodifikasi (terbukti lewat `git stash`).
+`tsc` tetap 91 diagnostic.
 
 ## 1.3 Pisahkan query D1 dari handler
 
@@ -176,7 +197,7 @@ type Route = {
 
 ## 2.3 Header `oai-authenticated-user-*` — konfirmasi produksi
 
-**Risiko:** `owner/reset` ([lib/ubu-api.ts:171](lib/ubu-api.ts#L171)) mengizinkan reset password `super_admin` hanya dari header `oai-authenticated-user-email`. Plugin dev stripping header client, tapi **perilaku edge produksi belum diverifikasi di repo**.
+**Risiko:** `owner/reset` ([lib/api/auth.ts:227](lib/api/auth.ts#L227)) mengizinkan reset password `super_admin` hanya dari header `oai-authenticated-user-email`. Plugin dev stripping header client, tapi **perilaku edge produksi belum diverifikasi di repo**.
 
 - [ ] Konfirmasi platform stripping header client di produksi
 - [ ] Jika tidak dijamin: tambahkan lapis kedua (mis. session + CSRF token)
