@@ -21,7 +21,7 @@ Admin reviews set active/review/inactive; inactive entries are excluded from pub
 
 ## PWA and SEO
 
-Manifest, 192/512 icons and maskable icon, browser install prompt, offline page, and Ubu Maker shortcut. Only offline page and icons are cached. Account/API traffic bypasses service worker caching. Public pages have canonical, metadata, OG and Organization JSON-LD, sitemap and robots. Ubu Maker/API noindex and no-store. No claim of Google indexing/Search Console verification.
+Manifest, 192/512 icons and maskable icon, browser install prompt, offline page, and Ubu Maker shortcut. Only offline page and icons are cached. Account/API traffic bypasses service worker caching. Public pages have canonical, metadata, OG and Organization JSON-LD, sitemap and robots. Public pages are addressed by path (`/about`, `/villas`, `/offers/new`); the hash is reserved for transactional flows that must survive a reload (`#/booking/…`). Legacy `#/…` links still resolve and are canonicalised to the clean path. Ubu Maker/API noindex and no-store. No claim of Google indexing/Search Console verification.
 Maps are ordinary external links, no eager map SDK. Chat code lazy-loaded. Images resized and compressed. Public JS+CSS budget 200 KB before compression. No measured Lighthouse/Core Web Vitals score; browser QA unavailable in this environment.
 
 ## Verification/build
@@ -30,6 +30,7 @@ Maps are ordinary external links, no eager map SDK. Chat code lazy-loaded. Image
 `node tests/auth.mjs` (isolated Miniflare D1 test data only)
 `node <sites-plugin>/scripts/build-site.mjs`
 `node tests/build.mjs`
+`node tests/public-routing.mjs` (path routing, canonical URLs, legacy `#/` links)
 The schema migration is generated via Drizzle. Added case-insensitive nickname uniqueness in the first, not-yet-applied migration.
 
 ## Ubu Team automation (17 October 2026)

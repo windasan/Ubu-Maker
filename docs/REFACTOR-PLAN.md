@@ -1,0 +1,412 @@
+# Ubu Team — Refactoring Plan
+
+Status: **belum dimulai**
+Target branch: `refactor/structure` (dari `main`)
+Prinsip: **pindahkan dulu, ubah perilaku belakangan.** Setiap langkah harus bisa direview dan di-rollback.
+
+---
+
+## Legenda
+
+- `[ ]` belum
+- `[~]` sedang dikerjakan
+- `[x]` selesai (verifikasi lulus)
+- `[!]` terblokir — butuh keputusan owner
+
+---
+
+# Plan 1 — Restrukturisasi File & Folder
+
+> Tujuan: membuat struktur file mengikuti standar Next.js (folder `app/`, `components/`, `lib/`) **tanpa mengubah perilaku aplikasi**.
+> Setiap sub-plan adalah satu commit atau satu PR kecil.
+
+## 1.0 Persiapan (WAJIB — blocker untuk semua langkah lain)
+
+Kode saat ini tidak bisa direview: baris sepanjang 2.439 karakter di `lib/ubu-api.ts`, 3.343 di `lib/report-api.ts`, 4.882 di `public/maker.js`. Refactor tanpa formatting menghasilkan diff yang mustahil diverifikasi.
+
+- [ ] Tambahkan Prettier sebagai devDependency + file `.prettierrc`
+- [ ] Format `lib/`, `app/`, `public/*.js`, `scripts/`, `tests/`
+- [ ] **Commit terpisah** (`:art: chore: format with prettier`) —_diff besar tapi mekanis
+- [ ] Pastikan `node tests/build.mjs` tetap lulus setelah format
+- [ ] Catat baseline: jumlah baris, ukuran `public/`, hasil semua test
+
+> ⚠️ Jangan
+ gabungkan commit format dengan refactor fungsional. Selalu pisahkan.
+
+## 1.1 Pisahkan `public/` — aset statis vs logika frontend
+
+**Target:**
+```
+public/           # HANYA aset: favicon, icons/, assets/, manifest, robots, sitemap, sw.js, *.html
+components/
+  public/         # app.js, catalog.js, portal.js, upgrade.js, compact.js, chat.js, pwa.js
+  maker/          # maker.js, reports.js, hr-desk.js, hiring.js, ... (20 file)
+  styles/         # style.css, v2.css, portal.css, upgrade.css, compact.css, maker.css
+```
+
+- [ ] `git mv public/{app,catalog,portal,upgrade,compact,chat,pwa}.js components/public/`
+- [ ] `git mv public/{maker,reports,hr-desk,hiring,...}.js components/maker/`
+- [ ] `git mv public/*.css components/styles/`
+- [ ] Perbarui semua `<script src>` / `<link href>` di `public/maker.html`, `public/owner-maintenance.html`, `public/offline.html`
+- [ ] Perbarui `scripts/prepare-public.cjs` (baca dari `components/public/`)
+- [ ] Perbarui `tests/build.mjs` (daftar file anggaran JS+CSS)
+- [ ] Verifikasi: `node tests/build.mjs` lulus (anggaran < 200 KB)
+
+> ⚠️ `public/*.js` dimuat via `<script>` non-module. Memindah file **tidak** mengubah urutan muat — jaga urutan tag persis.
+
+## 1.2 Pecah `lib/ubu-api.ts` → route table
+
+**Target:**
+```
+lib/api/
+  _router.ts       # route table + dispatcher
+  _context.ts      # json/fail/auth/limited/log/password/hash (helper bersama)
+  auth.ts          # login, logout, me, password/*, reset, register, profile
+  people.ts        # employees, team, team/update, team/reset
+  catalog.ts       # catalog, chat
+  hr.ts            # hr-desk/*, hr-work/*, hiring/*, staff-transition/*
+  reports.ts       # reports/*, activity-log
+  people-ops.ts    # onboarding/*, employee-card/*, surveys/*, elevate/*
+  org.ts           # organization/state, chief/*, quiz/*
+  misc.ts          # maintenance/*, creative/*, owner-review/*, automation/*
+```
+
+- [ ] Ekstrak helper ke `lib/api/_context.ts` (tidak mengubah logika)
+- [ ] Ubah if-chain menjadi tabel `{ prefix, methods, handler, auth }`
+- [ ] **Perhatikan urutan**: `preview/` dievaluasi sebelum blok lain; `makerDemo()` mengintervensi sebelum autentikasi. Pertahankan urutan persis.
+- [ ] Uji: `node tests/auth.mjs`, `node tests/reports.mjs`, `node tests/hr-desk-hiring.mjs`
+
+## 1.3 Pisahkan query D1 dari handler
+
+**Target:**
+```
+lib/data/
+  members.ts  sessions.ts  reports.ts  hr.ts  recruitment.ts  hiring.ts  elevate.ts  ...
+```
+
+- [ ] Setiap file data exporting fungsi query, tanpa `Response` / HTTP concerns
+- [ ] Handler di `lib/api/` memanggil `lib/data/`, tidak pernah `db.prepare()` langsung
+- [ ] Constraint: **tidak mengubah SQL**
+
+## 1.4 Samakan skema: 25 tabel runtime → drizzle
+
+**Fakta:** 25 tabel ada hanya lewat `CREATE TABLE IF NOT EXISTS` runtime dan **absen** dari `db/schema.ts`. `db/schema.ts` dekoratif — tidak ada file yang mengimpor `db/index.ts`.
+
+- [ ] Daftarkan 25 tabel runtime: `hr_changes`, `hiring_positions`, `hiring_candidates`, `hiring_events`, `hiring_web_ai_submissions`, `maker_notifications`, `recruitment_submissions`, `recruitment_reviews`, `maintenance_policy`, `maintenance_owner`, `chief_decisions`, `creative_cards`, `studio_details`, `studio_entries`, `bite_push`, `bite_push_key`, `maker_card_tokens`, `maker_demo_accounts`, `maker_demo_sessions`, `maker_survey_answers`, `maker_survey_config`, `quiz_oct26`, `quiz_oct26_shared`, `hr_person_details`, `hr_revisions`
+- [ ] Tambahkan ke `db/schema.ts`
+- [ ] Buat migrasi drizzle baru
+- [ ] Hapus `CREATE TABLE IF NOT EXISTS` dari hot path — **mulai dari yang paling jarang berubah**
+- [ ] Backward-compatible: migrasi tidak boleh menghapus kolom/tabel lama
+- [ ] Uji: seluruh test
+
+## 1.5 Buang dependensi mati
+
+- [ ] Hapus `components/ui/` (61 file shadcn — tidak ada React yang dirender)
+- [ ] Hapus `hooks/use-mobile.ts` (hanya dipakai `sidebar.tsx` yang mati)
+- [ ] Hapus `app/chatgpt-auth.ts` (tidak pernah dipakai)
+- [ ] Hapus `app/globals.css` **atau** aktifkan dengan benar — jangan biarkan file hantu
+- [ ] Hapus `lib/utils.ts` (`cn`) kalau tak terpakai
+- [ ] Hapus `lib/connectors.ts` + `connector-contract.mts` + `connector-errors.mts` + `connector-preview.d.ts` kalau fitur connector belum dipakai
+- [ ] Dari `package.json`: `next`, `react`, `react-dom`, `react-server-dom-webpack`, `@vitejs/plugin-react`, `@vitejs/plugin-rsc`, `recharts`, `radix-ui`, `vaul`, `cmdk`, `react-day-picker`, `date-fns`, `next-themes`, `class-variance-authority`, `tailwind-merge`, `@radix-ui/*`, `@shadcn/react`, `@base-ui/react`
+- [ ] Hapus `next.config.ts` (runtime bukan Next.js) — atau pertahankan hanya bila `vinext` membutuhkannya
+- [ ] Verifikasi `pnpm install` bersih + `node tests/build.mjs` lulus
+- [ ] Dokumentasikan di README bahwa stack = vanilla + vinext, bukan Next.js
+
+## 1.6 Rapikan route Next.js
+
+- [ ] `app/(public)/page.tsx` → `/`
+- [ ] `app/(public)/villas/page.tsx` → `/villas`
+- [ ] `app/(public)/ubuvilla/[id]/page.tsx` → `/ubuvilla/:id`
+- [ ] `app/(public)/burujvilla/[id]/page.tsx` → `/burujvilla/:id`
+- [ ] `app/(public)/about/page.tsx` → `/about`
+- [ ] `app/(public)/blog/page.tsx` + `blog/[slug]/page.tsx`
+- [ ] `app/ubu-maker/layout.tsx` + `page.tsx` → `/ubu-maker` (route privat)
+- [ ] `app/api/[...path]/route.ts` — satu-satunya handler API, tetap
+- [ ] Verifikasi: `tests/build.mjs` memeriksa 8 path utama — jalankan setelah tiap perpindahan
+
+> ⚠️ `lib/public-pages.json` (376 KB) masih dipakai `app/[[...path]]/route.ts`. Setelah restrukturisasi, harus ada **build step** yang menghasilkannya, atau halaman publik pindah ke JSX.
+
+## 1.7 Hilangkan duplikasi sumber katalog
+
+**Fakta:** 3 sumber kebenaran — `lib/catalog.json` (30 entri), `public/catalog.js` (79 KB, global `properties`), dan hasil prerender di `public-pages.json`. `prepare-public.cjs` menulis `public-pages.json`/`sitemap.xml`/`robots.txt` tapi **tidak** menulis `catalog.js`.
+
+- [ ] `prepare-public.cjs` menulis `components/public/catalog.js` dari `lib/catalog.json`
+- [ ] Tambahkan verifikasi drift (lihat Plan 3) — CI gagal bila keduanya berbeda
+- [ ] Pastikan urutan muat: `catalog.js` **sebelum** `app.js` (app.js memakai global `properties`)
+
+## 1.8 Aturan `public/` untuk aset
+
+- [ ] Hanya aset non-JS: `favicon.*`, `icons/`, `assets/`, `manifest.webmanifest`, `robots.txt`, `sitemap.xml`, `sw.js`, `*.html`
+- [ ] `sw.js` (service worker) tetap di `public/` — path-nya relatif root dan tidak boleh berubah
+- [ ] Caret: `sw.js` meng-cache `/offline.html` dan icons — jangan pindahkan tanpa ubah `SAFE`
+
+**Checkpoint Plan 1:** `node tests/build.mjs` lulus, semua 21 test lulus, `pnpm install` bersih, tidak ada perubahan perilaku yang terlihat pengguna.
+
+---
+
+# Plan 2 — Pecah `lib/ubu-api.ts` jadi Route Table
+
+> Tujuan: ganti if-chain 40-prefix dengan tabel rute yang deklaratif dan bisa diuji.
+
+## 2.1 Bentuk route table
+
+```ts
+type Route = {
+  prefix: string;
+  methods: ('GET' | 'POST')[];
+  handler: (ctx: RequestContext) => Promise<Response> | Response;
+  auth?: 'none' | 'member' | 'super_admin' | 'admin';
+  onboardingGate?: boolean;   // blokir sampai password + konfirmasi selesai
+};
+```
+
+- [ ] Definisikan tipe `RequestContext` (req, path, body, files, db, user)
+- [ ] Susun `ROUTES: Route[]` dari seluruh prefix yang ada
+- [ ] Dispatcher: cocokkan `path` → route → validasi method → auth → handler
+
+## 2.2 Ketat: auth sebagai properti route
+
+**Today:** setiap handler memanggil `auth(req)` sendiri — mudah lupa.
+**Target:** auth dideklarasikan di tabel; `preview/` dan `owner/reset` jadi route dengan `auth` eksplisit (bukan pengecualian).
+
+- [ ] Audit semua route: adakah yang bisa diakses tanpa auth?
+- [ ] `owner-review/*` memang token-based (tanpa sesi) — dokumentasikan kenapa
+- [ ] `catalog` GET memang publik — konfirmasi ini disengaja
+- [ ] `home-visits` POST — publik, cek apakah perlu auth
+
+## 2.3 Header `oai-authenticated-user-*` — konfirmasi produksi
+
+**Risiko:** `owner/reset` ([lib/ubu-api.ts:171](lib/ubu-api.ts#L171)) mengizinkan reset password `super_admin` hanya dari header `oai-authenticated-user-email`. Plugin dev stripping header client, tapi **perilaku edge produksi belum diverifikasi di repo**.
+
+- [ ] Konfirmasi platform stripping header client di produksi
+- [ ] Jika tidak dijamin: tambahkan lapis kedua (mis. session + CSRF token)
+- [ ] Uji manual: `curl` dengan header palsu harus **gagal**
+
+## 2.4 Uji route table
+
+- [ ] Test: setiap route menolak method yang tidak diizinkan (405)
+- [ ] Test: setiap route non-publik menolak tanpa session (401)
+- [ ] Test: `preview/` tetap menolak non-super_admin
+- [ ] Test: `makerDemo()` masih intervensi sebelum auth untuk path demo
+
+**Checkpoint Plan 2:** tidak ada perubahan status HTTP untuk path mana pun.
+
+---
+
+# Plan 3 — Model Permission: buang identitas hardcoded
+
+> Tujuan: `U01002`, `U01003`, `U01009` tidak lagi tertulis di 20+ file.
+
+## 3.1 Inventarisasi
+
+**Fakta saat ini:**
+| Capability | Sumber | File |
+|---|---|---|
+| Chief | `['U01001','U01002','U01003']` | lib/chief.ts |
+| Owner (super_admin) | `u.employee==='U01002' && u.role==='super_admin'` | lib/hr-access.ts |
+| HR supervisor | `u.employee==='U01009'` | lib/hr-access.ts |
+|-employment manage | `['U01002','U01003']` | lib/employment.ts |
+| Recruitment view | `['U01002','U01003','U01009','U01019']` | lib/recruitment.ts |
+| Employee card | `['U01002','U01003','U01009']` | lib/employee-card.ts |
+| Villa sender | `['U01002','U01003','U01009','U01032']` | lib/hr-work.ts |
+| Maintenance | `['U01003','U01019']` | lib/maintenance.ts |
+| Quiz | `['U01001','U01003','U01002']` | lib/october-quiz.ts |
+| Pilot employees | `['U01002','U01003','U01019','U01009']` | lib/employee-onboarding.ts |
+
+- [ ] Buat tabel kapabilitas: nama → daftar file → expressi
+- [ ] Tentukan mana yang **permanen** (mis. owner tunggal) vs **dinamis** ( Chief, HR supervisor)
+
+## 3.2 Pindahkan ke data
+
+- [ ] Tambah kolom flag di `report_people` (atau tabel `capabilities` baru)
+- [ ] Seed capability existing saat migrasi — **idempotent**, jangan ganggu data lain
+- [ ] Ganti helper: `canChief(u)` → baca flag dari DB
+
+## 3.3 Hapus literal
+
+- [ ] Bersihkan `lib/chief.ts`, `hr-access.ts`, `employment.ts`, `recruitment.ts`, `employee-card.ts`, `hr-work.ts`, `maintenance.ts`, `october-quiz.ts`, `creative-studio.ts`, `employee-onboarding.ts`
+- [ ] Bersihkan literal di query SQL (`m.employee IN ('U01001','U01002','U01003')` → subquery ke tabel kapabilitas)
+- [ ] `lib/october-followups.ts` & `october-quiz.json` — ini **data kuis**, bukan permission; biarkan, tapi pisahkan ke `lib/data/`
+
+## 3.4 Verifikasi
+
+- [ ] `node tests/staff-groups.mjs`, `tests/chief.mjs`, `tests/recruitment.mjs`, `tests/organization.mjs`
+- [ ] Uji manual: setiap kapabilitas tetap bisa/tidak bisa sesuai tabel 3.1
+
+**Checkpoint Plan 3:** tabel kapabilitas berubah → akses berubah sesuai desain (ini perilaku, dokumentasikan eksplisit).
+
+---
+
+# Plan 4 — CI & Tooling
+
+> Tujuan: hentikan regresi sebelum deploy.
+
+## 4.1 Type checking
+
+- [ ] `pnpm typecheck` = `tsc --noEmit`
+- [ ] Tutup error yang ada
+- [ ] Perbaiki tipe `any` bertahap: `db:any` → `D1Database`, `u:any` → `Member`, `b:any` → `unknown` + validator
+- [ ] Tambahkan validator input (zod sudah terpasang) di boundary: `lib/api/_context.ts`
+
+## 4.2 Test runner
+
+- [ ] Ganti 21 skrip manual → satu runner (`node --test` atau vitest)
+- [ ] `pnpm test` menjalankan semuanya
+- [ ] Pisahkan: unit / integration (Miniflare) / e2e (build + dispatch)
+
+## 4.3 Pipeline CI
+
+Buat `.github/workflows/ci.yml`:
+
+- [ ] `pnpm install --frozen-lockfile`
+- [ ] `pnpm typecheck`
+- [ ] `pnpm lint`
+- [ ] `pnpm test`
+- [ ] `pnpm build`
+- [ ] `node scripts/prepare-public.cjs` → `git diff --exit-code lib/public-pages.json public/sitemap.xml public/robots.txt` → **gagal kalau stale**
+- [ ] `node scripts/check-catalog-drift.mjs` — bandingkan `lib/catalog.json` vs `components/public/catalog.js`
+
+## 4.4 Pre-commit hook
+
+- [ ] `lint-staged`: format + lint file yang di-staged
+- [ ] Hook menolak commit bila `public-pages.json` berubah tapi `prepare-public.cjs` tidak dijalankan
+
+## 4.5 Observability
+
+- [ ] Tambahkan request-id per request, propagasi ke log
+- [ ] Log error saat ini tertelan jadi pesan generik — log stack internal (tanpa data sensitif)
+- [ ] Pertimbangkan Sentry / Cloudflare Tail Worker untuk error tracking
+- [ ] **Jangan** log: token reset, password, header auth, data KTP
+
+**Checkpoint Plan 4:** CI hijau pada commit baseline.
+
+---
+
+# Plan 5 — Routing Internal & Perbaikan Routing Publik
+
+> Tujuan: URL internal bisa di-back-button & di-bookmark; URL publik konsisten.
+
+## 5.1 Router internal
+
+**Fakta:** `/ubu-maker` tidak punya router. Hanya 3 param hash: `verify`, `reset`, `activate`. Semua view = fungsi yang tulis `root.innerHTML`.
+
+- [ ] Tambahkan router hash-based minimal: `#/dashboard`, `#/daily`, `#/reports`, `#/hr-desk`, `#/profile`, `#/team`
+- [ ] Back/forward button bekerja
+- [ ] Refresh di sub-view tidak kehilangan state
+- [ ] Pertahankan: token di fragment (`verify`/`reset`/`activate`) **tidak boleh** masuk history atau analytics
+
+## 5.2 Konsistensi URL publik
+
+**Fakta:** dua lapis tak konsisten — SEO path (`/ubuvilla/nara`) vs navigasi hash (`#/stay/nara`). Hash tak pernah masuk sitemap.
+
+- [ ] Putuskan: History API (`/ubuvilla/nara`) atau hash — dan samakan SSR + client
+- [ ] Jika History API: server harus melayani path SPA (fallback) — sudah ada lewat `[[...path]]`
+- [ ] Pastikan `#/booking/...` (alur konfirmasi) tidak bocor ke halaman terindeks
+
+## 5.3 Halaman 404 & error
+
+- [ ] Public: halaman 404 branded (sekarang teks polos `Not found`)
+- [ ] Public: 500 branded
+- [ ] Internal: 403/401 punya tampilan jelas (sekarang pesan API mentah)
+
+## 5.4 Perbaiki penghapusan villa inactive (rapuh)
+
+**Risiko:** status `inactive` dihapus dari HTML prerender via regex `<article class="card"><a href="...">` di `app/[[...path]]/route.ts`. Kalau markup berubah, **kartu villa non-aktif tetap tampil** ke publik.
+
+- [ ] Ganti dengan penanda eksplisit di HTML (mis. `data-villa-id`) atau render dari data, bukan regex
+- [ ] Tambah test: villa `inactive` tidak muncul di `/villas` maupun halaman detail (test sudah ada di `tests/build.mjs` — perkuat)
+
+**Checkpoint Plan 5:** tidak ada perubahan URL yang sudah di-index.
+
+---
+
+# Plan 6 — Pembersihan & Audit Keamanan
+
+## 6.1 Audit authorization menyeluruh
+
+- [ ] Setiap endpoint API: verifikasi butuh auth + cek role/capability
+- [ ] Cek kebocoran data antar-divisi (report_people, profile, media)
+- [ ] `media/:id/:kind` — sudah ada `readAllowed`; uji ulang tiap role
+- [ ] `profile/unlock` — verifikasi flow unlock + versi
+
+## 6.2 Preview mode
+
+- [ ] `preview/` mengizinkan super_admin berpindah identities (hr, hr-team, staff) — dokumentasikan sebagai fitur, bukan kebocoran
+- [ ] Pastikan `preview/` **tidak** bisa menulis ke data produksi
+- [ ] Audit log: preview tidak boleh jadi bypass jejak audit
+
+## 6.3 Rate limit
+
+- [ ] Audit endpoint tanpa limit: `me`, `catalog`, `employees`, `team`
+- [ ] `employees`/`team` sudah butuh auth — cukup
+- [ ] Rate limit berbasis IP (`cf-connecting-ip`) — cek behavior di balik proxy/CDN
+
+## 6.4 Data & privasi
+
+- [ ] Pastikan data HR tidak masuk: response AI, cache service worker, sitemap, log
+- [ ] `sw.js` — verifikasi hanya cache `/offline.html` + icons
+- [ ] Retensi: `resets`, `sessions`, `limits` — apakah ada cleanup job?
+- [ ] `employment_events` / `report_events` — retensi audit HR
+
+## 6.5 Housekeeping
+
+- [ ] Hapus `README.md` yang usang (banyak klaim kadaluarsa) — pecah: `README.md` (ringkas) + `docs/`
+- [ ] `docs/` ← tempatkan file checklist ini + catatan keputusan
+- [ ] Update README: stack sebenarnya (vanilla + vinext, bukan Next.js)
+- [ ] Cek konsistensi `scripts/editorial-guidelines.md` & `scripts/editorial-sources.json` dengan realita
+
+**Checkpoint Plan 6:** audit security selesai, tidak ada temuan terbuka.
+
+---
+
+# Urutan Eksekusi
+
+```
+Plan 1 (restrukturisasi)  ← wajib pertama, fondasi semua
+   ├─ 1.0 Format (blocker)
+   ├─ 1.1 Pisah public/
+   ├─ 1.2 Pecah ubu-api.ts
+   ├─ 1.3 Pisah query
+   ├─ 1.4 Drizzle schema
+   ├─ 1.5 Buang dependensi mati
+   ├─ 1.6 Rapikan app/
+   ├─ 1.7 Dedupe katalog
+   └─ 1.8 Aturan public/
+
+Plan 2 (route table)      ← butuh 1.2
+Plan 4 (CI)              ← butuh 1.0 + 1.5 (tsc/lint harus jalan)
+Plan 3 (permission)      ← butuh 1.4 (butuh tabel kapabilitas)
+Plan 5 (routing)         ← butuh 1.6
+Plan 6 (audit)           ← butuh 2 + 3 + 5
+```
+
+**Catatan:** Plan 4 (CI) idealnya menyusul 1.0 — pipeline baru bisa mengunci regresi selama 1.1–1.6. Pertimbangkan menjalankan **1.0 → 4 → 1.1 → 1.2 → …**
+
+---
+
+# Aturan Commit
+
+- Satu sub-plan = satu commit (atau PR kecil kalau perlu review)
+- Format commit: `refactor(scope): deskripsi singkat`
+- Setiap commit harus lulus: `pnpm typecheck && pnpm test && pnpm build`
+- **Jangan** campur refactor dengan perubahan perilaku — pisahkan ke commit berikutnya
+- Wajib di anotasi bila mengubah perilaku: `[!]` tandai di checklist
+
+# Risiko & Mitigasi
+
+| Risiko | Dampak | Mitigasi |
+|---|---|---|
+| Kehilangan asset path saat `git mv` | Public 404 | Uji `tests/build.mjs` tiap commit |
+| Urutan `<script>` berubah | JS error diam-diam | Jaga urutan tag; cek `app.js` butuh `properties` dari `catalog.js` |
+| Otorisasi berubah saat refactor | Kebocoran data | `tests/auth.mjs`, `tests/hr-desk-hiring.mjs`, `tests/staff-groups.mjs` wajib lulus |
+| `public-pages.json` stale | SEO rusak | CI `git diff --exit-code` (Plan 4) |
+| Migrasi drizzle merusak data | Data hilang | Backup D1 dulu; migrasi additive saja; uji di Miniflare |
+| Format commit sangat besar | Review berat | Perlu persetujuan eksplisit owner sebelum push |
+
+# Keputusan Owner yang Dibutuhkan
+
+- [!] **Format 1.0 menghasilkan diff besar.** Setuju commit diformat terpisah & di-review terpisah?
+- [!] **Buang dependensi mati** termasuk `next`/`react`? Apakah ada rencana migrasi ke React ke depan? Kalau ya, jangan buang — pindahkan ke branch terpisah.
+- [!] **Pindah ke History API vs hash** untuk URL publik? Affects SEO & URL yang sudah di-index.
+- [!] **Apakah `connector-contract` akan dipakai?** Kalau ya, jangan hapus di 1.5.
+- [!] **Retensi data HR** — berapa lama `report_events` / `employment_events` disimpan?

@@ -13,7 +13,11 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "db:seed": "node scripts/seed-local.mjs",
+    "db:reset": "node scripts/seed-local.mjs --reset",
+    "db:schema": "node scripts/db-schema.mjs",
+    "db:inspect": "node scripts/db-inspect.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
