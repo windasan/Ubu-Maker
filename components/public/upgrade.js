@@ -108,7 +108,11 @@ review = cms = function () {
     '<section class="wrap"><a class="btn" href="/ubu-maker">Masuk Ubu Maker</a></section>'
   );
 };
-offers = function () {
+const previousOffers = offers;
+offers = function (sub) {
+  // The landing replaces the plain offers page; new guests and stay offers
+  // keep their own page so no two addresses show the same content.
+  if (sub) return previousOffers(sub);
   return (
     title(
       L('offer'),
@@ -117,7 +121,11 @@ offers = function () {
     `<section class="wrap reading"><p>${T('Hubungi tim Ubu untuk penawaran sesuai tanggal, durasi menginap dan pilihan villa Anda. Harga akhir mengikuti konfirmasi reservasi.', 'Contact Ubu for offers based on your dates, length of stay and villa choice. Final pricing follows your reservation confirmation.', 'تواصل مع أوبو للعروض حسب التواريخ ومدة الإقامة والفيلا. السعر النهائي حسب تأكيد الحجز.')}</p><a class="btn" href="https://wa.me/6282320003297" target="_blank" rel="noopener">WhatsApp Ubu</a></section>`
   );
 };
-help = function () {
+const previousHelp = help;
+help = function (sub) {
+  // The landing replaces the plain help page; the contact page keeps its own
+  // content so no two addresses show the same thing.
+  if (sub) return previousHelp(sub);
   return (
     title(
       T('Bantuan reservasi', 'Reservation help', 'مساعدة الحجز'),

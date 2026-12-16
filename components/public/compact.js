@@ -41,7 +41,15 @@ const ubuPosts = [
 ];
 
 const legacyBlog = blog,
-  legacyArticles = articles;
+  legacyArticles = articles,
+  legacyPageTitle = pageTitle;
+pageTitle = function (name) {
+  if (name.startsWith('blog/')) {
+    const a = ubuPosts.find(p => p.id === name.slice(5));
+    if (a) return a.title + ' | Ubu Hospitality';
+  }
+  return legacyPageTitle(name);
+};
 function storyCards(list) {
   return list
     .map(
@@ -80,7 +88,9 @@ blog = function (sub) {
 };
 const existingAbout = about;
 about = function (sub) {
-  if (sub && sub !== 'story') return existingAbout(sub);
+  // The landing replaces the plain about page; story, brands and standards
+  // keep their own pages so no two addresses show the same content.
+  if (sub) return existingAbout(sub);
   return (
     title(
       L('about'),

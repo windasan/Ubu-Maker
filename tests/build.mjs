@@ -2,6 +2,7 @@ import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
+import {execFileSync} from 'node:child_process';
 const req = createRequire(import.meta.url);
 const {Miniflare} = createRequire(req.resolve('wrangler/package.json'))('miniflare');
 const mf = new Miniflare({
@@ -53,6 +54,38 @@ try {
     const r = await mf.dispatchFetch('https://ubu.test' + oldPath, {redirect: 'manual'});
     assert.equal(r.status, 301);
     assert.equal(r.headers.get('location'), 'https://ubu.test' + newPath);
+  }
+  // Every prerendered path is reachable, names itself in the canonical tag and
+  // links to paths only: the URL scheme must not leave two ways to one page.
+  const pages = JSON.parse(fs.readFileSync('lib/public-pages.json', 'utf8'));
+  const sitemap = [
+    ...fs.readFileSync('public/sitemap.xml', 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g),
+  ]
+    .map(m => m[1].replace('https://ubu.team', ''))
+    .sort();
+  assert.deepEqual(
+    sitemap,
+    Object.keys(pages).sort(),
+    'the sitemap must list every prerendered page',
+  );
+  const bodies = new Map();
+  for (const [path, html] of Object.entries(pages)) {
+    assert(
+      html.includes(`<link rel="canonical" href="https://ubu.team${path}">`),
+      path + ' must declare its own canonical',
+    );
+    assert(!/href="#\//.test(html), path + ' must not link to hash routes');
+    const r = await mf.dispatchFetch('https://ubu.test' + path);
+    assert.equal(r.status, 200, path);
+    const served = await r.text();
+    assert(
+      served.includes(`rel="canonical" href="https://ubu.team${path}"`),
+      path + ' must be served with its own canonical',
+    );
+    const main = (served.match(/<main id="main"[\s\S]*?<\/main>/) || [''])[0];
+    for (const [other, seen] of bodies)
+      assert.notEqual(main, seen, path + ' must not repeat the content of ' + other);
+    bodies.set(path, main);
   }
   await db.prepare('INSERT INTO reviews (id,status) VALUES (?,?)').bind('nara', 'inactive').run();
   assert.equal((await mf.dispatchFetch('https://ubu.test/ubuvilla/nara')).status, 404);
@@ -129,3 +162,12 @@ console.log(
   gzip,
   'gzip; maps load only on request; chat script lazy-loaded',
 );
+// The prerender must be byte-stable: a release check compares the generated
+// page file between runs, so neither a clock nor a shuffle may change it.
+const generated = fs.readFileSync('lib/public-pages.json');
+execFileSync(process.execPath, ['scripts/prepare-public.cjs'], {stdio: 'ignore'});
+assert(
+  generated.equals(fs.readFileSync('lib/public-pages.json')),
+  'the prerendered pages must be identical between runs',
+);
+console.log('PASS prerendered pages are deterministic between runs');

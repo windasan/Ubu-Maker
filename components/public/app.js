@@ -62,9 +62,81 @@ const L = k => labels[k]();
 const villaPath = p =>
   p.path ||
   '/' + (p.brand === 'Buruj Villa' ? 'burujvilla' : 'ubuvilla') + '/' + p.id.replace(/^buruj-/, '');
+// The URL path names the page. The hash stays reserved for flows that must
+// survive a reload (booking), and legacy #/ links still resolve to their page.
+const PAGE_PATHS = {
+  '': '/',
+  search: '/villas',
+  'search/ubu': '/search/ubu',
+  'search/buruj': '/search/buruj',
+  about: '/about',
+  'about/story': '/about/story',
+  'about/brands': '/about/brands',
+  'about/standards': '/about/standards',
+  help: '/help',
+  'help/contact': '/help/contact',
+  experience: '/experience',
+  'experience/extras': '/experience/extras',
+  'experience/events': '/experience/events',
+  'experience/local': '/experience/local',
+  blog: '/blog',
+  'blog/family': '/blog/family',
+  'blog/slow': '/blog/slow',
+  'blog/pool': '/blog/pool',
+  offers: '/offers',
+  'offers/new': '/offers/new',
+  'offers/stay': '/offers/stay',
+  partnership: '/partnership',
+  'partnership/models': '/partnership/models',
+  'partnership/portfolio': '/partnership/portfolio',
+  'partnership/faq': '/partnership/faq',
+  'partnership/apply': '/partnership/apply',
+  'legal/privacy': '/legal/privacy',
+  'legal/terms': '/legal/terms',
+  'legal/cookies': '/legal/cookies',
+  sitemap: '/sitemap',
+  'brand/ubu-villa': '/brand/ubu-villa',
+  'brand/buruj-villa': '/brand/buruj-villa',
+};
+const PATH_ROUTES = {};
+for (const [name, path] of Object.entries(PAGE_PATHS)) PATH_ROUTES[path] = name;
+const PAGE_TITLES = {
+  '': 'Ubu Hospitality | Villa Ubu & Buruj di Yogyakarta',
+  about: 'About Ubu | Ubu Hospitality',
+  'about/story': 'Our Story | Ubu Hospitality',
+  'about/brands': 'Our Brands | Ubu Hospitality',
+  'about/standards': 'Hospitality Standards | Ubu Hospitality',
+  help: 'Help | Ubu Hospitality',
+  'help/contact': 'Contact | Ubu Hospitality',
+  search: 'Pilihan Villa | Ubu Hospitality',
+  'search/ubu': 'Ubu Villa | Ubu Hospitality',
+  'search/buruj': 'Buruj Villa | Ubu Hospitality',
+  experience: 'Experiences | Ubu Hospitality',
+  'experience/extras': 'Stay Extras | Ubu Hospitality',
+  'experience/events': 'Events & Gatherings | Ubu Hospitality',
+  'experience/local': 'Local Experiences | Ubu Hospitality',
+  blog: 'Ubu Journal | Ubu Hospitality',
+  'blog/family': 'Choosing a Family Villa | Ubu Hospitality',
+  'blog/slow': 'A Slower Stay in Yogyakarta | Ubu Hospitality',
+  'blog/pool': 'Before Booking a Private Pool | Ubu Hospitality',
+  offers: 'Offers | Ubu Hospitality',
+  'offers/new': 'New Guest Offers | Ubu Hospitality',
+  'offers/stay': 'Stay Offers | Ubu Hospitality',
+  partnership: 'Partnership | Ubu Hospitality',
+  'partnership/models': 'Partnership Models | Ubu Hospitality',
+  'partnership/portfolio': 'Portfolio | Ubu Hospitality',
+  'partnership/faq': 'Owner FAQ | Ubu Hospitality',
+  'partnership/apply': 'Submit a Property | Ubu Hospitality',
+  'legal/privacy': 'Privacy Policy | Ubu Hospitality',
+  'legal/terms': 'Terms of Use | Ubu Hospitality',
+  'legal/cookies': 'Cookie Policy | Ubu Hospitality',
+  sitemap: 'Sitemap | Ubu Hospitality',
+  'brand/ubu-villa': 'Ubu Villa | Ubu Hospitality',
+  'brand/buruj-villa': 'Buruj Villa | Ubu Hospitality',
+};
 const link = (path, text, cls = '') => {
   const p = path.startsWith('stay/') ? properties.find(p => p.id === path.slice(5)) : null;
-  const href = p ? villaPath(p) : path === '' ? '/' : path === 'search' ? '/villas' : '/#/' + path;
+  const href = p ? villaPath(p) : PAGE_PATHS[path] !== undefined ? PAGE_PATHS[path] : '/#/' + path;
   return `<a class="${cls}" href="${href}">${text}</a>`;
 };
 const btn = (path, text) => link(path, text, 'btn');
@@ -152,7 +224,7 @@ function header() {
       ],
     ],
   ];
-  return `<header><div class="wrap nav"><a class="identity" href="#/"><img src="/assets/ubu-hospitality-logo.png" alt="Ubu Hospitality"><span>Ubu Hospitality<small>${T('YOGYAKARTA, INDONESIA', 'YOGYAKARTA, INDONESIA', 'يوجياكارتا، إندونيسيا')}</small></span></a><button class="menu" id="menuButton" aria-expanded="false" aria-label="${T('Buka menu', 'Open menu', 'فتح القائمة')}">☰</button><nav id="nav" class="navlinks" aria-label="${T('Menu utama', 'Main navigation', 'القائمة الرئيسية')}">${menu.map(([key, items]) => `<details><summary>${L(key)}</summary><div>${items.map(([text, path]) => link(path, text)).join('')}</div></details>`).join('')}</nav><select class="language" id="language" aria-label="${T('Bahasa', 'Language', 'اللغة')}"><option value="id" ${lang === 'id' ? 'selected' : ''}>ID</option><option value="en" ${lang === 'en' ? 'selected' : ''}>EN</option><option value="ar" ${lang === 'ar' ? 'selected' : ''}>العربية</option></select>${btn('search', L('check'))}</div></header>`;
+  return `<header><div class="wrap nav"><a class="identity" href="/"><img src="/assets/ubu-hospitality-logo.png" alt="Ubu Hospitality"><span>Ubu Hospitality<small>${T('YOGYAKARTA, INDONESIA', 'YOGYAKARTA, INDONESIA', 'يوجياكارتا، إندونيسيا')}</small></span></a><button class="menu" id="menuButton" aria-expanded="false" aria-label="${T('Buka menu', 'Open menu', 'فتح القائمة')}">☰</button><nav id="nav" class="navlinks" aria-label="${T('Menu utama', 'Main navigation', 'القائمة الرئيسية')}">${menu.map(([key, items]) => `<details><summary>${L(key)}</summary><div>${items.map(([text, path]) => link(path, text)).join('')}</div></details>`).join('')}</nav><select class="language" id="language" aria-label="${T('Bahasa', 'Language', 'اللغة')}"><option value="id" ${lang === 'id' ? 'selected' : ''}>ID</option><option value="en" ${lang === 'en' ? 'selected' : ''}>EN</option><option value="ar" ${lang === 'ar' ? 'selected' : ''}>العربية</option></select>${btn('search', L('check'))}</div></header>`;
 }
 function footer() {
   const cols = [
@@ -202,7 +274,7 @@ function searchForm() {
   return `<form class="searchbox" id="searchForm"><div class="tabs"><button class="tab ${filters.brand === 'all' ? 'active' : ''}" type="button" data-brand="all">${T('Semua Villa', 'All villas', 'جميع الفلل')}</button><button class="tab ${filters.brand === 'Ubu Villa' ? 'active' : ''}" type="button" data-brand="Ubu Villa">Ubu Villa</button><button class="tab ${filters.brand === 'Buruj Villa' ? 'active' : ''}" type="button" data-brand="Buruj Villa">Buruj Villa</button><span class="note">${T('Produk: Villa', 'Product: Villa', 'نوع الإقامة: فيلا')}</span></div><div class="searchgrid"><label>${L('location')}<select name="location"><option value="all">${T('Semua Yogyakarta', 'All Yogyakarta', 'كل يوجياكارتا')}</option><option ${filters.location === 'Sleman' ? 'selected' : ''}>Sleman</option><option ${filters.location === 'Bantul' ? 'selected' : ''}>Bantul</option></select></label><label>${T('Check-in', 'Check-in', 'الوصول')}<input type="date" name="in" required value="${esc(filters.in)}"></label><label>${T('Check-out', 'Check-out', 'المغادرة')}<input type="date" name="out" required value="${esc(filters.out)}"></label><label>${L('guests')}<select name="guests">${[1, 2, 4, 6, 8, 10, 12, 16, 18].map(n => `<option ${+filters.guests === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label>${L('rooms')}<select name="rooms">${[1, 2, 3, 4].map(n => `<option ${+filters.rooms === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><button class="btn">${L('search')}</button></div><p class="note" id="searchNote" aria-live="polite">${T('Konfirmasikan tanggal dan ketersediaan dengan tim reservasi.', 'Confirm dates and availability with our reservations team.', 'أكد التواريخ والتوفر مع فريق الحجز.')}</p></form>`;
 }
 function card(p) {
-  return `<article class="card"><a href="#/stay/${p.id}"><img src="${image(p)}" alt="${esc(p.name)}" loading="lazy"></a><div class="cardbody"><div class="cardtop"><span>${p.brand}</span><span>${p.location}</span></div><h3>${link('stay/' + p.id, p.name)}</h3><p>${cap(p)} · ${L('pool')}</p><div class="cardbottom"><span><strong>${money(p.price)}</strong><br><small class="note">${T('/ malam · harga simulasi', '/ night · simulated rate', '/ ليلة · سعر تجريبي')}</small></span>${link('stay/' + p.id, L('detail') + '')}</div></div></article>`;
+  return `<article class="card"><a href="${villaPath(p)}"><img src="${image(p)}" alt="${esc(p.name)}" loading="lazy"></a><div class="cardbody"><div class="cardtop"><span>${p.brand}</span><span>${p.location}</span></div><h3>${link('stay/' + p.id, p.name)}</h3><p>${cap(p)} · ${L('pool')}</p><div class="cardbottom"><span><strong>${money(p.price)}</strong><br><small class="note">${T('/ malam · harga simulasi', '/ night · simulated rate', '/ ليلة · سعر تجريبي')}</small></span>${link('stay/' + p.id, L('detail') + '')}</div></div></article>`;
 }
 function brandCards() {
   return `<div class="brandgrid"><article class="brand"><img class="brandlogo" src="/assets/ubu-logo-official.jpg" alt="Ubu Villa"><h3>Ubu Villa</h3><p>${T('Villa tematik untuk menikmati Jogja bersama orang tersayang.', 'Thematic villas for enjoying Yogyakarta with the people you love.', 'فلل ذات طابع مميز للاستمتاع بيوجياكارتا مع أحبائكم.')}</p>${link('brand/ubu-villa', T('Kenali brand', 'Discover the brand', 'تعرّف على العلامة'), 'btn outline')}</article><article class="brand"><span class="eyebrow">${T('Villa berkonsep syariah', 'Sharia-oriented villas', 'فلل بمفهوم متوافق مع الشريعة')}</span><h3>Buruj Villa</h3><p>${T('Tempat berkumpul dengan kenyamanan dan nilai yang Anda jaga.', 'A place to gather, with comfort and the values you cherish.', 'مكان يجمع الراحة والقيم التي تعتزّون بها.')}</p>${link('brand/buruj-villa', T('Kenali brand', 'Discover the brand', 'تعرّف على العلامة'), 'btn outline')}</article></div>`;
@@ -251,7 +323,7 @@ function articles() {
   return `<div class="articlegrid">${articleData()
     .map(
       a =>
-        `<article class="article"><a href="#/blog/${a.id}"><img src="/assets/${a.image}" alt="${esc(a.title)}" loading="lazy"></a><span class="note">${T('Panduan menginap · Editorial konsep', 'Stay guide · Concept editorial', 'دليل الإقامة · محتوى مقترح')}</span><h3>${link('blog/' + a.id, a.title)}</h3><p>${a.desc}</p>${link('blog/' + a.id, T('Baca cerita', 'Read the story', 'اقرأ المزيد'))}</article>`,
+        `<article class="article"><a href="/blog/${a.id}"><img src="/assets/${a.image}" alt="${esc(a.title)}" loading="lazy"></a><span class="note">${T('Panduan menginap · Editorial konsep', 'Stay guide · Concept editorial', 'دليل الإقامة · محتوى مقترح')}</span><h3>${link('blog/' + a.id, a.title)}</h3><p>${a.desc}</p>${link('blog/' + a.id, T('Baca cerita', 'Read the story', 'اقرأ المزيد'))}</article>`,
     )
     .join('')}</div>`;
 }
@@ -859,16 +931,66 @@ function missing() {
   );
 }
 function route() {
-  return location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const hash = location.hash.startsWith('#/')
+    ? location.hash.replace(/^#\/?/, '').split('/').filter(Boolean)
+    : [];
+  if (hash.length) return hash;
+  return pathRoute(location.pathname);
+}
+function pathRoute(pathname) {
+  const p = pathname.replace(/\/+$/, '') || '/';
+  if (p === '/') return [];
+  if (p.startsWith('/ubuvilla/') || p.startsWith('/burujvilla/')) {
+    const v = properties.find(x => villaPath(x) === p);
+    return ['stay', v ? v.id : p.split('/').pop()];
+  }
+  if (p.startsWith('/blog/')) return ['blog', p.slice('/blog/'.length)];
+  const name = PATH_ROUTES[p];
+  return name ? name.split('/').filter(Boolean) : [];
+}
+function canonicalFor(parts) {
+  const name = parts.join('/');
+  if (PAGE_PATHS[name] !== undefined) return PAGE_PATHS[name];
+  if (parts[0] === 'stay' && parts[1]) {
+    const v = properties.find(x => x.id === parts[1]);
+    return v ? villaPath(v) : null;
+  }
+  if (parts[0] === 'blog' && parts[1]) return '/blog/' + parts[1];
+  return null;
+}
+// True when the link names a page the app can render without a reload.
+function clientRoute(href) {
+  if (!href || !href.startsWith('/') || href.startsWith('//')) return false;
+  const p = href.split('#')[0].replace(/\/+$/, '') || '/';
+  if (PATH_ROUTES[p] !== undefined) return true;
+  return /^\/(ubuvilla|burujvilla|blog)\/[^/]+$/.test(p);
+}
+function pageTitle(name) {
+  if (name.startsWith('stay/')) {
+    const v = properties.find(p => p.id === name.slice(5));
+    return v ? v.name + ' | Ubu Hospitality' : 'Ubu Hospitality';
+  }
+  if (name.startsWith('booking')) return 'Booking | Ubu Hospitality';
+  return PAGE_TITLES[name] || 'Ubu Hospitality | Villa Ubu & Buruj di Yogyakarta';
 }
 function saveFilters() {
   sessionStorage.setItem('ubu-search', JSON.stringify(filters));
 }
 function render(keepScroll = false) {
-  const [page, sub, step] = route();
+  const parts = route();
+  const [page, sub, step] = parts;
+  const canonical = canonicalFor(parts);
+  if (canonical) {
+    // A legacy #/ link keeps working but must not stay in the address bar.
+    if (location.pathname !== canonical || location.hash) history.replaceState(null, '', canonical);
+    const tag = document.querySelector('link[rel="canonical"]');
+    if (tag) tag.setAttribute('href', 'https://ubu.team' + canonical);
+    const og = document.querySelector('meta[property="og:url"]');
+    if (og) og.setAttribute('content', 'https://ubu.team' + canonical);
+  }
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.title = (page ? T('Jelajahi', 'Explore', 'استكشف') + ' · ' : '') + 'Ubu Hospitality';
+  document.title = pageTitle(parts.join('/'));
   let body;
   switch (page) {
     case undefined:
@@ -946,8 +1068,8 @@ function readSearch() {
 }
 function goSearch() {
   saveFilters();
-  if (location.hash === '#/search') render();
-  else location.hash = '/search';
+  if (location.pathname !== '/villas' || location.hash) history.pushState(null, '', '/villas');
+  render();
 }
 function bind() {
   $('language').onchange = e => {
@@ -1013,7 +1135,7 @@ function bind() {
       $(id).onchange = e => {
         filters[key] = e.target.value;
         saveFilters();
-        if (route()[1]) history.replaceState(null, '', '#/search');
+        if (route()[1]) history.replaceState(null, '', '/villas');
         render(true);
       };
   if ($('resetFilters'))
@@ -1133,7 +1255,30 @@ $('closeModal').onclick = () => $('modal').close();
 $('modal').addEventListener('click', e => {
   if (e.target === $('modal')) $('modal').close();
 });
-window.addEventListener('hashchange', () => render());
+window.addEventListener('hashchange', () => {
+  // In-page anchors such as #main are not routes.
+  if (location.hash.startsWith('#/')) render();
+});
+window.addEventListener('popstate', () => render());
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a');
+  if (
+    !a ||
+    e.defaultPrevented ||
+    e.button !== 0 ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+    return;
+  if (a.target === '_blank' || a.hasAttribute('download')) return;
+  const href = a.getAttribute('href');
+  if (!clientRoute(href)) return;
+  e.preventDefault();
+  history.pushState(null, '', href);
+  render();
+});
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape') document.querySelectorAll('#nav details').forEach(d => (d.open = false));
 });
