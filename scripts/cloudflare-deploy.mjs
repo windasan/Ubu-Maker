@@ -8,9 +8,13 @@ process.chdir(root);
 const mode = process.argv[2];
 if (!['build', 'prepare', 'deploy', 'check'].includes(mode))
   throw new Error('Expected build, prepare, deploy, or check.');
-const databaseId = process.env.UBU_CF_D1_DATABASE_ID || '';
-const databaseName = process.env.UBU_CF_D1_DATABASE_NAME || '';
-const bucketName = process.env.UBU_CF_R2_BUCKET || '';
+// Public resource identifiers for this standalone Worker; secrets stay in Cloudflare.
+const targetDefaults = JSON.parse(
+  fs.readFileSync(new URL('../cloudflare.ubu-maker.json', import.meta.url), 'utf8'),
+);
+const databaseId = process.env.UBU_CF_D1_DATABASE_ID || targetDefaults.UBU_CF_D1_DATABASE_ID;
+const databaseName = process.env.UBU_CF_D1_DATABASE_NAME || targetDefaults.UBU_CF_D1_DATABASE_NAME;
+const bucketName = process.env.UBU_CF_R2_BUCKET || targetDefaults.UBU_CF_R2_BUCKET;
 if (
   !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(databaseId) ||
   databaseId === '00000000-0000-4000-8000-000000000000' ||
@@ -43,8 +47,12 @@ config.assets.directory = path.resolve(path.dirname(source), config.assets.direc
 config.d1_databases = [{binding: 'DB', database_name: databaseName, database_id: databaseId}];
 config.r2_buckets = [{binding: 'BUCKET', bucket_name: bucketName}];
 config.vars = {};
+config.workers_dev = true;
+config.preview_urls = false;
+if (targetDefaults.customDomain)
+  config.routes = [{pattern: targetDefaults.customDomain, custom_domain: true}];
 delete config.dev;
-const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+const accountId = process.env.CLOUDFLARE_ACCOUNT_ID || targetDefaults.CLOUDFLARE_ACCOUNT_ID;
 if (accountId) {
   if (!/^[a-f0-9]{32}$/i.test(accountId)) throw new Error('Invalid CLOUDFLARE_ACCOUNT_ID.');
   config.account_id = accountId;

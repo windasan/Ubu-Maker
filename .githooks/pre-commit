@@ -1,4 +1,5 @@
 #!/bin/sh
 set -e
-node node_modules/lint-staged/bin/lint-staged.js
+# Leave room for Windows command shims and quoted paths containing spaces.
+node node_modules/lint-staged/bin/lint-staged.js --relative --max-arg-length 4000
 node scripts/pre-commit.mjs
