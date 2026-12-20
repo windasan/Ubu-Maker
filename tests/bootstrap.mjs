@@ -51,7 +51,24 @@ try {
     };
   };
   assert.equal((await call('login', {nickname: 'Kunto', password: 'incorrect'})).status, 401);
-  const owner = await call('login', {nickname: 'Kunto', password: initial});
+  // Initial-hash configuration no longer creates an account through login.
+  assert.equal((await call('login', {employee: 'U01002', password: initial})).status, 401);
+  assert.equal((await db.prepare('SELECT count(*) n FROM members').first()).n, 0);
+  await db
+    .prepare('INSERT INTO members VALUES(?,?,?,?,?,?,?,?,?)')
+    .bind(
+      'owner',
+      'Kunto',
+      'U01002',
+      'owner@example.test',
+      '{}',
+      salt + ':' + pbkdf2Sync(initial, salt, 100000, 32, 'sha256').toString('hex'),
+      'super_admin',
+      'active',
+      1,
+    )
+    .run();
+  const owner = await call('login', {employee: 'U01002', password: initial});
   assert.equal(owner.status, 200);
   assert.equal(owner.body.member.role, 'super_admin');
   assert.equal(
@@ -64,9 +81,9 @@ try {
     ).status,
     200,
   );
-  assert.equal((await call('login', {nickname: 'Kunto', password: initial})).status, 401);
+  assert.equal((await call('login', {employee: 'U01002', password: initial})).status, 401);
   assert.equal(
-    (await call('login', {nickname: 'Kunto', password: 'Replacement-password-123'})).status,
+    (await call('login', {employee: 'U01002', password: 'Replacement-password-123'})).status,
     200,
   );
   console.log(

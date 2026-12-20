@@ -1,13 +1,11 @@
-window.openMaintenance = async function (api, survey = false) {
+import {api, el as createElement} from './core.js';
+import {ownerRequestPanel} from './owner-office.js';
+
+export const openMaintenance = async function (survey = false) {
   const host = document.querySelector('#content'),
     root = document.createElement('section');
   host.replaceChildren(root);
-  function el(tag, txt, parent = root) {
-    const n = document.createElement(tag);
-    n.textContent = txt;
-    parent.append(n);
-    return n;
-  }
+  const el = (tag, text, parent = root) => createElement(tag, text, parent);
   root.textContent = 'Memuat alur…';
   try {
     const s = await api('maintenance/state');
@@ -69,7 +67,7 @@ window.openMaintenance = async function (api, survey = false) {
         const values = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.value]));
         try {
           await api('maintenance/publish', {answers: values(inputs), schemes: values(schemes)});
-          window.openMaintenance(api);
+          openMaintenance();
         } catch (err) {
           msg.textContent = err.message;
           btn.disabled = false;
@@ -78,7 +76,7 @@ window.openMaintenance = async function (api, survey = false) {
       return;
     }
     if (s.eligible && !p)
-      el('button', 'Isi survei keputusan').onclick = () => window.openMaintenance(api, true);
+      el('button', 'Isi survei keputusan').onclick = () => openMaintenance(true);
     const label = el('label', 'Pilih villa');
     const pick = select(
       label,
@@ -121,7 +119,7 @@ window.openMaintenance = async function (api, survey = false) {
         box,
       );
       if (route === 'Semi') {
-        if (s.canOwner) window.ownerRequestPanel(box, api, pick.value);
+        if (s.canOwner) ownerRequestPanel(box, pick.value);
         step(
           'Koordinator dan Owner',
           'Koordinator meneruskan dampak dan usulan. Owner menentukan PIC, biaya, jadwal dan pelaksana.',

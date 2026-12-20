@@ -1,23 +1,26 @@
+import {hasCapability, withCapabilities, capabilityCondition} from './capabilities';
 export async function hrAccess(db: any, u: any) {
+  u = await withCapabilities(db, u);
   const p = await db
     .prepare('SELECT division,level,enabled FROM report_people WHERE member=?')
     .bind(u.id)
     .first();
   const team = !!p?.enabled && ['HR', 'HR & GA'].includes(p.division) && p.level !== 'intern';
-  const owner = u.employee === 'U01002' && u.role === 'super_admin';
+  const owner = hasCapability(u, 'owner') && u.role === 'super_admin';
   const supervisor =
     team &&
-    (u.employee === 'U01009' || ['hr', 'spv', 'manager', 'general_manager'].includes(p.level));
+    (hasCapability(u, 'hr_supervisor') ||
+      ['hr', 'spv', 'manager', 'general_manager'].includes(p.level));
   return {
     team: team || owner,
     approve: supervisor || owner,
-    view: team || owner || u.employee === 'U01003',
+    view: team || owner || hasCapability(u, 'hr_view'),
     owner,
   };
 }
-export const hrFail = (s: string, status = 400): never => {
+export function hrFail(s: string, status = 400): never {
   throw Object.assign(new Error(s), {status});
-};
+}
 export async function ensureHr(db: any) {
   await db.batch([
     db.prepare(
@@ -67,7 +70,7 @@ export async function hrSupervisors(db: any) {
   return (
     await db
       .prepare(
-        "SELECT m.employee FROM members m JOIN report_people p ON p.member=m.id WHERE m.status='active' AND p.enabled=1 AND p.division IN ('HR','HR & GA') AND (m.employee='U01009' OR p.level IN ('hr','spv','manager','general_manager'))",
+        `SELECT m.employee FROM members m JOIN report_people p ON p.member=m.id WHERE m.status='active' AND p.enabled=1 AND p.division IN ('HR','HR & GA') AND (${capabilityCondition('hr_supervisor')} OR p.level IN ('hr','spv','manager','general_manager'))`,
       )
       .all()
   ).results.map((r: any) => r.employee);

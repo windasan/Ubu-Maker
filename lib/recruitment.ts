@@ -1,7 +1,7 @@
+import {hasCapability, capabilityCondition} from './capabilities';
 import {studioReminders} from './creative-studio';
 import {deliverBite} from './bite-push';
-export const recruitmentView = (u: any) =>
-  ['U01002', 'U01003', 'U01009', 'U01019'].includes(u.employee);
+export const recruitmentView = (u: any) => hasCapability(u, 'recruitment_view');
 export const dueAt = Date.parse('2026-10-30T21:00:00+07:00');
 export function latePenalty(at: number) {
   return Math.min(20, Math.max(0, Math.ceil((at - dueAt) / 86400000)) * 5);
@@ -14,21 +14,9 @@ export const candidates = [
   ['UV-05', 'Widasadya'],
 ];
 const maxima = [25, 20, 20, 15, 20];
-const requiredAnswers = [
-  'c0_triage',
-  'c0_diagnosis',
-  'c0_safety',
-  'c1_qa',
-  'c2_plan',
-  'c2_measure',
-  'c3_response',
-  'c4_ticket',
-  'c4_uat',
-  'c4_handover',
-];
-const fail = (message: string, status = 400): never => {
+function fail(message: string, status = 400): never {
   throw Object.assign(new Error(message), {status});
-};
+}
 const json = (v: any, status = 200) =>
   new Response(JSON.stringify(v), {
     status,
@@ -70,7 +58,7 @@ async function recipients(db: any) {
   const rows = (
     await db
       .prepare(
-        "SELECT employee,nickname,email FROM members WHERE employee IN ('U01002','U01003','U01009','U01019') AND status='active' ORDER BY employee",
+        `SELECT m.employee,m.nickname,m.email FROM members m WHERE ${capabilityCondition('recruitment_view')} AND m.status='active' ORDER BY m.employee`,
       )
       .all()
   ).results;
@@ -198,48 +186,6 @@ export async function recruitmentBridge(req: Request, path: string, env: any) {
       dueAt: new Date(dueAt).toISOString(),
     });
   fail('Seleksi Web Administrator sudah ditutup dan diarsipkan.', 409);
-  const c = candidates.find(c => c[0] === b.code);
-  if (!c || !b.result || typeof b.result !== 'object' || Array.isArray(b.result))
-    fail('Kandidat/data tidak valid.');
-  if (!/^[a-f0-9-]{36}$/.test(b.submissionId || '')) fail('ID submit tidak valid.');
-  const clean: any = {assessmentVersion: '1.1', code: c[0], name: c[1]};
-  for (const [k, v] of Object.entries(b.result)) {
-    if (
-      (/^c[0-4]_[a-z]+$/.test(k) ||
-        /^survey_[a-z]+$/.test(k) ||
-        ['references', 'startedAt'].includes(k)) &&
-      typeof v === 'string'
-    ) {
-      if (v.length > 6000) fail('Jawaban maksimal 6000 karakter per kolom.');
-      clean[k] = v;
-    }
-  }
-  if (requiredAnswers.some(k => !clean[k]?.trim()))
-    fail('Lengkapi semua jawaban kasus sebelum submit.');
-  const snapshot = b.result.previewSnapshot;
-  if (
-    !snapshot ||
-    ['rooms', 'guests', 'price', 'period', 'link'].some(
-      k => typeof snapshot[k] !== 'string' || snapshot[k].length > 300,
-    )
-  )
-    fail('Simpan preview CMS sebelum submit.');
-  clean.previewSnapshot = Object.fromEntries(
-    ['rooms', 'guests', 'price', 'period', 'link'].map(k => [k, snapshot[k]]),
-  );
-  const at = Date.now();
-  await db
-    .prepare(
-      'INSERT OR IGNORE INTO recruitment_submissions(code,receipt,name,data,submitted_at,penalty) VALUES (?,?,?,?,?,?)',
-    )
-    .bind(c[0], b.submissionId, c[1], JSON.stringify(clean), at, latePenalty(at))
-    .run();
-  await notify(db, env, c[0]);
-  const row = await db
-    .prepare('SELECT * FROM recruitment_submissions WHERE code=?')
-    .bind(c[0])
-    .first();
-  return json({ok: true, ...receipt(row)});
 }
 export async function recruitment(req: Request, path: string, b: any, u: any, env: any) {
   if (!recruitmentView(u)) fail('Ringkasan khusus Vestika, Deany, Kunto, dan Nandar.', 403);
@@ -330,25 +276,6 @@ export async function recruitment(req: Request, path: string, b: any, u: any, en
     });
   if (path === 'recruitment/score' && req.method === 'POST') {
     fail('Seleksi ini sudah diarsipkan; penilaian dikunci.', 409);
-    if (
-      !Array.isArray(b.scores) ||
-      b.scores.length !== 5 ||
-      b.scores.some((n: any, i: number) => !Number.isFinite(n) || n < 0 || n > maxima[i])
-    )
-      fail('Periksa skor setiap kasus.');
-    if (typeof b.note !== 'string' || !b.note.trim() || b.note.length > 6000)
-      fail('Isi bukti dan catatan reviewer (maksimal 6000 karakter).');
-    await db.batch([
-      db
-        .prepare(
-          'INSERT INTO recruitment_reviews(code,reviewer,scores,note,updated_at) VALUES (?,?,?,?,?) ON CONFLICT(code,reviewer) DO UPDATE SET scores=excluded.scores,note=excluded.note,updated_at=excluded.updated_at',
-        )
-        .bind(code, u.id, JSON.stringify(b.scores), b.note.trim(), Date.now()),
-      db
-        .prepare('INSERT INTO audit VALUES (?,?,?,?,?)')
-        .bind(crypto.randomUUID(), u.id, 'recruitment.scored', code, Math.floor(Date.now() / 1000)),
-    ]);
-    return json({ok: true});
   }
   if (path === 'recruitment/retry-email' && req.method === 'POST') {
     await notify(db, env, code);

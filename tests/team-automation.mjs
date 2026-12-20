@@ -137,7 +137,7 @@ try {
   await sendInvitationEmail(config, {
     email: 'pilot@example.test',
     nickname: 'Pilot',
-    employee: 'UVI20200805003',
+    employee: 'U01034',
     password: 'Villa777',
     token: 'b'.repeat(64),
   });

@@ -1,3 +1,5 @@
+import {withCapabilities} from '../capabilities';
+import * as data from '../data/sessions';
 import {env} from 'cloudflare:workers';
 import {organizationContext, ensureOrganization} from '../organization';
 import {onboardingState, onboardingGate} from '../employee-onboarding';
@@ -7,8 +9,27 @@ import {biteParticipant} from '../elevate';
 import {canEmployment} from '../employment';
 import {hrAccess} from '../hr-access';
 import {recruitmentView} from '../recruitment';
+import {z} from 'zod';
+import type {MemberSafe} from '../data/types';
+import {canAttend} from '../attendance-access';
 
-export const E = () => env as any;
+const bodySchema = z.record(z.unknown());
+export function validateBody(value: unknown) {
+  const result = bodySchema.safeParse(value);
+  if (!result.success) fail('Format data tidak valid.');
+  return result.data;
+}
+
+export type RuntimeEnv = {
+  DB: D1Database;
+  BUCKET: R2Bucket;
+  OPENAI_API_KEY?: string;
+  UBU_APPS_SCRIPT_URL?: string;
+  UBU_AUTOMATION_SECRET?: string;
+  UBU_ATTENDANCE_APPS_SCRIPT_URL?: string;
+  UBU_ATTENDANCE_SECRET?: string;
+};
+export const E = () => env as unknown as RuntimeEnv;
 export const db = () => E().DB;
 export const now = () => Math.floor(Date.now() / 1000);
 const encoder = new TextEncoder();
@@ -55,23 +76,14 @@ export function constant(a: string, b: string) {
 export async function limited(req: Request, kind: string, max: number, seconds = 900) {
   const ip = req.headers.get('cf-connecting-ip') || 'unknown';
   const key = kind + ':' + (await hash(ip)) + ':' + Math.floor(now() / seconds);
-  const r = await db()
-    .prepare(
-      'INSERT INTO limits(key,count,expires) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1 RETURNING count',
-    )
-    .bind(key, now() + seconds)
-    .first();
+  const r = await data.incrementLimit(db(), key, now() + seconds);
   if (r.count > max) fail('Terlalu banyak percobaan. Silakan coba lagi nanti.', 429);
 }
 export async function member(req: Request) {
   const token = req.headers.get('cookie')?.match(/(?:^|;\s*)ubu_session=([^;]+)/)?.[1];
   if (!token) return null;
-  return db()
-    .prepare(
-      'SELECT m.* FROM sessions s JOIN members m ON m.id=s.member WHERE s.token=? AND s.expires>? AND m.status=?',
-    )
-    .bind(await hash(token), now(), 'active')
-    .first();
+  const u = await data.sessionMember(db(), await hash(token), now(), 'active');
+  return u ? withCapabilities(db(), u) : null;
 }
 export async function auth(req: Request, roles?: string[]) {
   const u = await member(req);
@@ -83,15 +95,15 @@ export async function auth(req: Request, roles?: string[]) {
   return u;
 }
 export async function log(u: any, action: string, target: string) {
-  await db()
-    .prepare('INSERT INTO audit VALUES (?,?,?,?,?)')
-    .bind(crypto.randomUUID(), u.id, action, target, now())
-    .run();
+  await data.appendAudit(db(), crypto.randomUUID(), u.id, action, target, now());
 }
-export const safe = async (u: any) => {
+export const safe = async (u: any): Promise<MemberSafe> => {
+  u = await withCapabilities(db(), u);
   await ensureOrganization(db());
   const s = await onboardingState(u.id);
   return {
+    caps: u.caps,
+    attendance: {allowed: await canAttend(db(), u)},
     organization: await organizationContext(db(), u),
     surveyReviewer: canSurvey(u),
     chief: canChief(u),
@@ -110,10 +122,7 @@ export const safe = async (u: any) => {
   };
 };
 export async function directoryAccess(u: any) {
-  const imported = await db()
-    .prepare('SELECT source FROM employee_onboarding WHERE member=?')
-    .bind(u.id)
-    .first();
+  const imported = await data.onboardingSource(db(), u.id);
   const name = imported ? String(JSON.parse(imported.source).nickname || '').toLowerCase() : '';
   const manage = await canEmployment(u);
   return {
@@ -149,20 +158,22 @@ export function birth(v: any) {
 }
 
 /** Everything a handler receives: the request, the path, the parsed body and the uploads. */
-export type Ctx = {
+export type RequestContext = {
   req: Request;
   path: string;
   b: any;
   files: FormData | null;
+  db: D1Database;
   /** The authenticated member, when the route declares an `auth` requirement. */
   u?: any;
 };
+export type Ctx = RequestContext;
 
 /**
  * `member` requires a session but no role; `roles` also runs the onboarding gate
  * and checks the role, exactly like the auth(req, roles) call it replaces.
  */
-export type Auth = 'member' | {roles: string[]};
+export type Auth = 'public' | 'token' | 'disabled' | 'delegated' | 'member' | {roles: string[]};
 
 export type Route = {
   /** Exact path match. */
@@ -171,8 +182,8 @@ export type Route = {
   prefix?: string;
   /** Accepted HTTP methods. Missing means every method. */
   method?: string | string[];
-  /** Authentication requirement. Missing means the handler is responsible for it. */
-  auth?: Auth;
+  /** Token routes prove possession in their handler; disabled routes always reject. */
+  auth: Auth;
   /** Runs the onboarding gate on the authenticated member before the handler. */
   gate?: boolean;
   /** A handler that returns nothing answers with nothing, as the original chain did. */

@@ -18,12 +18,23 @@ const mf = new Miniflare({
 });
 try {
   const db = await mf.getD1Database('DB');
-  for (const sql of fs
-    .readFileSync('drizzle/0000_strange_wong.sql', 'utf8')
-    .split('--> statement-breakpoint')
-    .map(s => s.trim())
-    .filter(Boolean))
-    await db.prepare(sql).run();
+  // A missing schema simulates an unavailable database without exposing SQL.
+  const unavailable = await mf.dispatchFetch('https://ubu.test/');
+  assert.equal(unavailable.status, 500);
+  const unavailableHtml = await unavailable.text();
+  assert(unavailableHtml.includes('Ubu Hospitality'));
+  assert(!/D1_ERROR|SELECT|stack|no such table/i.test(unavailableHtml));
+  assert.match(unavailable.headers.get('x-request-id'), /^[a-f\d-]{36}$/);
+  for (const file of fs
+    .readdirSync('drizzle')
+    .filter(f => f.endsWith('.sql'))
+    .sort())
+    for (const sql of fs
+      .readFileSync('drizzle/' + file, 'utf8')
+      .split('--> statement-breakpoint')
+      .map(s => s.trim())
+      .filter(Boolean))
+      await db.prepare(sql).run();
   for (const [path, content] of [
     ['/', 'Ubu Hospitality'],
     ['/villas', 'Find your place'],
@@ -58,6 +69,10 @@ try {
   // Every prerendered path is reachable, names itself in the canonical tag and
   // links to paths only: the URL scheme must not leave two ways to one page.
   const pages = JSON.parse(fs.readFileSync('lib/public-pages.json', 'utf8'));
+  const missing = await mf.dispatchFetch('https://ubu.test/unknown-page');
+  assert.equal(missing.status, 404);
+  assert.equal(missing.headers.get('x-robots-tag'), 'noindex, nofollow');
+  assert((await missing.text()).includes('Halaman tidak ditemukan'));
   const sitemap = [
     ...fs.readFileSync('public/sitemap.xml', 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g),
   ]
@@ -94,6 +109,24 @@ try {
       'href="/ubuvilla/nara"',
     ),
   );
+  const villaCatalog = JSON.parse(fs.readFileSync('lib/catalog.json', 'utf8'));
+  for (const [path, html] of Object.entries(pages)) {
+    const response = await mf.dispatchFetch('https://ubu.test' + path);
+    const served = await response.text();
+    if (path === '/ubuvilla/nara') {
+      assert.equal(response.status, 404);
+      continue;
+    }
+    assert(!served.includes('data-villa-id="nara"'), path + ' must remove every inactive card');
+    for (const id of [...html.matchAll(/data-villa-id="([^"]+)"/g)].map(m => m[1])) {
+      assert(
+        villaCatalog.some(v => v.id === id),
+        'every marker must be a catalog ID',
+      );
+      if (id !== 'nara')
+        assert(served.includes(`data-villa-id="${id}"`), path + ' must preserve active cards');
+    }
+  }
   console.log(
     'PASS built public pages, detail routing, removed floatbar, SEO tags and private-page no-store/noindex',
   );
@@ -116,6 +149,15 @@ const assets = new Miniflare({
   compatibilityDate: '2026-05-15',
 });
 try {
+  // The cache-busting version lives in maker.html; read it instead of pinning
+  // a copy here, so bumping the version never leaves this check stale.
+  const makerVersions = new Set(
+    [...fs.readFileSync('public/maker.html', 'utf8').matchAll(/\/([\w-]+\.js)\?v=([\w-]+)/g)].map(
+      m => m[2],
+    ),
+  );
+  assert.equal(makerVersions.size, 1, 'maker.html must use one cache-busting version');
+  const makerVersion = [...makerVersions][0];
   for (const [url, source] of [
     ['/app.js', 'components/public/app.js'],
     ['/catalog.js', 'components/public/catalog.js'],
@@ -123,9 +165,14 @@ try {
     ['/maker.css', 'components/styles/maker.css'],
     ['/style.css', 'components/styles/style.css'],
     ['/sw.js', 'public/sw.js'],
+    ...fs
+      .readdirSync('components/maker')
+      .filter(name => name.endsWith('.js'))
+      .map(name => ['/' + name + '?v=' + makerVersion, 'components/maker/' + name]),
   ]) {
     const r = await assets.dispatchFetch('https://ubu.test' + url);
     assert.equal(r.status, 200, url + ' must be served from the build output');
+    if (source.endsWith('.js')) assert(/javascript/.test(r.headers.get('content-type')), url);
     assert(
       Buffer.from(await r.arrayBuffer()).equals(fs.readFileSync(source)),
       url + ' must be served byte-identical to ' + source,

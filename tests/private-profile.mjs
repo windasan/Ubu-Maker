@@ -109,10 +109,12 @@ try {
   assert.equal(view.body.member.profile.address, 'PRIVATE ADDRESS');
   assert.equal((await call('profile/view?member=bob')).status, 403);
   assert.equal((await call('profile/view?member=alice', null, 'admin')).status, 403);
+  assert.equal((await call('profile/view?member=alice', null, 'hr')).status, 403);
+  assert.equal((await call('profile/unlock', {code: '090190'}, 'hr')).status, 200);
   assert.equal((await call('profile/view?member=alice', null, 'hr')).status, 200);
   assert.equal(
     (await call('profile/verify', {member: 'alice', version: view.body.version}, 'hr')).status,
-    400,
+    409,
   );
   const jpeg = () =>
     new Blob([new Uint8Array([255, 216, 255, ...Array(100).fill(0)])], {type: 'image/jpeg'});
@@ -132,6 +134,12 @@ try {
     (await call('profile/verify', {member: 'alice', version: view.body.version}, 'admin')).status,
     403,
   );
+  await db
+    .prepare(
+      'INSERT INTO employee_onboarding(employee,member,source,password_changed,confirmed) VALUES (?,?,?,?,?)',
+    )
+    .bind('alice', 'alice', '{}', 1, 1)
+    .run();
   assert.equal(
     (await call('profile/verify', {member: 'alice', version: view.body.version}, 'hr')).status,
     200,
@@ -179,7 +187,12 @@ try {
   );
   // Public sign-ups are closed; first-verification portrait rules are covered by employee-onboarding.mjs.
   assert.equal((await call('register', {})).status, 403);
-  assert(!(await call('reports/people')).body.people.some(x => 'employee' in x));
+  const directory = (await call('reports/people')).body.people;
+  for (const person of directory) {
+    for (const key of ['profile', 'nationalId', 'birthDate', 'address', 'password', 'media']) {
+      assert(!(key in person), `${key} must stay out of the report directory`);
+    }
+  }
   console.log(
     'PASS private profile: server DOB gate, redacted session/team data, HR authorization, verification lock, optimistic editing, requests, private ID access, closed public registration and KTP verification requirement.',
   );

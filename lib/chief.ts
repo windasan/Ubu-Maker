@@ -1,4 +1,5 @@
-export const canChief = (u: any) => ['U01001', 'U01002', 'U01003'].includes(u.employee);
+import {hasCapability} from './capabilities';
+export const canChief = (u: any) => hasCapability(u, 'chief');
 const seeds = [
   [
     'investasi',

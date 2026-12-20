@@ -20,6 +20,7 @@ build/sites-vite-plugin.ts
 *.json
 public/*.webmanifest
 pnpm-lock.yaml
+components/public/catalog.js
 
 # Markdown and the served HTML pages keep their current layout.
 *.md

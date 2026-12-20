@@ -118,17 +118,31 @@ try {
     result: answer,
   };
   let r = await signed('recruitment/receive', {...b, result: {}});
-  check(r.status, 400);
+  check(r.status, 409);
   r = await signed('recruitment/receive', b);
-  check(r.status, 200);
-  check(r.body.emailStatus, 'pending');
-  const receipt = r.body.receipt;
+  check(r.status, 409);
+  check((await db.prepare('SELECT count(*) n FROM recruitment_submissions').first()).n, 0);
+  // Read-only archive fixtures replace the now-closed ingestion endpoint.
+  const receipt = b.submissionId;
+  await db
+    .prepare(
+      'INSERT INTO recruitment_submissions(code,receipt,name,data,submitted_at,penalty) VALUES (?,?,?,?,?,?)',
+    )
+    .bind(
+      'UV-01',
+      receipt,
+      'Aldy Ahsandin',
+      JSON.stringify({...answer, name: 'Aldy Ahsandin', code: 'UV-01'}),
+      Date.now(),
+      0,
+    )
+    .run();
   r = await signed('recruitment/receive', {
     ...b,
     submissionId: 'bbbbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb',
     result: {...answer, c0_triage: 'Changed'},
   });
-  check(r.body.receipt, receipt);
+  check(r.status, 409);
   r = await call('recruitment/detail?code=UV-01');
   check(r.body.result.name, 'Aldy Ahsandin');
   check(r.body.result.c0_triage, answer.c0_triage);
@@ -137,36 +151,25 @@ try {
   check(r.body.rows.length, 5);
   check(r.body.rows[0].rawScore, null);
   check(r.body.recipients.length, 4);
-  check(
-    (
-      await call('recruitment/score', {
-        code: 'UV-01',
-        scores: [26, 20, 20, 15, 20],
-        note: 'Invalid',
-      })
-    ).status,
-    400,
-  );
-  check(
-    (
-      await call('recruitment/score', {
-        code: 'UV-01',
-        scores: [25, 20, 20, 15, 20],
-        note: 'Evidence one',
-      })
-    ).status,
-    200,
-  );
-  check(
-    (
-      await call(
-        'recruitment/score',
-        {code: 'UV-01', scores: [15, 10, 10, 5, 10], note: 'Evidence two'},
-        {'x-reviewer': 'two', 'x-employee': 'U01003'},
-      )
-    ).status,
-    200,
-  );
+  for (const scores of [
+    [26, 20, 20, 15, 20],
+    [25, 20, 20, 15, 20],
+  ]) {
+    check(
+      (await call('recruitment/score', {code: 'UV-01', scores, note: 'Archive is locked'})).status,
+      409,
+    );
+  }
+  check((await db.prepare('SELECT count(*) n FROM recruitment_reviews').first()).n, 0);
+  for (const [reviewer, scores] of [
+    ['one', [25, 20, 20, 15, 20]],
+    ['two', [15, 10, 10, 5, 10]],
+  ]) {
+    await db
+      .prepare('INSERT INTO recruitment_reviews VALUES (?,?,?,?,?)')
+      .bind('UV-01', reviewer, JSON.stringify(scores), 'Historical evidence', 1)
+      .run();
+  }
   r = await call('recruitment/summary');
   check(r.body.rows[0].rawScore, 75);
   check(r.body.rows[0].reviewerCount, 2);
@@ -182,7 +185,7 @@ try {
   check(r.body.rows[0].emailStatus, 'sent');
   console.log(
     n +
-      ' recruitment checks passed: deadline boundaries, four-account scope, signed submit, immutable receipt, saved answers, scoring and email outbox.',
+      ' recruitment checks passed: deadline boundaries, four-account scope, closed ingestion/scoring, preserved archive answers/reviews and signed email outbox.',
   );
 } finally {
   await mf.dispose();

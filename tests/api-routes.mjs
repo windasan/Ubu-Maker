@@ -49,6 +49,7 @@ const expected = [
   ['staff-transition/list', 'GET', 'staff-transition/ ANY'],
   ['hr-work/dashboard', 'GET', 'hr-work/ ANY'],
   ['onboarding/list', 'GET', 'onboarding/ ANY'],
+  ['attendance/state', 'GET', 'attendance/ ANY'],
   ['preview/hr/me', 'GET', 'preview/ GET'],
   ['notifications/subscribe', 'POST', 'notifications/subscribe ANY'],
   ['elevate/push', 'POST', 'elevate/push ANY'],

@@ -1,0 +1,61 @@
+CREATE TABLE IF NOT EXISTS `capabilities` (
+	`member` text NOT NULL,
+	`capability` text NOT NULL,
+	`granted` integer DEFAULT 1 NOT NULL,
+	`updated` integer NOT NULL,
+	`updated_by` text,
+	PRIMARY KEY(`member`, `capability`)
+);
+
+--> statement-breakpoint
+-- Compatibility grants; rerunning does not overwrite grants or revocations.
+WITH defaults(employee,capability) AS (VALUES
+  ('U01001','chief'),
+  ('U01002','chief'),
+  ('U01003','chief'),
+  ('U01002','owner'),
+  ('U01009','hr_supervisor'),
+  ('U01003','hr_view'),
+  ('U01002','hr_workspace'),
+  ('U01003','hr_workspace'),
+  ('U01009','hr_workspace'),
+  ('U01019','hr_workspace'),
+  ('U01002','employment_manage'),
+  ('U01003','employment_manage'),
+  ('U01002','recruitment_view'),
+  ('U01003','recruitment_view'),
+  ('U01009','recruitment_view'),
+  ('U01019','recruitment_view'),
+  ('U01003','recruitment_edit'),
+  ('U01002','employee_card'),
+  ('U01003','employee_card'),
+  ('U01009','employee_card'),
+  ('U01002','villa_sender'),
+  ('U01003','villa_sender'),
+  ('U01009','villa_sender'),
+  ('U01032','villa_sender'),
+  ('U01003','maintenance'),
+  ('U01019','maintenance'),
+  ('U01001','quiz'),
+  ('U01002','quiz'),
+  ('U01003','quiz'),
+  ('U01002','survey_review'),
+  ('U01003','survey_review'),
+  ('U01009','survey_review'),
+  ('U01019','survey_review'),
+  ('U01009','survey_publish'),
+  ('U01003','survey_report'),
+  ('U01009','survey_strategy'),
+  ('U01019','survey_strategy'),
+  ('U01009','report_summary'),
+  ('U01019','report_summary'),
+  ('U01002','pilot'),
+  ('U01003','pilot'),
+  ('U01009','pilot'),
+  ('U01019','pilot'),
+  ('U01002','preview_identity'),
+  ('U01002','hr_notify'),
+  ('U01003','hr_notify')
+)
+INSERT OR IGNORE INTO capabilities(member,capability,granted,updated,updated_by)
+SELECT m.id,d.capability,1,unixepoch(),NULL FROM members m JOIN defaults d ON d.employee=m.employee;

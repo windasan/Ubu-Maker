@@ -1,5 +1,7 @@
+import {api} from './core.js';
+
 // Remove edge-connected plain backgrounds; feather and decontaminate the cutout edge.
-window.cleanCardPortrait = im => {
+export const cleanCardPortrait = im => {
   const {width: w, height: h, data: px} = im,
     n = w * h,
     mask = new Uint8Array(n),
@@ -71,7 +73,7 @@ window.cleanCardPortrait = im => {
   }
   return im;
 };
-window.mountEmployeeCard = async (host, api) => {
+export const mountEmployeeCard = async host => {
   const data = await api('employee-card/view');
   if (!host.isConnected) return;
   host.className =
@@ -110,7 +112,7 @@ window.mountEmployeeCard = async (host, api) => {
           z = Math.max(c.width / img.width, c.height / img.height);
         g.drawImage(img, (c.width - img.width * z) / 2, 0, img.width * z, img.height * z);
         const im = g.getImageData(0, 0, c.width, c.height);
-        window.cleanCardPortrait(im);
+        cleanCardPortrait(im);
         g.putImageData(im, 0, 0);
         c.hidden = false;
         fallback.hidden = true;
@@ -139,7 +141,7 @@ window.mountEmployeeCard = async (host, api) => {
         });
       const r = await api('employee-card/token', {});
       if (!host.isConnected) return;
-      const qr = new MakerQR(4, 1);
+      const qr = new window.MakerQR(4, 1);
       qr.addData(r.token);
       qr.make();
       const n = qr.getModuleCount(),

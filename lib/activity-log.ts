@@ -1,7 +1,7 @@
 import {env} from 'cloudflare:workers';
-const fail = (message: string, status = 400): never => {
+function fail(message: string, status = 400): never {
   throw Object.assign(new Error(message), {status});
-};
+}
 const validDate = (s: string) =>
   /^\d{4}-\d{2}-\d{2}$/.test(s) &&
   !isNaN(Date.parse(s)) &&

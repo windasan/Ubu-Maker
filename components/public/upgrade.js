@@ -22,7 +22,7 @@ const photo = p =>
     : `<div class="photo-pending"><span>${esc(p.brand)}</span><small>${T('Foto menunggu verifikasi', 'Photo pending verification', 'الصورة قيد التحقق')}</small></div>`;
 const capacity = p => `${p.rooms ?? '—'} ${L('rooms')} · ${p.guests ?? '—'} ${L('guests')}`;
 card = function (p) {
-  return `<article class="card"><a href="${villaPath(p)}">${photo(p)}</a><div class="cardbody"><div class="cardtop"><span>${esc(p.brand)}</span><span>${esc(p.location)}</span></div><h3><a href="${villaPath(p)}">${esc(p.name)}</a></h3><p>${capacity(p)}</p><div class="cardbottom"><a href="${villaPath(p)}">${L('detail')}</a></div></div></article>`;
+  return `<article class="card" data-villa-id="${esc(p.id)}"><a href="${villaPath(p)}">${photo(p)}</a><div class="cardbody"><div class="cardtop"><span>${esc(p.brand)}</span><span>${esc(p.location)}</span></div><h3><a href="${villaPath(p)}">${esc(p.name)}</a></h3><p>${capacity(p)}</p><div class="cardbottom"><a href="${villaPath(p)}">${L('detail')}</a></div></div></article>`;
 };
 filtered = function () {
   return properties.filter(

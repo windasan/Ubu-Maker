@@ -200,3 +200,6 @@ export const employmentEvents = sqliteTable('employment_events', {
   actor: text('actor').notNull(),
   created: integer('created').notNull(),
 });
+
+// Tables previously initialized lazily by request handlers.
+export * from './runtime-schema';

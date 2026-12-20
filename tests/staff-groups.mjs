@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {loadMakerModules} from './helpers/maker-runtime.mjs';
 const element = () => ({
   children: [],
   attributes: {},
@@ -36,13 +37,19 @@ const context = vm.createContext({
   Intl,
   Date,
   setTimeout,
-  window: {},
+  clearTimeout,
+  URLSearchParams,
+  FormData,
+  AbortController,
+  navigator: {onLine: true},
+  window: {addEventListener() {}, removeEventListener() {}},
   MutationObserver: class {
     observe() {}
   },
-  document: {querySelector: () => host, createElement: element},
+  document: {querySelector: () => host, createElement: element, addEventListener() {}},
 });
-vm.runInContext(fs.readFileSync('components/maker/directory-tools.js', 'utf8'), context);
+const modules = await loadMakerModules(['core', 'directory-tools', 'hr-work'], context);
+const directory = modules['directory-tools'];
 for (const [input, expected] of [
   ['Kantor', 'Office'],
   ['Office', 'Office'],
@@ -53,7 +60,7 @@ for (const [input, expected] of [
   ['Internship', 'Internship'],
   [null, 'Lainnya'],
 ])
-  assert.equal(context.staffGroup(input), expected);
+  assert.equal(directory.staffGroup(input), expected);
 const rows = ['Office', 'Office', 'Tuan rumah', 'Internship'].map((group, i) => ({
   dataset: {staff: group},
   textContent: ['Ayu', 'Budi', 'Cici', 'Deni'][i],
@@ -61,7 +68,7 @@ const rows = ['Office', 'Office', 'Tuan rumah', 'Internship'].map((group, i) => 
 let bar, count;
 const search = element();
 search.value = '';
-context.mountStaffFilters(
+directory.mountStaffFilters(
   {
     querySelectorAll: () => rows,
     parentElement: {
@@ -92,8 +99,14 @@ search.value = 'missing';
 search.input();
 assert(rows.every(r => r.hidden));
 assert.equal(count.textContent, '0 pegawai');
-// Run the audit module in the shared browser scope, outside maker.js's closure.
-vm.runInContext(fs.readFileSync('components/maker/hr-work.js', 'utf8'), context);
+// Inject only the network boundary; the actual shared API and module imports run.
+const openHrWork = async response => {
+  context.fetch = async () => {
+    const result = await response();
+    return {ok: true, json: async () => result};
+  };
+  return modules['hr-work'].openHrWork();
+};
 const roster = ['Kantor', 'Villa full-operate', 'Internship'].map((category, i) => ({
   id: String(i),
   category,
@@ -101,7 +114,7 @@ const roster = ['Kantor', 'Villa full-operate', 'Internship'].map((category, i) 
   active: 1,
   confirmed: 1,
 }));
-await context.window.openHrWork(async () => ({
+await openHrWork(async () => ({
   manager: true,
   villaSender: true,
   canEmployment: true,
@@ -118,7 +131,7 @@ assert(
   host.innerHTML.includes('data-ledger="staff"') && host.innerHTML.includes('data-ledger="villa"'),
 );
 let attempts = 0;
-await context.window.openHrWork(async () => {
+await openHrWork(async () => {
   if (attempts++ === 0) throw Object.assign(new Error('Failed to fetch'), {kind: 'network'});
   return {
     manager: true,
@@ -131,7 +144,7 @@ await context.window.openHrWork(async () => {
 });
 assert.equal(attempts, 2);
 assert(host.innerHTML.includes('Tugas audit platform'));
-await context.window.openHrWork(async () => {
+await openHrWork(async () => {
   throw Object.assign(new Error('Failed to fetch'), {kind: 'network'});
 });
 assert.equal(

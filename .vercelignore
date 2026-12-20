@@ -1,0 +1,26 @@
+# Local state and package caches are not deployment source.
+.sites-runtime/
+.wrangler/
+.vinext/
+.next/
+dist/
+node_modules/
+coverage/
+work/
+outputs/
+
+# Local credentials, editor state and tool sessions.
+.env*
+.vercel/
+.agents/
+.codex/
+.git/
+*.pem
+*.tsbuildinfo
+*.log
+
+# Development-only repository metadata.
+.github/
+.githooks/
+
+# Keep build/, scripts/, vendor/ and .openai/hosting.json: the build imports them.

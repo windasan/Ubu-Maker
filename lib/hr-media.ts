@@ -5,9 +5,9 @@ export const questions = [
   'Hal kecil apa yang kamu syukuri hari ini?',
   'Kebaikan sederhana apa yang ingin kamu lakukan hari ini?',
 ];
-const bad = (message: string, status = 400): never => {
+function bad(message: string, status = 400): never {
   throw Object.assign(new Error(message), {status});
-};
+}
 export async function readBody(req: Request) {
   const multipart = req.headers.get('content-type')?.startsWith('multipart/form-data');
   const max = multipart
@@ -18,9 +18,11 @@ export async function readBody(req: Request) {
         : new URL(req.url).pathname === '/api/profile/signature'
           ? 2100000
           : 5300000
-    : new URL(req.url).pathname === '/api/surveys/submit'
-      ? 240000
-      : 24000;
+    : new URL(req.url).pathname === '/api/attendance/record'
+      ? 56000
+      : new URL(req.url).pathname === '/api/surveys/submit'
+        ? 240000
+        : 24000;
   if (Number(req.headers.get('content-length') || 0) > max) bad('Data terlalu besar.', 413);
   const reader = req.body?.getReader();
   let size = 0;

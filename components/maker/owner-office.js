@@ -1,4 +1,6 @@
-window.ownerRequestPanel = function (parent, api, villa) {
+import {api} from './core.js';
+
+export const ownerRequestPanel = function (parent, villa) {
   const panel = document.createElement('details');
   parent.append(panel);
   function add(tag, text, where = panel) {

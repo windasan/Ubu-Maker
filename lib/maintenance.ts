@@ -1,3 +1,5 @@
+import {historicalMaintenanceAuthors} from './data/identity-content';
+import {hasCapability} from './capabilities';
 import villas from './maintenance-villas.json';
 import {confirmedSchemes, ownerOffice} from './maintenance-owner';
 import {organizationContext} from './organization';
@@ -33,7 +35,7 @@ const questions = [
   ],
 ];
 export async function maintenance(req: Request, path: string, b: any, u: any, db: any, json: any) {
-  const eligible = ['U01003', 'U01019'].includes(u.employee);
+  const eligible = hasCapability(u, 'maintenance');
   await db
     .prepare(
       'CREATE TABLE IF NOT EXISTS maintenance_policy (id INTEGER PRIMARY KEY, payload TEXT NOT NULL, actor TEXT NOT NULL, published TEXT NOT NULL)',
@@ -49,10 +51,15 @@ export async function maintenance(req: Request, path: string, b: any, u: any, db
     const row = await db.prepare('SELECT * FROM maintenance_policy WHERE id=1').first();
     if (!row) return null;
     const parsed = JSON.parse(row.payload);
+    const author =
+      historicalMaintenanceAuthors[row.actor] ||
+      (await db.prepare('SELECT nickname FROM members WHERE employee=?').bind(row.actor).first())
+        ?.nickname ||
+      'Pengelola';
     return {
       ...parsed,
       schemes: {...parsed.schemes, ...confirmedSchemes},
-      by: row.actor === 'U01003' ? 'Pak Nandar' : 'Pak Deany',
+      by: author,
       date: row.published,
     };
   };

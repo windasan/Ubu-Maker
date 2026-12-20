@@ -1,3 +1,4 @@
+import {hasCapability} from './capabilities';
 import {ensureDesk, submitEmployee} from './hr-desk';
 import {hrAccess} from './hr-access';
 import {isHR} from './private-profile';
@@ -9,7 +10,7 @@ export const employmentReasons = [
   'Lainnya',
 ];
 export const canEmployment = async (u: any) =>
-  ['U01002', 'U01003'].includes(u.employee) || (await isHR(u));
+  hasCapability(u, 'employment_manage') || (await isHR(u));
 export async function employmentTarget(db: any, id: string) {
   const r = await db
     .prepare("SELECT * FROM hr_roster WHERE (id=? OR member=?) AND category<>'Arsip duplikat'")
@@ -35,7 +36,12 @@ export async function employmentTarget(db: any, id: string) {
     updated: s?.updated || null,
   };
 }
-export async function setEmployment(db: any, u: any, b: any, fail: any) {
+export async function setEmployment(
+  db: any,
+  u: any,
+  b: any,
+  fail: (message: string, status?: number) => never,
+) {
   if ((await hrAccess(db, u)).team) {
     await ensureDesk(db);
     if (typeof b.active !== 'boolean' || !Number.isInteger(b.version))

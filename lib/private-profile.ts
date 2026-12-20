@@ -1,3 +1,4 @@
+import {hasCapability, capabilityCondition} from './capabilities';
 import {
   validateSignature,
   storeSignature,
@@ -52,7 +53,10 @@ async function unlocked(req: Request, u: any) {
     .first());
 }
 export async function readAllowed(req: Request, u: any, id: string) {
-  if ((id !== u.id && !(await isHR(u)) && u.employee !== 'U01003') || !(await unlocked(req, u)))
+  if (
+    (id !== u.id && !(await isHR(u)) && !hasCapability(u, 'hr_view')) ||
+    !(await unlocked(req, u))
+  )
     fail('Buka data pribadi dengan tanggal lahir terlebih dahulu.', 403);
 }
 export async function editAllowed(req: Request, u: any, id: string) {
@@ -147,7 +151,7 @@ export async function savePrivate(req: Request, u: any, target: any, profile: an
     stmts.push(
       database
         .prepare(
-          "INSERT INTO maker_notifications(id,recipient,kind,title,body,target,created) SELECT lower(hex(randomblob(16))),m.id,'hr-update','Data HR diperbarui',?,?,? FROM members m WHERE m.employee IN ('U01002','U01003') AND m.status='active' AND " +
+          `INSERT INTO maker_notifications(id,recipient,kind,title,body,target,created) SELECT lower(hex(randomblob(16))),m.id,'hr-update','Data HR diperbarui',?,?,? FROM members m WHERE ${capabilityCondition('hr_notify')} AND m.status='active' AND ` +
             guard,
         )
         .bind(
@@ -186,7 +190,7 @@ export async function privateProfile(
   const hr = await isHR(u),
     url = new URL(req.url),
     id = String(b.member || url.searchParams.get('member') || u.id);
-  const reviewer = hr || u.employee === 'U01003',
+  const reviewer = hr || hasCapability(u, 'hr_view'),
     browse = reviewer;
   if (id !== u.id && !browse) fail('Khusus HR dan super admin.', 403);
   if (path === 'profile/status' && req.method === 'GET') {

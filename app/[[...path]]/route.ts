@@ -3,8 +3,20 @@ import pages from '../../lib/public-pages.json';
 import catalog from '../../lib/catalog.json';
 import maker from '../../public/maker.html?raw';
 import {env} from 'cloudflare:workers';
+import {publicError} from '../../lib/public-response';
+import {errorDetails} from '../../lib/api/_observability';
 export const dynamic = 'force-dynamic';
 export async function GET(req: Request) {
+  try {
+    return await publicPage(req);
+  } catch (error) {
+    const requestId = crypto.randomUUID();
+    console.error(JSON.stringify({requestId, route: 'public', ...errorDetails(error)}));
+    return publicError(500, false, requestId);
+  }
+}
+
+async function publicPage(req: Request) {
   const url = new URL(req.url),
     path = url.pathname;
   if (path === '/ubu-maker-to-be' || path.startsWith('/ubu-maker-to-be/'))
@@ -27,24 +39,17 @@ export async function GET(req: Request) {
     return Response.redirect(new URL(path.slice(0, -1) + url.search, url.origin), 301);
   const privatePage = path === '/ubu-maker';
   let page = privatePage ? maker : (pages as Record<string, string>)[path];
-  if (!page) return new Response('Not found', {status: 404});
+  if (!page) return publicError(404);
+  const inactive = new Set<string>();
   if (!privatePage) {
     const rows = await (env as any).DB.prepare('SELECT id FROM reviews WHERE status=?')
       .bind('inactive')
       .all();
     for (const row of rows.results) {
+      inactive.add(row.id);
       const p = catalog.find(p => p.id === row.id);
       if (!p) continue;
-      if (path === p.path)
-        return new Response('Villa tidak tersedia. Hubungi Ubu untuk pilihan lain.', {
-          status: 404,
-          headers: {'X-Robots-Tag': 'noindex', 'Content-Type': 'text/plain; charset=utf-8'},
-        });
-      const escaped = p.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      page = page.replace(
-        new RegExp('<article class="card"><a href="' + escaped + '">[\\s\\S]*?</article>', 'g'),
-        '',
-      );
+      if (path === p.path) return publicError(404, true);
     }
   }
   if (!privatePage)
@@ -52,7 +57,7 @@ export async function GET(req: Request) {
       /(<meta name="apple-mobile-web-app-title" content=")[^"]*/g,
       '$1Ubu Makers',
     );
-  return new Response(page, {
+  const response = new Response(page, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': privatePage ? 'private, no-store' : 'public, max-age=60',
@@ -61,6 +66,14 @@ export async function GET(req: Request) {
       'X-Robots-Tag': privatePage ? 'noindex, nofollow' : 'index, follow',
     },
   });
+  if (privatePage || !inactive.size) return response;
+  return new HTMLRewriter()
+    .on('[data-villa-id]', {
+      element(element) {
+        if (inactive.has(element.getAttribute('data-villa-id') || '')) element.remove();
+      },
+    })
+    .transform(response);
 }
 
 export async function POST(req: Request) {

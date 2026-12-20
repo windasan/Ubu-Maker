@@ -20,6 +20,7 @@ const mf = new Miniflare({
   compatibilityFlags: ['nodejs_compat'],
   d1Databases: ['DB'],
   r2Buckets: ['BUCKET'],
+  bindings: {TEST_NOW: String(Date.parse('2026-11-10T02:00:00Z'))},
 });
 try {
   const db = await mf.getD1Database('DB'),

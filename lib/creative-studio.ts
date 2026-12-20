@@ -1,3 +1,4 @@
+import {capabilityCondition} from './capabilities';
 import {ensureHr} from './hr-access';
 import catalog from './catalog.json';
 import posts from './blog-posts.json';
@@ -213,7 +214,7 @@ export async function studioReminders(db: any, at = new Date()) {
     SELECT 'studio-'||w.source||'-'||w.person||'-'||?,w.person,'studio-due','Tenggat Studio Kreatif',
     w.title||' · '||w.due,w.card,? FROM (${dueWork}) w JOIN members m ON m.id=w.person
     JOIN creative_cards c ON c.id=w.card LEFT JOIN report_people p ON p.member=m.id
-    WHERE m.status='active' AND w.due<=? AND (m.employee IN ('U01001','U01002','U01003')
+    WHERE m.status='active' AND w.due<=? AND (${capabilityCondition('chief')}
       OR (p.enabled=1 AND (p.division IN ('Creative & Content','Social Media & KOL','Marketing')
       OR (p.division IN ('Sales & CRM','Sales Distribution','Sales') AND c.author=m.id))))`,
     )

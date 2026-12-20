@@ -1,3 +1,4 @@
+import {hasCapability, withCapabilities} from './capabilities';
 import {department} from './organization';
 import {canChief} from './chief';
 import {staffNameSql} from './staff-category';
@@ -6,9 +7,9 @@ import {env} from 'cloudflare:workers';
 const E = () => env as any,
   db = () => E().DB,
   now = () => Math.floor(Date.now() / 1000);
-const fail = (message: string, status = 400): never => {
+function fail(message: string, status = 400): never {
   throw Object.assign(new Error(message), {status});
-};
+}
 const json = (data: any) =>
   new Response(JSON.stringify(data), {
     headers: {
@@ -51,7 +52,7 @@ export function reviewDeadline(
   holidays: string[] = [],
   days: number[] = [1, 2, 3, 4, 5],
 ) {
-  let d = new Date(date + 'T02:00:00Z');
+  const d = new Date(date + 'T02:00:00Z');
   do {
     d.setUTCDate(d.getUTCDate() + 1);
   } while (!days.includes(d.getUTCDay()) || holidays.includes(d.toISOString().slice(0, 10)));
@@ -224,7 +225,7 @@ function canSee(u: any, p: any, r: any) {
       (hasReportScope(u, p, r) || (hrTeam(p) && r.category === 'Internship')))
   );
 }
-const summaryViewer = (u: any) => canChief(u) || ['U01009', 'U01019'].includes(u.employee);
+const summaryViewer = (u: any) => canChief(u) || hasCapability(u, 'report_summary');
 const metadata = (u: any, p: any, r: any) =>
   summaryViewer(u) || r.id === u.id || admin(u) || hr(u, p) || hrTeam(p) || scope(u, p, r);
 async function canReview(u: any, p: any, r: any) {
@@ -561,7 +562,7 @@ export async function reports(req: Request, path: string, b: any, files: FormDat
       .first();
     if (!owner(u) && before && ['general_manager', 'manager', 'chief', 'hr'].includes(before.level))
       fail('Perubahan peran ini memerlukan pemilik.', 403);
-    let supervisor = b.supervisor || null;
+    const supervisor = b.supervisor || null;
     if (supervisor) {
       const s = await db()
         .prepare(
@@ -582,7 +583,10 @@ export async function reports(req: Request, path: string, b: any, files: FormDat
     if (
       b.level === 'chief' &&
       !canChief(
-        await db().prepare('SELECT employee FROM members WHERE id=?').bind(target.id).first(),
+        await withCapabilities(
+          db(),
+          await db().prepare('SELECT id,employee FROM members WHERE id=?').bind(target.id).first(),
+        ),
       )
     )
       fail('Chief hanya untuk Kunto, Sunandar dan Rahmat.', 403);

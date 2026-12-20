@@ -1,4 +1,6 @@
-function staffNameLabel(value) {
+import {esc} from './core.js';
+
+export function staffNameLabel(value) {
   const full = String(value || 'Nama belum tersedia').trim();
   const suffix = full.endsWith(' (i)') ? ' (i)' : '';
   const name = suffix ? full.slice(0, -4) : full;
@@ -7,12 +9,6 @@ function staffNameLabel(value) {
     words.length > 2
       ? [words[0], ...words.slice(1, -1).map(w => w[0]), words.at(-1)].join(' ') + suffix
       : full;
-  const esc = text =>
-    text
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;');
   return (
     '<span class="staff-name" title="' +
     esc(full) +
@@ -47,7 +43,7 @@ new MutationObserver(changes => {
     }
 }).observe(document.querySelector('#maker'), {childList: true, subtree: true});
 
-function staffGroup(category) {
+export function staffGroup(category) {
   if (category === 'Kantor' || category === 'Office') return 'Office';
   if (category === 'Internship') return 'Internship';
   if (category?.startsWith('Villa') || category === 'Tuan rumah') return 'Tuan rumah';
@@ -88,7 +84,7 @@ new MutationObserver(changes => {
     }
 }).observe(document.querySelector('#maker'), {childList: true, subtree: true});
 
-function bindDirectoryExport() {
+export function bindDirectoryExport() {
   const rows = () =>
     Array.from(document.querySelector('.employee-table').rows)
       .filter(row => row.cells.length > 1)
@@ -211,7 +207,7 @@ function bindDirectoryExport() {
   };
 }
 
-function mountStaffFilters(table, search) {
+export function mountStaffFilters(table, search) {
   if (!table) return;
   const rows = [...table.querySelectorAll('tbody tr[data-staff]')];
   const categories = ['Office', 'Tuan rumah', 'Internship'];

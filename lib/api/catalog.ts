@@ -1,11 +1,13 @@
+import * as catalogData from '../data/catalog';
 import {json, fail, limited, log, required, db, now, E, Ctx, Route} from './_context';
 import catalog from '../catalog.json';
 
 export const catalogGet: Route = {
+  auth: 'public',
   path: 'catalog',
   method: 'GET',
   handler: async (): Promise<Response> => {
-    const r = await db().prepare('SELECT * FROM reviews').all();
+    const r = await catalogData.reviews(db());
     return json({reviews: r.results});
   },
 };
@@ -17,28 +19,23 @@ export const catalogPost: Route = {
   handler: async ({b, u}: Ctx) => {
     if (!catalog.some(p => p.id === b.id) || !['review', 'active', 'inactive'].includes(b.status))
       fail('Pilihan tidak valid.');
-    await db()
-      .prepare(
-        'INSERT INTO reviews VALUES (?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status',
-      )
-      .bind(b.id, b.status)
-      .run();
+    await catalogData.saveReview(db(), b.id, b.status);
     await log(u, 'villa.' + b.status, b.id);
     return json({ok: true});
   },
 };
 
 export const chat: Route = {
+  auth: 'public',
   path: 'chat',
   method: 'POST',
   handler: async ({req, b}: Ctx) => {
     await limited(req, 'chat', 12, 3600);
-    const g = await db()
-      .prepare(
-        'INSERT INTO limits(key,count,expires) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1 RETURNING count',
-      )
-      .bind('chat-global:' + Math.floor(now() / 86400), now() + 86400)
-      .first();
+    const g = await catalogData.incrementChatLimit(
+      db(),
+      'chat-global:' + Math.floor(now() / 86400),
+      now() + 86400,
+    );
     if (g.count > 200)
       fail('Batas layanan AI hari ini tercapai. Hubungi tim melalui WhatsApp.', 429);
     if (!E().OPENAI_API_KEY) fail('AI belum tersedia. Silakan hubungi WhatsApp Ubu.', 503);
@@ -46,7 +43,7 @@ export const chat: Route = {
     const live = /pekan|minggu|week|agenda|event|hari ini|today|besok|tomorrow|terbaru/i.test(
       message,
     );
-    const review = await db().prepare('SELECT * FROM reviews').all();
+    const review = await catalogData.chatReviews(db());
     const excluded = new Set(
       review.results.filter((r: any) => r.status === 'inactive').map((r: any) => r.id),
     );

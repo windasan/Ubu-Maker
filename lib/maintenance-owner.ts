@@ -96,7 +96,7 @@ export async function ownerOffice(
   }
   if (path !== 'maintenance/owner-create' || req.method !== 'POST' || scheme !== 'Semi')
     return json({error: 'Pilih villa Semi Operate.'}, 400);
-  let phone = String(b.phone || '')
+  const phone = String(b.phone || '')
     .replace(/[\s()+-]/g, '')
     .replace(/^0/, '62');
   if (

@@ -1,3 +1,4 @@
+import * as data from '../data/members';
 import {
   json,
   fail,
@@ -34,6 +35,7 @@ import {validateSignature, storeSignature, deleteSignature} from '../profile-sig
 import {sendRecoveryEmail, sendRegistrationEmail, automationStatus} from '../team-automation';
 
 export const me: Route = {
+  auth: 'public',
   path: 'me',
   method: 'GET',
   handler: async ({req}: Ctx) => {
@@ -41,14 +43,14 @@ export const me: Route = {
     const u = await member(req);
     return json({
       member: u ? await safe(u) : null,
-      ownerVerified:
-        !!req.headers.get('oai-authenticated-user-id') &&
-        req.headers.get('oai-authenticated-user-email')?.toLowerCase() === 'kunto2010@gmail.com',
+      // Kept for older clients; header identity never authorizes recovery.
+      ownerVerified: false,
     });
   },
 };
 
 export const login: Route = {
+  auth: 'public',
   path: 'login',
   method: 'POST',
   handler: async ({req, b}: Ctx) => {
@@ -56,10 +58,7 @@ export const login: Route = {
     const employee = String(b.employee || '')
       .trim()
       .toUpperCase();
-    const u = await db()
-      .prepare('SELECT * FROM members WHERE employee=? COLLATE NOCASE')
-      .bind(employee)
-      .first();
+    const u = await data.memberByEmployee(db(), employee);
     const enrollment = u ? await onboardingState(u.id) : null;
     const temporary = !!enrollment && !enrollment.password_changed && !!enrollment.sent;
     const stored = (temporary ? enrollment.invite_hash : u?.password) || 'dummy:invalid';
@@ -73,10 +72,7 @@ export const login: Route = {
       fail('Login gagal. Periksa Employee ID, password, atau masa berlaku undangan.', 401);
     const token = random(),
       ttl = temporary ? 1800 : 43200;
-    await db()
-      .prepare('INSERT INTO sessions VALUES (?,?,?)')
-      .bind(await hash(token), u.id, now() + ttl)
-      .run();
+    await data.createSession(db(), await hash(token), u.id, now() + ttl);
     return json({member: await safe(u)}, 200, {
       'Set-Cookie': `ubu_session=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${ttl}`,
     });
@@ -84,15 +80,12 @@ export const login: Route = {
 };
 
 export const logout: Route = {
+  auth: 'public',
   path: 'logout',
   method: 'POST',
   handler: async ({req}: Ctx) => {
     const t = req.headers.get('cookie')?.match(/(?:^|;\s*)ubu_session=([^;]+)/)?.[1];
-    if (t)
-      await db()
-        .prepare('DELETE FROM sessions WHERE token=?')
-        .bind(await hash(t))
-        .run();
+    if (t) await data.deleteSession(db(), await hash(t));
     return json({ok: true}, 200, {
       'Set-Cookie': 'ubu_session=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0',
     });
@@ -121,22 +114,10 @@ export const passwordChange: Route = {
     )
       fail('Password baru harus berbeda dari password sebelumnya.');
     const next = await password(b.password);
-    await db().batch([
-      db().prepare('UPDATE members SET password=? WHERE id=?').bind(next, u.id),
-      db().prepare('DELETE FROM sessions WHERE member=?').bind(u.id),
-      db().prepare('DELETE FROM resets WHERE member=?').bind(u.id),
-    ]);
-    await db()
-      .prepare(
-        'UPDATE employee_onboarding SET password_changed=1,invite_hash=NULL,invite_token=NULL,expires=0 WHERE member=?',
-      )
-      .bind(u.id)
-      .run();
+    await data.changePassword(db(), next, u.id);
+    await data.completePasswordOnboarding(db(), u.id);
     if (u.role === 'super_admin')
-      await db()
-        .prepare('INSERT OR IGNORE INTO limits(key,count,expires) VALUES (?,1,?)')
-        .bind('kunto-password-setup-20261016', 4102444800)
-        .run();
+      await data.markOwnerPasswordSetup(db(), 'kunto-password-setup-20261016', 4102444800);
     await log(u, 'password.changed', u.id);
     return json({message: 'Password berhasil diubah. Silakan masuk kembali.'}, 200, {
       'Set-Cookie': 'ubu_session=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0',
@@ -145,6 +126,7 @@ export const passwordChange: Route = {
 };
 
 export const passwordForgot: Route = {
+  auth: 'public',
   path: 'password/forgot',
   method: 'POST',
   handler: async ({req, b}: Ctx) => {
@@ -158,37 +140,23 @@ export const passwordForgot: Route = {
       fail('Masukkan email yang terdaftar.');
     const message =
       'Jika email terdaftar dan akun aktif, instruksi pemulihan dikirim dari ubu.maker@gmail.com, dengan CC ke HR. Periksa inbox dan spam.';
-    const u = await db()
-      .prepare('SELECT * FROM members WHERE lower(email)=? AND status=?')
-      .bind(email, 'active')
-      .first();
+    const u = await data.activeMemberByEmail(db(), email, 'active');
     if (!u) return json({message});
     const enrollment = await onboardingState(u.id);
     if (enrollment && !enrollment.sent && !enrollment.password_changed && !enrollment.confirmed)
       return json({message});
     const key = 'forgot-member:' + u.id + ':' + Math.floor(now() / 900);
-    const count = await db()
-      .prepare(
-        'INSERT INTO limits(key,count,expires) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1 RETURNING count',
-      )
-      .bind(key, now() + 900)
-      .first();
+    const count = await data.incrementRecoveryLimit(db(), key, now() + 900);
     if (count.count > 1) return json({message});
     const token = random(),
       digest = await hash(token);
-    await db().batch([
-      // Only the newest recovery link stays usable.
-      db().prepare('DELETE FROM resets WHERE member=?').bind(u.id),
-      db()
-        .prepare('INSERT INTO resets VALUES (?,?,?)')
-        .bind(digest, u.id, now() + 1800),
-    ]);
+    await data.replaceRecoveryToken(db(), u.id, digest, now() + 1800);
     try {
       await sendRecoveryEmail(E(), u, token);
       await log(u, 'password.recovery.emailed', u.id);
     } catch {
-      await db().prepare('DELETE FROM resets WHERE token=?').bind(digest).run();
-      await db().prepare('DELETE FROM limits WHERE key=?').bind(key).run();
+      await data.deleteRecoveryToken(db(), digest);
+      await data.deleteRecoveryLimit(db(), key);
       fail('Email belum dapat dikirim. Silakan coba lagi atau hubungi HR.', 503);
     }
     return json({message});
@@ -196,57 +164,35 @@ export const passwordForgot: Route = {
 };
 
 export const reset: Route = {
+  auth: 'token',
   path: 'reset',
   method: 'POST',
   handler: async ({req, b}: Ctx) => {
     await limited(req, 'reset', 8);
     const t = await hash(String(b.token || ''));
     const p = await password(validPass(b.password));
-    const r = await db()
-      .prepare('DELETE FROM resets WHERE token=? AND expires>? RETURNING member')
-      .bind(t, now())
-      .first();
+    const r = await data.consumeRecoveryToken(db(), t, now());
     if (!r) fail('Kode reset tidak valid atau kedaluwarsa.');
-    await db().batch([
-      db().prepare('UPDATE members SET password=? WHERE id=?').bind(p, r.member),
-      db().prepare('DELETE FROM sessions WHERE member=?').bind(r.member),
-      db().prepare('DELETE FROM resets WHERE member=?').bind(r.member),
-    ]);
-    await db()
-      .prepare(
-        'UPDATE employee_onboarding SET password_changed=1,invite_hash=NULL,invite_token=NULL,expires=0 WHERE member=?',
-      )
-      .bind(r.member)
-      .run();
+    await data.resetPassword(db(), p, r.member);
+    await data.completeRecoveryOnboarding(db(), r.member);
     await log({id: r.member}, 'password.recovery.completed', r.member);
     return json({message: 'Password diperbarui. Silakan login kembali.'});
   },
 };
 
 export const ownerReset: Route = {
+  auth: 'disabled',
   path: 'owner/reset',
   method: 'POST',
-  handler: async ({req, b}: Ctx) => {
-    if (
-      !req.headers.get('oai-authenticated-user-id') ||
-      req.headers.get('oai-authenticated-user-email')?.toLowerCase() !== 'kunto2010@gmail.com'
-    )
-      fail('Verifikasi pemilik diperlukan.', 403);
-    const u = await db().prepare('SELECT * FROM members WHERE role=?').bind('super_admin').first();
-    if (!u) fail('Registrasi Kunto terlebih dahulu.');
-    await db().batch([
-      db()
-        .prepare('UPDATE members SET password=? WHERE id=?')
-        .bind(await password(validPass(b.password)), u.id),
-      db().prepare('DELETE FROM sessions WHERE member=?').bind(u.id),
-      // An outstanding recovery link must not survive the password change.
-      db().prepare('DELETE FROM resets WHERE member=?').bind(u.id),
-    ]);
-    return json({message: 'Password Kunto diperbarui. Silakan login.'});
+  handler: async () => {
+    // The production edge's header stripping is not a recovery credential.
+    // Owners use password/forgot -> reset, with the same one-use email proof.
+    fail('Gunakan pemulihan melalui email terdaftar dan tautan sekali pakai.', 403);
   },
 };
 
 export const register: Route = {
+  auth: 'disabled',
   path: 'register',
   method: 'POST',
   handler: async (ctx: Ctx) => {
@@ -269,7 +215,7 @@ async function registerProfile({req, b, files, u: actor}: Ctx) {
     await onboardingGate(actor);
     if (!(await isHR(actor)))
       fail('Gunakan Kelola Data HR untuk mengajukan perubahan kepada HR Supervisor.', 403);
-    editing = await db().prepare('SELECT * FROM members WHERE id=?').bind(String(b.member)).first();
+    editing = await data.memberById(db(), String(b.member));
     if (!editing) fail('Akun tidak ditemukan.', 404);
   }
   const onboardingRecord = editing ? await onboardingState(editing.id) : null;
@@ -278,18 +224,10 @@ async function registerProfile({req, b, files, u: actor}: Ctx) {
   if (firstConfirm) {
     if (!onboardingRecord.password_changed) fail('Ganti password terlebih dahulu.', 403);
     if (b.confirmData !== true) fail('Konfirmasikan kebenaran data terlebih dahulu.');
-    await db()
-      .prepare('INSERT OR IGNORE INTO profile_state(member) VALUES (?)')
-      .bind(editing.id)
-      .run();
+    await data.ensureProfileState(db(), editing.id);
     const sessionToken =
       req.headers.get('cookie')?.match(/(?:^|;\s*)ubu_session=([^;]+)/)?.[1] || '';
-    await db()
-      .prepare(
-        'INSERT INTO profile_unlocks VALUES (?,?,?) ON CONFLICT(session) DO UPDATE SET member=excluded.member,expires=excluded.expires',
-      )
-      .bind(await hash(sessionToken), actor.id, now() + 300)
-      .run();
+    await data.unlockProfile(db(), await hash(sessionToken), actor.id, now() + 300);
   }
   if (editing) {
     if (!firstConfirm) await editAllowed(req, actor, editing.id);
@@ -432,22 +370,18 @@ async function registerProfile({req, b, files, u: actor}: Ctx) {
   profile.media = await saveMedia(E().BUCKET, id, mediaFiles, b);
   try {
     if (idFile) profile.idDocument = await storeID(id, idFile);
-    await db()
-      .prepare(
-        'INSERT INTO members(id,nickname,employee,email,profile,password,role,status,created) VALUES (?,?,?,?,?,?,?,?,?)',
-      )
-      .bind(
-        id,
-        nickname,
-        employee,
-        email,
-        JSON.stringify(profile),
-        pw,
-        owner ? 'super_admin' : profile.jobTitle === 'Internship' ? 'user' : 'supervisor',
-        owner ? 'active' : 'pending',
-        now(),
-      )
-      .run();
+    await data.insertMember(
+      db(),
+      id,
+      nickname,
+      employee,
+      email,
+      JSON.stringify(profile),
+      pw,
+      owner ? 'super_admin' : profile.jobTitle === 'Internship' ? 'user' : 'supervisor',
+      owner ? 'active' : 'pending',
+      now(),
+    );
   } catch (e) {
     await deleteMedia(E().BUCKET, profile.media);
     if (profile.idDocument?.key) await E().BUCKET.delete(profile.idDocument.key);
@@ -481,7 +415,7 @@ export const mediaGet: Route = {
     const [, id, kind, extra] = path.split('/');
     if (extra || !['photo', 'voice'].includes(kind)) fail('Tidak ditemukan.', 404);
     await readAllowed(req, u, id);
-    const target = await db().prepare('SELECT profile FROM members WHERE id=?').bind(id).first();
+    const target = await data.memberProfile(db(), id);
     const meta = target && JSON.parse(target.profile).media?.[kind];
     if (!meta?.key) fail('Media belum tersedia.', 404);
     const object = await E().BUCKET?.get(meta.key);
@@ -527,10 +461,7 @@ export const preferredName: Route = {
   auth: 'member',
   handler: async ({b, u}: Ctx) => {
     const name = required(b, 'name', 40);
-    await db()
-      .prepare("UPDATE members SET profile=json_set(profile,'$.preferredName',?) WHERE id=?")
-      .bind(name, u.id)
-      .run();
+    await data.updatePreferredName(db(), name, u.id);
     return json({ok: true});
   },
 };

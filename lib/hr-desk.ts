@@ -1,3 +1,4 @@
+import {capabilityEmployees} from './capabilities';
 import {env} from 'cloudflare:workers';
 import {divisions} from './report-api';
 import {hrAccess, hrFail as fail, ensureHr, noticeStatements, hrSupervisors} from './hr-access';
@@ -126,7 +127,17 @@ async function revision(db: any, id: string) {
   await db.prepare('INSERT OR IGNORE INTO hr_revisions(id) VALUES(?)').bind(id).run();
   return (await db.prepare('SELECT version FROM hr_revisions WHERE id=?').bind(id).first()).version;
 }
-async function snapshot(db: any, kind: string, id: string) {
+type EmployeeSnapshot = {
+  data?: Record<string, string>;
+  active?: boolean;
+  reportAssignment?: {
+    division: string;
+    level: string;
+    supervisor: string | null;
+    enabled: number;
+  } | null;
+};
+async function snapshot(db: any, kind: string, id: string): Promise<EmployeeSnapshot> {
   if (kind === 'employee-create') return {};
   if (kind === 'employee') {
     const x = await employeeSnapshot(db, id);
@@ -171,7 +182,7 @@ export async function submitEmployee(db: any, u: any, b: any) {
   if (create && (!data.name || !data.category)) fail('Lengkapi nama dan kategori.');
   if (b.reportDivision !== undefined) {
     const target = create ? null : await employeeSnapshot(db, id);
-    const reportBefore = target?.member ? await reportAssignment(db, target.member) : null;
+    const reportBefore = target?.member ? await reportAssignment(db, target!.member) : null;
     checkInternAssignment(
       target,
       data.category ?? before.data?.category,
@@ -256,7 +267,7 @@ export async function applyEmployee(db: any, u: any, id: string, reviewNote: str
     marker = crypto.randomUUID();
   const current = await snapshot(db, c.kind, c.target);
   if (b.reportDivision !== undefined) {
-    current.reportAssignment = target?.member ? await reportAssignment(db, target.member) : null;
+    current.reportAssignment = target?.member ? await reportAssignment(db, target!.member) : null;
     checkInternAssignment(target, data.category, b.reportDivision, current.reportAssignment);
   }
   if (JSON.stringify(current) !== c.before_data)
@@ -297,8 +308,8 @@ export async function applyEmployee(db: any, u: any, id: string, reviewNote: str
     fail('Email sudah digunakan.', 409);
   const guard = 'EXISTS(SELECT 1 FROM hr_revisions WHERE id=? AND marker=?)',
     bindGuard = [c.target, marker];
-  let sourceGuard = '',
-    sourceArgs: any[] = [];
+  let sourceGuard = '';
+  const sourceArgs: any[] = [];
   if (target?.m) {
     sourceGuard +=
       ' AND EXISTS(SELECT 1 FROM members WHERE id=? AND profile=? AND email=? AND status=? AND role=?)';
@@ -325,7 +336,7 @@ export async function applyEmployee(db: any, u: any, id: string, reviewNote: str
       sourceGuard +=
         ' AND EXISTS(SELECT 1 FROM report_people WHERE member=? AND division=? AND level=? AND supervisor IS ? AND enabled=?)';
       sourceArgs.push(
-        target.member,
+        target!.member,
         previous.division,
         previous.level,
         previous.supervisor,
@@ -333,7 +344,7 @@ export async function applyEmployee(db: any, u: any, id: string, reviewNote: str
       );
     } else {
       sourceGuard += ' AND NOT EXISTS(SELECT 1 FROM report_people WHERE member=?)';
-      sourceArgs.push(target.member);
+      sourceArgs.push(target!.member);
     }
   }
   const stmts = [
@@ -448,7 +459,7 @@ export async function applyEmployee(db: any, u: any, id: string, reviewNote: str
   }
   if (b.reportDivision !== undefined) {
     const previous = current.reportAssignment;
-    const supervisor = previous?.division === b.reportDivision ? previous.supervisor : null;
+    const supervisor = previous?.division === b.reportDivision ? previous?.supervisor : null;
     const assignment = {division: b.reportDivision, level: 'intern', supervisor, enabled: 1};
     stmts.push(
       db
@@ -458,7 +469,7 @@ export async function applyEmployee(db: any, u: any, id: string, reviewNote: str
             ' ON CONFLICT(member) DO UPDATE SET division=excluded.division,level=excluded.level,supervisor=excluded.supervisor,enabled=excluded.enabled',
         )
         .bind(
-          target.member,
+          target!.member,
           assignment.division,
           assignment.level,
           assignment.supervisor,
@@ -476,7 +487,7 @@ export async function applyEmployee(db: any, u: any, id: string, reviewNote: str
           crypto.randomUUID(),
           u.id,
           'assignment',
-          target.member,
+          target!.member,
           JSON.stringify(previous),
           JSON.stringify(assignment),
           time(),
@@ -532,7 +543,7 @@ export async function applyEmployee(db: any, u: any, id: string, reviewNote: str
   await db.batch(
     await noticeStatements(
       db,
-      ['U01002', 'U01003'],
+      await capabilityEmployees(db, 'hr_notify'),
       'hr-update',
       'Data HR diperbarui',
       data.name +

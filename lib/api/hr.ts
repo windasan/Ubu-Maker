@@ -27,6 +27,7 @@ export const staffTransitionRoute: Route = {
 };
 
 export const hrWorkRoute: Route = {
+  auth: 'delegated',
   prefix: 'hr-work/',
   handler: async ({req, path, b}: Ctx) => hrWork(req, path, b, {auth, password, random, hash}),
 };

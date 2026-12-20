@@ -121,20 +121,19 @@ try {
     return {status: r.status, cache: r.headers.get('cache-control'), data: await r.json()};
   };
   assert.equal((await call('unknown', 'surveys/readiness-2027')).status, 401);
-  for (const id of ['U01002', 'U01003', 'U01019', 'U01009']) {
-    const r = await call(id, 'surveys/readiness-2027');
-    assert.equal(r.status, 200);
-    assert.equal(r.data.draft.status, 'draft');
-    assert.equal(r.data.draft.pillars.length, 6);
-    assert.equal(r.data.draft.directions.length, 4);
-    assert.equal(r.data.draft.reporting.length, 5);
-    assert.match(r.cache, /no-store/);
-    assert.equal((await call(id, 'me')).data.member.surveyReviewer, true);
-    assert.equal((await call(id, 'surveys/readiness-2027', {answers: []})).status, 409);
-  }
-  for (const id of ['U01001', 'U01037', 'U01034', 'outsider']) {
-    assert.equal((await call(id, 'surveys/readiness-2027')).status, 403);
-    assert.equal((await call(id, 'me')).data.member.surveyReviewer, false);
+  // The superseded readiness-2027 draft URL has been retired. Current
+  // surveys are served by surveys/state and keep their own audience checks.
+  for (const id of [
+    'U01002',
+    'U01003',
+    'U01019',
+    'U01009',
+    'U01001',
+    'U01037',
+    'U01034',
+    'outsider',
+  ]) {
+    assert.equal((await call(id, 'surveys/readiness-2027')).status, 404);
   }
   await db
     .prepare(

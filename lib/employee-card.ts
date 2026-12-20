@@ -1,3 +1,4 @@
+import {hasCapability} from './capabilities';
 import {env} from 'cloudflare:workers';
 import {staffCategorySql, staffNameSql} from './staff-category';
 export async function employeeCard(
@@ -44,11 +45,6 @@ export async function employeeCard(
       gender: ['male', 'female'].includes(p.gender) ? p.gender : null,
     });
   }
-  await db
-    .prepare(
-      'CREATE TABLE IF NOT EXISTS maker_card_tokens(member TEXT PRIMARY KEY,token TEXT UNIQUE,expires INTEGER)',
-    )
-    .run();
   if (path === 'employee-card/token' && req.method === 'POST') {
     const token = crypto.randomUUID(),
       expires = Date.now() + 45000;
@@ -59,7 +55,7 @@ export async function employeeCard(
     return json({token, expires});
   }
   if (path === 'employee-card/verify' && req.method === 'POST') {
-    if (!['U01002', 'U01003', 'U01009'].includes(u.employee)) fail('Khusus pengelola.', 403);
+    if (!hasCapability(u, 'employee_card')) fail('Khusus pengelola.', 403);
     const r = await db
       .prepare(
         "SELECT m.employee FROM maker_card_tokens t JOIN members m ON m.id=t.member WHERE t.token=? AND t.expires>? AND m.status='active'",

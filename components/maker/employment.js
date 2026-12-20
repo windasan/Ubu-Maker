@@ -1,15 +1,13 @@
-window.openEmployment = async function (api, id, name, refresh) {
+import {can} from './core.js';
+import {esc, api, session} from './core.js';
+import {openHrDesk} from './hr-desk.js';
+
+export async function openEmployment(id, name, refresh) {
   if (
-    window.currentMakerUser?.directory?.hrDesk &&
-    (['HR', 'HR & GA'].includes(window.currentMakerUser.organization?.department) ||
-      window.currentMakerUser.employee === 'U01002')
+    session.me?.directory?.hrDesk &&
+    (['HR', 'HR & GA'].includes(session.me.organization?.department) || can(session.me, 'owner'))
   )
-    return window.openHrDesk(window.currentMakerUser, api, id);
-  const esc = v =>
-    String(v ?? '').replace(
-      /[&<>"']/g,
-      c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c],
-    );
+    return openHrDesk(session.me, id);
   const dialog = document.createElement('dialog');
   dialog.className = 'employee-dialog';
   dialog.innerHTML =
@@ -84,4 +82,4 @@ window.openEmployment = async function (api, id, name, refresh) {
   } catch (e) {
     host.textContent = e.message;
   }
-};
+}

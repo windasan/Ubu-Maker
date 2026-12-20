@@ -1,3 +1,5 @@
+import {followupDistinctAnswersEmployee} from './data/identity-content';
+import {hasCapability} from './capabilities';
 import {staffNameSql} from './staff-category';
 import data from './october-quiz.json';
 import {followups} from './october-followups';
@@ -12,16 +14,9 @@ export async function octoberQuiz(
   fail: any,
 ) {
   const now = Date.now(),
-    owner = u.employee === 'U01002' && u.role === 'super_admin';
-  await db
-    .prepare(
-      'CREATE TABLE IF NOT EXISTS quiz_oct26(member TEXT PRIMARY KEY,started INTEGER NOT NULL,locked INTEGER,answers TEXT,score INTEGER,submitted INTEGER,extra TEXT)',
-    )
-    .run();
-  await db.prepare('CREATE TABLE IF NOT EXISTS quiz_oct26_shared(member TEXT PRIMARY KEY)').run();
+    owner = hasCapability(u, 'owner') && u.role === 'super_admin';
   if (path === 'quiz/meeting' && req.method === 'GET') {
-    if (!['U01001', 'U01003', 'U01002'].includes(u.employee))
-      fail('Khusus Rahmat Hidayat, Nandar, dan Kunto.', 403);
+    if (!hasCapability(u, 'quiz')) fail('Khusus Rahmat Hidayat, Nandar, dan Kunto.', 403);
     const result = await db
       .prepare(
         `SELECT ${staffNameSql} AS nickname,m.employee,q.extra FROM quiz_oct26_shared s JOIN quiz_oct26 q ON q.member=s.member JOIN members m ON m.id=s.member ORDER BY m.nickname`,
@@ -146,7 +141,10 @@ export async function octoberQuiz(
         fail('Masukkan bilangan bulat.');
       if (f.choices && !f.choices.includes(v)) fail('Pilihan tidak valid.');
     });
-    if (u.employee === 'U01031' && new Set([b.extra[0], b.extra[2], b.extra[4]]).size !== 3)
+    if (
+      u.employee === followupDistinctAnswersEmployee &&
+      new Set([b.extra[0], b.extra[2], b.extra[4]]).size !== 3
+    )
       fail('Pilih tiga villa yang berbeda.');
     await db.batch([
       db

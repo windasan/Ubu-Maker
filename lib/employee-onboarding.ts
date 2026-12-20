@@ -1,3 +1,5 @@
+import {defaultHrEmployee, defaultSupervisors} from './data/identity-content';
+import {capabilityDefaults} from './capabilities';
 import {staffNameSql} from './staff-category';
 import {staffCategorySql} from './staff-category';
 import {env} from 'cloudflare:workers';
@@ -18,7 +20,7 @@ const json = (v: any, status = 200, headers: any = {}) =>
       ...headers,
     },
   });
-export const pilotEmployees = ['U01002', 'U01003', 'U01019', 'U01009'];
+export const pilotEmployees = capabilityDefaults.pilot;
 export async function onboardingState(id: string) {
   return db().prepare('SELECT * FROM employee_onboarding WHERE member=?').bind(id).first();
 }
@@ -424,20 +426,10 @@ export async function onboarding(req: Request, path: string, b: any, h: any) {
         Staf: 'staff',
       };
       const division = divisions[profile.jobTitle],
-        level = r.employee === 'U01009' ? 'hr' : levels[profile.officeLevel];
+        level = r.employee === defaultHrEmployee ? 'hr' : levels[profile.officeLevel];
       if (!division || !level) fail('Periksa posisi atau level ' + r.employee);
       // Only roles with a clear current counterpart in the supplied organization chart.
-      const supervisors: Record<string, string> = {
-        U01010: 'U01002',
-        U01037: 'U01002',
-        U01038: 'U01037',
-        U01032: 'U01009',
-        U01029: 'U01025',
-        U01034: 'U01025',
-        U01039: 'U01025',
-        U01040: 'U01025',
-        U01030: 'U01015',
-      };
+      const supervisors: Record<string, string> = defaultSupervisors;
       const supervisor = supervisors[r.employee];
       statements.push(
         db()

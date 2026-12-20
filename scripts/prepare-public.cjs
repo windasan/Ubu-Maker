@@ -1,5 +1,8 @@
 const fs = require('fs'),
   vm = require('vm');
+const {catalogSource} = require('./catalog-source.cjs');
+const catalog = JSON.parse(fs.readFileSync('lib/catalog.json', 'utf8'));
+fs.writeFileSync('components/public/catalog.js', catalogSource(catalog));
 // A fixed clock, a fixed time zone and a seeded generator keep the rendered
 // pages byte-identical between runs and between machines.
 process.env.TZ = 'Asia/Jakarta';
@@ -69,7 +72,6 @@ vm.runInContext(
 );
 for (const name of ['catalog', 'app', 'portal', 'upgrade', 'compact'])
   vm.runInContext(fs.readFileSync(`components/public/${name}.js`, 'utf8'), ctx);
-const catalog = JSON.parse(fs.readFileSync('lib/catalog.json', 'utf8'));
 const posts = JSON.parse(fs.readFileSync('lib/blog-posts.json', 'utf8'));
 // The public app owns the URL scheme, so the prerender asks it which pages
 // exist instead of keeping a second list here.

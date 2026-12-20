@@ -1,3 +1,5 @@
+import {hasCapability} from '../capabilities';
+import * as data from '../data/visits';
 import {
   json,
   fail,
@@ -22,6 +24,7 @@ import {subscription} from '../bite-push';
 import {isHR} from '../private-profile';
 
 export const onboardingRoute: Route = {
+  auth: 'delegated',
   prefix: 'onboarding/',
   handler: async ({req, path, b}: Ctx) =>
     onboarding(req, path, b, {
@@ -65,22 +68,18 @@ export const elevateRoute: Route = {
   prefix: 'elevate/',
   auth: 'member',
   handler: async ({req, path, b, u}: Ctx) =>
-    elevate(req, path, b, u, db(), (await isHR(u)) || ['U01002', 'U01003'].includes(u.employee)),
+    elevate(req, path, b, u, db(), (await isHR(u)) || hasCapability(u, 'employment_manage')),
 };
 
 export const homeVisits: Route = {
+  auth: 'public',
   path: 'home-visits',
   method: 'POST',
   handler: async ({b}: Ctx) => {
     const date = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Jakarta'});
     if (!/^[a-f0-9-]{36}$/.test(b.visitor || '')) fail('ID kunjungan tidak valid.');
     const key = 'home-visit:' + date + ':' + (await hash(b.visitor));
-    await db()
-      .prepare('INSERT OR IGNORE INTO limits(key,count,expires) VALUES (?,1,?)')
-      .bind(key, 4102444800)
-      .run();
-    return json(
-      await db().prepare("SELECT count(*) total FROM limits WHERE key LIKE 'home-visit:%'").first(),
-    );
+    await data.recordHomeVisit(db(), key, 4102444800);
+    return json(await data.homeVisitCount(db()));
   },
 };

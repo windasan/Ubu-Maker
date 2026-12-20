@@ -98,14 +98,45 @@ function resetDatabase() {
 }
 
 function applyMigrations() {
+  // Migrations are recorded so a second `pnpm db:seed` only applies what is
+  // new. Without this the seed aborts on the first CREATE TABLE that already
+  // exists, and a later migration is silently never applied to a local
+  // database that was seeded before that migration existed.
+  runSql(
+    'CREATE TABLE IF NOT EXISTS __ubu_migrations(name TEXT PRIMARY KEY, applied INTEGER NOT NULL)',
+  );
+  const done = new Set(
+    (
+      runSql('SELECT group_concat(name, ",") AS applied FROM __ubu_migrations').match(
+        /"applied":\s*"([^"]*)"/,
+      )?.[1] || ''
+    )
+      .split(',')
+      .filter(Boolean),
+  );
   const dir = path.join(root, 'drizzle');
   const files = fs
     .readdirSync(dir)
     .filter(name => name.endsWith('.sql'))
     .sort();
   for (const file of files) {
-    runWrangler(['--file', path.join(dir, file)], {quiet: true});
-    console.log(`  applied ${file}`);
+    if (done.has(file)) {
+      console.log(`  skipped ${file} (already applied)`);
+      continue;
+    }
+    try {
+      runWrangler(['--file', path.join(dir, file)], {quiet: true});
+      console.log(`  applied ${file}`);
+    } catch (e) {
+      // A database seeded before this bookkeeping existed still holds that
+      // schema. Treat it as applied instead of failing the whole seed.
+      const detail = String(e.stderr || '') + String(e.message || '');
+      if (!/already exists/i.test(detail)) throw e;
+      console.log(`  marked ${file} (schema already present)`);
+    }
+    runSql(
+      `INSERT OR IGNORE INTO __ubu_migrations(name, applied) VALUES(${quote(file)}, ${now()})`,
+    );
   }
 }
 
@@ -174,6 +205,17 @@ const accounts = [
     fullName: 'Indra Saputra',
     jobTitle: 'Internship',
   },
+  {
+    id: 'seed-host',
+    nickname: 'Tuan Rumah Contoh',
+    employee: 'U02001',
+    email: 'tuan-rumah@example.test',
+    role: 'user',
+    division: 'Tuan Rumah',
+    level: 'staff',
+    fullName: 'Tuan Rumah Contoh',
+    jobTitle: 'Tuan Rumah',
+  },
 ];
 
 const staff = [
@@ -226,6 +268,16 @@ const staff = [
     division: 'Web & Digital Improvement',
     level: 'intern',
     supervisor: 'seed-staff',
+  },
+  {
+    id: 'seed-host',
+    employee: 'U02001',
+    name: 'Tuan Rumah Contoh',
+    category: 'Tuan Rumah',
+    unit: 'Tuan Rumah',
+    division: 'Tuan Rumah',
+    level: 'staff',
+    supervisor: 'seed-chief',
   },
 ];
 
@@ -355,12 +407,13 @@ if (reset) {
 }
 applyMigrations();
 seedAccounts();
+// New local accounts did not exist when migrations first ran. Seed grants idempotently.
+runWrangler(['--file', path.join(root, 'drizzle/0009_capabilities.sql')], {quiet: true});
 seedStaff();
 seedReviews();
 seedOrganization();
 
-// The app creates 25 more tables lazily inside request handlers. Provision
-// them now so the local schema matches what production looks like.
+// Provision schema from migrations, including compatibility tables.
 execFileSync(process.execPath, [path.join(root, 'scripts', 'db-schema.mjs')], {
   cwd: root,
   encoding: 'utf8',

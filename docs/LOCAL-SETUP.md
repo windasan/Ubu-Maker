@@ -8,7 +8,7 @@ Panduan ini untuk menjalankan kode **tanpa akses ke database produksi, OpenAI, a
 pnpm install
 ```
 
-Node.js minimal versi 22.13.0. `pnpm` versi 11.25.0.
+Node.js minimal versi 22.22.1 (termasuk tooling lint-staged). `pnpm` versi 11.25.0.
 
 ## 2. Siapkan database lokal
 
@@ -20,13 +20,15 @@ Perintah ini:
 
 1. Menjalankan seluruh migrasi di `drizzle/*.sql` ke database D1 lokal
    (disimpan di `.wrangler/state/`, tidak pernah menyentuh database produksi).
-2. Membuat 25 tabel tambahan yang biasanya dibuat otomatis saat halaman
-   tertentu dibuka — sehingga skema lokal sama persis dengan produksi.
-3. Membuat akun contoh, penugasan staff, status katalog, dan kebijakan organisasi.
+2. Migrasi `0008_runtime_schema.sql` menyediakan 25 tabel yang sebelumnya
+   dibuat saat request. Skema diuji dengan fixture lokal, bukan dibandingkan
+   langsung dengan database produksi.
+3. Migrasi `0009_capabilities.sql` menyiapkan izin; seed dijalankan lagi setelah akun contoh dibuat dan tidak menimpa grant/pencabutan yang ada.
+4. Membuat akun contoh, penugasan staff, status katalog, dan kebijakan organisasi.
 
 Untuk mengisi ulang tanpa menghapus: `pnpm db:seed`.
 
-Hasil akhir: **48 tabel**, semua siap dilihat.
+Hasil akhir: **49 tabel**, semua siap dilihat.
 
 ## 2b. Melihat isi database
 
@@ -47,7 +49,8 @@ Lokasi file mentahnya:
 .wrangler/state/v3/d1/miniflare-D1DatabaseObject/*.sqlite
 ```
 
-Untuk membuat ulang tabel yang hilang saja: `pnpm db:schema`.
+Untuk menerapkan migrasi dan capability defaults tanpa reset: `pnpm db:seed`.
+`pnpm db:schema` hanya memprovisikan tabel kompatibilitas dari migrasi 0008.
 Untuk membuat ulang dari nol: `pnpm db:schema --drop`.
 
 ## 3. Jalankan server
@@ -81,8 +84,11 @@ UbuDemo2026
 | `U01009` | Vestika | supervisor | HR Supervisor: approval laporan, HR Desk, hiring |
 | `U01034` | Rahmah | user | Tim: daily report, My Bite, tugas |
 | `U01039` | Indra | user | Intern: akses terbatas |
+| `U02001` | Tuan Rumah Contoh | user | Tuan Rumah: tombol Presensi, daily report |
 
 Masuk di `/ubu-maker` memakai kolom **Employee ID** (bukan email). Untuk berpindah peran, logout lalu login dengan ID lain.
+
+Akun Tuan Rumah adalah akun contoh development dengan kategori HR `Tuan Rumah`. Pencatatan presensi ke Google Sheets tetap memerlukan konfigurasi dan pemetaan akun sesuai [panduan Presensi](PRESENSI.md).
 
 ## 5. Yang tidak tersedia secara lokal
 
@@ -92,7 +98,7 @@ Fitur berikut butuh layanan eksternal dan **tidak** aktif tanpa kredensial. Semu
 |---|---|---|
 | Chat AI (Ask Ubu) | Secret `OPENAI_API_KEY` | `"AI belum tersedia. Silakan hubungi WhatsApp Ubu."` (HTTP 503) |
 | Pemulihan password | Apps Script ter-deploy + `UBU_APPS_SCRIPT_URL` + `UBU_AUTOMATION_SECRET` | `"Pemulihan email belum aktif..."` (HTTP 503) |
-| Undangan / notifikasi HR |/apps Script yang sama | Notifikasi tetap tersimpan di `maker_notifications` (in-app) |
+| Undangan / notifikasi HR | Apps Script yang sama | Notifikasi tetap tersimpan di `maker_notifications` (in-app) |
 | Penandaan AI | `OPENAI_API_KEY` | Tombol AI disembunyikan |
 
 Untuk mengaktifkan chat AI, buat file `.env.local` (sudah masuk `.gitignore`):
@@ -101,7 +107,7 @@ Untuk mengaktifkan chat AI, buat file `.env.local` (sudah masuk `.gitignore`):
 OPENAI_API_KEY=sk-...
 ```
 
-Untuk mengaktifkan email, lihat bagian "Ubu Team automation" di [README.md](../README.md). Butuh proyek Apps Script milik `ubu.maker@gmail.com` yang sudah di-deploy.
+Sumber Apps Script tersedia di `public/automation/ubu-team.gs`. Email memerlukan deployment milik `ubu.maker@gmail.com` dan uji pengiriman nyata; konfigurasi environment saja belum membuktikan email aktif.
 
 ## 6. Apa yang boleh dan tidak boleh diubah
 
@@ -139,10 +145,19 @@ pnpm build
 node tests/build.mjs
 ```
 
-Beberapa suite test sudah gagal pada kode baseline (sebelum ada perubahan) dan bukan tanggung jawab setup lokal:
+Pemeriksaan lengkap untuk kode sekarang:
 
-- `tests/auth.mjs` — gagal pada assertion login (401 !== 200)
-- `tests/team-automation.mjs` — gagal karena konfirmasi email Apps Script tidak tersedia
-- `tests/build.mjs` — assertion anggaran JS+CSS publik gagal (255.595 byte vs anggaran 200.000 byte)
+```bash
+pnpm typecheck
+pnpm typecheck:frontend
+pnpm lint
+pnpm test
+pnpm check:catalog
+pnpm check:generated
+```
 
-Suite yang lulus tanpa layanan eksternal: `tests/organization.mjs`, `tests/staff-groups.mjs`.
+Tes memakai D1 terisolasi dan fixture sintetis; tidak memerlukan email atau layanan produksi. Catatan kegagalan baseline lama ada dalam dokumen refactor sebagai riwayat, bukan ekspektasi hasil saat ini.
+
+Maker mendukung bookmark `/ubu-maker#/daily/mine` dan `/ubu-maker#/hr-desk/pending`. Recovery memakai fragment terpisah dan didahulukan sebelum router. Pemeriksaan JavaScript masih bertahap: `core.js` dan `password-toggle.js` memakai `// @ts-check`, view lain memiliki JSDoc `Member` dan aturan ESLint untuk import/global/escaping.
+
+Untuk melihat izin lokal: `pnpm db:inspect capabilities`. Setelah reset, `pnpm db:seed` mengisi akun dan default capability. Jangan memakai akun contoh atau password development di lingkungan lain.

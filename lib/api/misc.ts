@@ -1,3 +1,6 @@
+import {previewEmployees} from '../data/identity-content';
+import {hasCapability, withCapabilities} from '../capabilities';
+import * as data from '../data/automation';
 import {json, fail, safe, log, db, E, Ctx, Route} from './_context';
 import {applicantWebAiAssessment} from '../web-ai-assessment';
 import {ownerReview} from '../maintenance-owner';
@@ -19,6 +22,7 @@ export const webAiAssessment: Route = {
 };
 
 export const ownerReviewRoute: Route = {
+  auth: 'token',
   prefix: 'owner-review/',
   handler: async ({req, path, b}: Ctx) => ownerReview(req, path, b, db(), json),
 };
@@ -48,11 +52,7 @@ export const automationStatusRoute: Route = {
   method: 'GET',
   auth: {roles: ['super_admin']},
   handler: async (): Promise<Response> => {
-    const pending = await db()
-      .prepare(
-        "SELECT COUNT(*) count FROM audit a WHERE a.action='registration.email.pending' AND NOT EXISTS (SELECT 1 FROM audit b WHERE b.target=a.target AND b.action='registration.email.sent')",
-      )
-      .first();
+    const pending = await data.pendingRegistrationCount(db());
     return json({...automationStatus(E()), pendingRegistrations: pending.count});
   },
 };
@@ -63,11 +63,7 @@ export const automationRetry: Route = {
   auth: {roles: ['super_admin']},
   handler: async ({u: actor}: Ctx) => {
     if (!automationStatus(E()).configured) fail('Aktifkan Apps Script terlebih dahulu.', 503);
-    const rows = await db()
-      .prepare(
-        "SELECT DISTINCT m.id,m.nickname,m.employee,m.email,m.profile FROM members m JOIN audit a ON a.target=m.id AND a.action='registration.email.pending' WHERE NOT EXISTS (SELECT 1 FROM audit b WHERE b.target=m.id AND b.action='registration.email.sent') LIMIT 10",
-      )
-      .all();
+    const rows = await data.pendingRegistrations(db());
     let sent = 0;
     for (const u of rows.results) {
       try {
@@ -92,19 +88,17 @@ export const previewRoute: Route = {
   method: 'GET',
   auth: {roles: ['super_admin']},
   handler: async ({req, path, u}: Ctx) => {
-    if (u.employee !== 'U01002') fail('Khusus Kunto.', 403);
+    if (!hasCapability(u, 'preview_identity')) fail('Khusus Kunto.', 403);
     const [, kind, ...parts] = path.split('/'),
       endpoint = parts.join('/');
-    const employee =
-      kind === 'hr' ? 'U01009' : kind === 'hr-team' ? 'U01032' : kind === 'staff' ? 'U01034' : '';
-    const target =
-      employee &&
-      (await db().prepare('SELECT * FROM members WHERE employee=?').bind(employee).first());
+    const employee = previewEmployees[kind] || '';
+    const row = employee && (await data.previewMember(db(), employee));
+    const target = row && (await withCapabilities(db(), row));
     if (!target) fail('Mode preview tidak tersedia.', 404);
     if (endpoint === 'me')
       return json({
         member: {
-          ...(await safe(target)),
+          ...(await safe({...target, preview: true})),
           onboarding: null,
           preview: true,
           preferred: JSON.parse(target.profile).preferredName || target.nickname,

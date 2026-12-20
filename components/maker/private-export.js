@@ -1,4 +1,4 @@
-window.exportPrivate = async (rows, ext, headers, filename) => {
+export const exportPrivate = async (rows, ext, headers, filename) => {
   const columns = headers || {
     employee: 'ID karyawan',
     fullName: 'Nama lengkap',
@@ -44,7 +44,7 @@ window.exportPrivate = async (rows, ext, headers, filename) => {
     });
   let blob;
   if (ext === 'xlsx') {
-    const zip = new JSZip(),
+    const zip = new window.JSZip(),
       ns = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main',
       rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
     const relationships = (type, target) =>
@@ -99,8 +99,8 @@ window.exportPrivate = async (rows, ext, headers, filename) => {
     );
     blob = await zip.generateAsync({type: 'blob'});
   } else {
-    const doc = await PDFLib.PDFDocument.create(),
-      font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+    const doc = await window.PDFLib.PDFDocument.create(),
+      font = await doc.embedFont(window.PDFLib.StandardFonts.Helvetica);
     for (const r of rows) {
       let page = doc.addPage(),
         y = 790;

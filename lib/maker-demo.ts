@@ -54,6 +54,7 @@ function demoMember(employee: string) {
     nickname,
     preferred: nickname,
     demo: true,
+    caps: [],
     organization,
     directory: {},
     biteParticipant: employee !== 'DEMO-TUANRUMAH',

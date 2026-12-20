@@ -1,3 +1,4 @@
+import {defaultOwnerEmployee} from './data/identity-content';
 import {staffNameSql} from './staff-category';
 import variants from './bite-variants.json';
 import pilotData from './bite-pilot.json';
@@ -171,7 +172,7 @@ export async function elevate(
 ) {
   if (!(await biteParticipant(db, u.id)))
     fail('My Bite tersedia untuk staf kantor dan intern aktif.', 403);
-  const quizOffset = u.employee === 'U01002' ? 3 : 7;
+  const quizOffset = u.employee === defaultOwnerEmployee ? 3 : 7;
   const zone = quizOffset === 3 ? '+03:00' : '+07:00';
   const opening = 360,
     closing = 1080,

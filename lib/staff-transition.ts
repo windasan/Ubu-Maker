@@ -1,3 +1,5 @@
+import {defaultChiefEmployee} from './data/identity-content';
+import {capabilityEmployees} from './capabilities';
 import {hrAccess, hrFail as fail, noticeStatements} from './hr-access';
 import {employeeSnapshot, ensureDesk} from './hr-desk';
 import {ensureHiring} from './hiring';
@@ -137,7 +139,8 @@ export async function staffTransition(
     level === 'general_manager'
       ? (
           await db
-            .prepare("SELECT id FROM members WHERE employee='U01003' AND status='active'")
+            .prepare("SELECT id FROM members WHERE employee=? AND status='active'")
+            .bind(defaultChiefEmployee)
             .first()
         )?.id
       : prior?.assignment?.supervisor;
@@ -301,7 +304,7 @@ export async function staffTransition(
   if (result[ready].meta.changes !== 1) fail('Data sumber berubah. Muat ulang dan coba lagi.', 409);
   const notices = await noticeStatements(
     db,
-    ['U01002', 'U01003'],
+    await capabilityEmployees(db, 'hr_notify'),
     'hr-update',
     'Akun UbuMaker disiapkan',
     name + ' · ' + position + ' · verifikasi profil masih menunggu.',

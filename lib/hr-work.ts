@@ -1,3 +1,4 @@
+import {hasCapability} from './capabilities';
 import {submitEmployee} from './hr-desk';
 import {department} from './organization';
 import {canEmployment, employmentTarget, setEmployment, employmentReasons} from './employment';
@@ -16,9 +17,9 @@ const categories = [
 ];
 const scopes = ['Penjualan villa', 'Organisasi UVI'];
 const now = () => Math.floor(Date.now() / 1000);
-const fail = (message: string, status = 400): never => {
+function fail(message: string, status = 400): never {
   throw Object.assign(new Error(message), {status});
-};
+}
 const json = (v: any) => Response.json(v, {headers: {'Cache-Control': 'private, no-store'}});
 function clean(v: any, max: number) {
   return String(v ?? '')
@@ -49,8 +50,8 @@ async function register(
     (phone && !/^[1-9]\d{7,14}$/.test(phone))
   )
     fail('Periksa nama, kategori, nomor pegawai, email dan WhatsApp.');
-  const id = existing?.id || crypto.randomUUID(),
-    records = [];
+  const id = existing?.id || crypto.randomUUID();
+  const records: any[] = [];
   if (
     !existing &&
     (await db
@@ -204,7 +205,7 @@ export async function hrWork(req: Request, path: string, b: any, h: any) {
     post = req.method === 'POST';
   if (path === 'hr-work/import' && post) {
     const digest = await h.hash(String(b.payload || ''));
-    if (!digests.includes(digest) || Date.now() > Date.parse('2026-11-14T00:00:00Z'))
+    if (!(digests as string[]).includes(digest) || Date.now() > Date.parse('2026-11-14T00:00:00Z'))
       fail('Impor tidak tersedia.', 403);
     const {record} = JSON.parse(b.payload);
     const existing = await db
@@ -258,7 +259,7 @@ export async function hrWork(req: Request, path: string, b: any, h: any) {
       canChange: !t.m || (t.m.id !== u.id && t.m.role !== 'super_admin'),
     });
   }
-  const villaSender = ['U01002', 'U01003', 'U01009', 'U01032'].includes(u.employee);
+  const villaSender = hasCapability(u, 'villa_sender');
   if (post && ['hr-work/villa-draft', 'hr-work/villa-confirm'].includes(path)) {
     if (!villaSender) fail('Akses undangan villa terbatas.', 403);
     const r = await db

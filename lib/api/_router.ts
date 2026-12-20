@@ -14,7 +14,9 @@ import {
   E,
   Ctx,
   Route,
+  validateBody,
 } from './_context';
+import {errorDetails} from './_observability';
 import {onboardingGate} from '../employee-onboarding';
 import {readBody} from '../hr-media';
 import {makerDemo} from '../maker-demo';
@@ -27,6 +29,7 @@ import * as reportsRoutes from './reports';
 import * as peopleOpsRoutes from './people-ops';
 import * as orgRoutes from './org';
 import * as miscRoutes from './misc';
+import {attendanceRoute} from './attendance';
 
 /**
  * Paths that answer before the onboarding gate. They are checked first and
@@ -68,6 +71,7 @@ export const NO_GATE = new Set([
  * path, prefix and method match answers the request.
  */
 export const ROUTES: Route[] = [
+  attendanceRoute,
   miscRoutes.previewRoute,
   peopleOpsRoutes.notificationsSubscribe,
   peopleOpsRoutes.elevatePush,
@@ -139,13 +143,20 @@ async function dispatch(
   ctx: Ctx,
 ): Promise<{matched: boolean; response?: Response | undefined}> {
   if (!matches(route, ctx.path, ctx.req.method)) return {matched: false};
-  if (route.auth)
-    ctx.u = route.auth === 'member' ? await auth(ctx.req) : await auth(ctx.req, route.auth.roles);
+  if (route.auth === 'member') ctx.u = await auth(ctx.req);
+  else if (typeof route.auth === 'object') ctx.u = await auth(ctx.req, route.auth.roles);
   if (route.gate && ctx.u) await onboardingGate(ctx.u);
   return {matched: true, response: await route.handler(ctx)};
 }
 
 export async function api(req: Request, path: string) {
+  const requestId = crypto.randomUUID();
+  const response = await handleApi(req, path, requestId);
+  response?.headers.set('X-Request-ID', requestId);
+  return response;
+}
+
+async function handleApi(req: Request, path: string, requestId: string) {
   try {
     if (!db()) fail('Layanan belum tersedia.', 503);
     if (['recruitment/receive', 'recruitment/outbox'].includes(path))
@@ -156,7 +167,7 @@ export async function api(req: Request, path: string) {
       files: FormData | null = null;
     if (req.method === 'POST') {
       const parsed = await readBody(req);
-      b = parsed!.data;
+      b = validateBody(parsed!.data);
       files = parsed!.files;
       if (files && !UPLOAD_PATHS.includes(path)) fail('Format tidak diizinkan.');
     }
@@ -174,7 +185,7 @@ export async function api(req: Request, path: string) {
     });
     if (demoResponse) return demoResponse;
 
-    const ctx: Ctx = {req, path, b, files};
+    const ctx: Ctx = {req, path, b, files, db: db()};
     for (const route of EARLY_ROUTES) {
       const hit = await dispatch(route, ctx);
       if (hit.matched) return hit.response;
@@ -189,9 +200,19 @@ export async function api(req: Request, path: string) {
     }
     return json({error: 'Not found'}, 404);
   } catch (e: any) {
+    if (!e?.status) {
+      const match = resolve(path, req.method)?.route;
+      console.error(
+        JSON.stringify({
+          requestId,
+          route: match?.path || match?.prefix || 'unmatched',
+          ...errorDetails(e),
+        }),
+      );
+    }
     return json(
-      {error: e.status ? e.message : 'Layanan mengalami gangguan. Silakan coba kembali.'},
-      e.status || 500,
+      {error: e?.status ? e.message : 'Layanan mengalami gangguan. Silakan coba kembali.'},
+      e?.status || 500,
     );
   }
 }

@@ -1,12 +1,11 @@
-window.openCreativeBoard = async function (user, api, initialView) {
+import {esc, api} from './core.js';
+
+/** @param {import('../../types/frontend').Member} user */
+
+export const openCreativeBoard = async function (user, initialView) {
   const root = document.createElement('section');
   root.className = 'studio';
   document.querySelector('#content').replaceChildren(root);
-  const esc = v =>
-    String(v ?? '').replace(
-      /[&<>"']/g,
-      k => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[k],
-    );
   const params = new URL(location.href).searchParams;
   const today = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Jakarta'});
   const views = [

@@ -1,7 +1,8 @@
+import {hasCapability} from './capabilities';
 import {canChief} from './chief';
 import {staffCategorySql} from './staff-category';
-// Exact employee identities verified against the HR source, not display-name matching.
-export const canSurvey = (u: any) => ['U01002', 'U01003', 'U01019', 'U01009'].includes(u.employee);
+// Identity compatibility defaults and D1 overrides live in capabilities.ts.
+export const canSurvey = (u: any) => hasCapability(u, 'survey_review');
 export const readinessDraft = {
   id: 'readiness-2027',
   status: 'draft',
@@ -364,10 +365,9 @@ export async function readinessSurvey(
   json: any,
   fail: any,
 ) {
-  const employee = u.employee,
-    superUser = employee === 'U01002' && u.role === 'super_admin',
-    publish = superUser || employee === 'U01009',
-    report = publish || employee === 'U01003';
+  const superUser = hasCapability(u, 'owner') && u.role === 'super_admin',
+    publish = superUser || hasCapability(u, 'survey_publish'),
+    report = publish || hasCapability(u, 'survey_report');
   const person = await db
     .prepare(
       'SELECT ' +
@@ -384,16 +384,6 @@ export async function readinessSurvey(
         : /^(Villa|Tuan rumah)/.test(category)
           ? 'villa'
           : undefined;
-  await db
-    .prepare(
-      'CREATE TABLE IF NOT EXISTS maker_survey_config (id TEXT PRIMARY KEY,live INTEGER NOT NULL DEFAULT 0)',
-    )
-    .run();
-  await db
-    .prepare(
-      'CREATE TABLE IF NOT EXISTS maker_survey_answers (kind TEXT,member TEXT,answers TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(kind,member))',
-    )
-    .run();
   const officeConfig = await db
     .prepare("SELECT live FROM maker_survey_config WHERE id='office'")
     .first();
@@ -403,7 +393,7 @@ export async function readinessSurvey(
   const strategic =
     canChief(u) ||
     ['spv', 'manager', 'general_manager', 'chief'].includes(person?.level) ||
-    ['U01019', 'U01009'].includes(employee);
+    hasCapability(u, 'survey_strategy');
   const visible = (kind: Kind) =>
     kind === 'office' && !strategic
       ? [

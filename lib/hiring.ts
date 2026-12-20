@@ -1,3 +1,5 @@
+import {capabilityEmployees} from './capabilities';
+import {hasCapability} from './capabilities';
 import {webAiAssessmentStatus} from './web-ai-assessment';
 import {env} from 'cloudflare:workers';
 import {hrAccess, hrFail as fail, ensureHr, noticeStatements, hrSupervisors} from './hr-access';
@@ -111,7 +113,7 @@ export async function applyCandidate(db: any, u: any, id: string, note: string) 
   await db.batch(
     await noticeStatements(
       db,
-      ['U01002', 'U01003'],
+      await capabilityEmployees(db, 'hr_notify'),
       'hiring-update',
       stage === 'shortlisted'
         ? 'Kandidat masuk shortlist'
@@ -134,7 +136,7 @@ export async function hiring(req: Request, path: string, b: any, files: FormData
     db = e.DB;
   await ensureHiring(db);
   const a = await hrAccess(db, u),
-    management = u.employee === 'U01003',
+    management = hasCapability(u, 'recruitment_edit'),
     canEdit = a.team || management,
     url = new URL(req.url);
   if (!a.view) fail('Khusus HR dan manajemen.', 403);
@@ -368,7 +370,7 @@ export async function hiring(req: Request, path: string, b: any, files: FormData
     await db.batch(
       await noticeStatements(
         db,
-        ['U01002', 'U01003', ...(await hrSupervisors(db))],
+        [...(await capabilityEmployees(db, 'hr_notify')), ...(await hrSupervisors(db))],
         'hiring-decision',
         'Keputusan seleksi karyawan',
         'Manajemen telah mencatat keputusan. Buka Ubu Maker to Be untuk melihat hasilnya.',

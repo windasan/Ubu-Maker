@@ -1,13 +1,14 @@
-window.openHrWork = async function (api) {
+import {can} from './core.js';
+import {staffGroup} from './directory-tools.js';
+import {esc, api, session} from './core.js';
+import {openHrDesk} from './hr-desk.js';
+import {openEmployment} from './employment.js';
+
+export async function openHrWork() {
   const host = document.querySelector('#content');
   const view = Symbol('hr-work');
   host.hrWorkView = view;
   const alive = () => host.isConnected !== false && host.hrWorkView === view;
-  const esc = v =>
-    String(v ?? '').replace(
-      /[&<>"']/g,
-      c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c],
-    );
   const field = (label, name, type = 'text', required = true) =>
     `<label>${label}<input name="${name}" type="${type}" ${required ? 'required' : ''}></label>`;
   const options = a => a.map(v => `<option>${esc(v)}</option>`).join('');
@@ -342,7 +343,7 @@ window.openHrWork = async function (api) {
     const transfer = () => {
       dialog.close();
       host.hrWorkView = null;
-      return window.openHrDesk(window.currentMakerUser, api, r.id);
+      return openHrDesk(session.me, r.id);
     };
     const showDraft = () => {
       const opened = host.querySelector('[data-hr-section="villa"]');
@@ -358,16 +359,16 @@ window.openHrWork = async function (api) {
     bind('goto-villa', showDraft);
     bind('employment', () => {
       close();
-      const u = window.currentMakerUser;
+      const u = session.me;
       if (
         u?.directory?.hrDesk &&
-        (['HR', 'HR & GA'].includes(u.organization?.department) || u.employee === 'U01002')
+        (['HR', 'HR & GA'].includes(u.organization?.department) || can(u, 'owner'))
       )
         host.hrWorkView = null;
-      window.openEmployment(api, r.id, r.name, () => refresh('Status pegawai tersimpan.'));
+      openEmployment(r.id, r.name, () => refresh('Status pegawai tersimpan.'));
     });
     bind('phone', () =>
-      window.currentMakerUser?.directory?.hrDesk
+      session.me?.directory?.hrDesk
         ? transfer()
         : (close(), tell('Buka Data HR, cari nama pegawai, lalu isi WhatsApp.', {focus: true})),
     );
@@ -476,4 +477,4 @@ window.openHrWork = async function (api) {
     }
   }
   await refresh();
-};
+}

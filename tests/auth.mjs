@@ -112,6 +112,7 @@ try {
     const p = {
       ...profile,
       nickname,
+      fullName: nickname,
       jobTitle,
       media: {uploadedAt: '2026-01-01', photo: {key, type: 'image/jpeg'}},
     };
@@ -130,23 +131,46 @@ try {
   };
   assert.equal((await call('register', profile, '', ownerHeaders)).status, 403);
   await seed('owner', 'Kunto', profile.email, 'super_admin', 'active', 'Management');
-  const owner = await call('login', {nickname: 'Kunto', password: profile.password});
+  const owner = await call('login', {employee: 'owner', password: profile.password});
   assert.equal(owner.status, 200);
   assert.equal(owner.body.member.role, 'super_admin');
   assert.ok(owner.cookie);
+  const beforeForgedReset = await db
+    .prepare('SELECT password FROM members WHERE id=?')
+    .bind('owner')
+    .first();
+  const forgedReset = await call(
+    'owner/reset',
+    {password: 'Forged-password-123'},
+    '',
+    ownerHeaders,
+  );
+  assert.equal(forgedReset.status, 403);
+  assert.deepEqual(
+    await db.prepare('SELECT password FROM members WHERE id=?').bind('owner').first(),
+    beforeForgedReset,
+  );
+  assert.equal((await call('me', null, owner.cookie, ownerHeaders)).body.ownerVerified, false);
   assert.equal((await call('automation/status', null, owner.cookie)).body.configured, false);
   await seed('nandar', 'Nandar', 'nandar@example.test', 'supervisor', 'pending', 'Supervisor');
-  assert.equal((await call('login', {nickname: 'Nandar', password: profile.password})).status, 401);
+  assert.equal((await call('login', {employee: 'nandar', password: profile.password})).status, 401);
   const team = await call('team', null, owner.cookie);
-  const nandar = team.body.members.find(m => m.nickname === 'Nandar');
+  const nandar = team.body.members.find(m => m.id === 'nandar');
   assert.equal(nandar.role, 'supervisor');
   assert.equal(nandar.status, 'pending');
   assert.equal(
     (await call('team/update', {id: nandar.id, role: 'admin', status: 'active'}, owner.cookie))
       .status,
+    409,
+  );
+  // Activation is managed through the HR workflow, independently of role updates.
+  await db.prepare("UPDATE members SET status='active' WHERE id=?").bind(nandar.id).run();
+  assert.equal(
+    (await call('team/update', {id: nandar.id, role: 'admin', status: 'active'}, owner.cookie))
+      .status,
     200,
   );
-  const admin = await call('login', {nickname: 'Nandar', password: profile.password});
+  const admin = await call('login', {employee: 'nandar', password: profile.password});
   assert.equal(admin.status, 200);
   assert.equal(
     (
@@ -160,10 +184,10 @@ try {
   );
   await seed('intern', 'intern', 'intern@example.test', 'user', 'active', 'Internship');
   const t2 = await call('team', null, owner.cookie);
-  const intern = t2.body.members.find(m => m.nickname === 'intern');
+  const intern = t2.body.members.find(m => m.id === 'intern');
   assert.equal(intern.role, 'user');
   await call('team/update', {id: intern.id, role: 'user', status: 'active'}, owner.cookie);
-  const ordinary = await call('login', {nickname: 'intern', password: profile.password});
+  const ordinary = await call('login', {employee: 'intern', password: profile.password});
   assert.equal((await call('team', null, ordinary.cookie)).status, 403);
   assert.equal(
     (await call('catalog', {id: 'nara', status: 'inactive'}, ordinary.cookie)).status,
@@ -271,7 +295,7 @@ try {
   );
   assert.equal((await call('me', null, admin.cookie)).body.member, null);
   assert.equal(
-    (await call('login', {nickname: 'Nandar', password: 'New-secure-password-123'})).status,
+    (await call('login', {employee: 'nandar', password: 'New-secure-password-123'})).status,
     200,
   );
   console.log(

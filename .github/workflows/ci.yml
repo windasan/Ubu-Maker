@@ -1,0 +1,30 @@
+name: Development checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_CF_FETCH_ENABLED: 'false'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm typecheck:frontend
+      - run: pnpm lint
+      - run: pnpm check:catalog
+      - run: pnpm check:generated
+      - run: git diff --exit-code -- components/public/catalog.js lib/public-pages.json public/sitemap.xml public/robots.txt
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm test:e2e

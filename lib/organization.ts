@@ -1,3 +1,5 @@
+import {defaultChiefEmployee} from './data/identity-content';
+import {hasCapability, withCapabilities} from './capabilities';
 import {canChief} from './chief';
 import {staffCategorySql, staffNameSql} from './staff-category';
 export const department = (division: string) =>
@@ -45,7 +47,7 @@ export const orgPolicy = {
     'Operational',
     'Tuan Rumah',
   ],
-  chiefEscalationEmployee: 'U01003',
+  chiefEscalationEmployee: defaultChiefEmployee,
   dailyReport: ['Tim mengirim', 'Acknowledgement supervisor', 'Approval HR'],
   approval: {
     routine: 'Supervisor sesuai mandat',
@@ -65,6 +67,7 @@ export async function ensureOrganization(db: any) {
 }
 export async function organizationContext(db: any, u: any) {
   const p = await db.prepare('SELECT * FROM report_people WHERE member=?').bind(u.id).first();
+  u = await withCapabilities(db, u);
   const chief = canChief(u),
     d = department(p?.division),
     level = chief ? 'chief' : p?.level || 'staff';
@@ -76,13 +79,13 @@ export async function organizationContext(db: any, u: any) {
     supervisor: p?.supervisor || null,
     enabled: p?.enabled !== 0,
     chief,
-    superAdmin: u.employee === 'U01002' && u.role === 'super_admin',
-    hrWorkspace: d === 'HR' || ['U01002', 'U01003', 'U01009', 'U01019'].includes(u.employee),
+    superAdmin: hasCapability(u, 'owner') && u.role === 'super_admin',
+    hrWorkspace: d === 'HR' || hasCapability(u, 'hr_workspace'),
     hrApprover:
       !!p?.enabled &&
       (p.level === 'hr' || (d === 'HR' && ['spv', 'manager', 'general_manager'].includes(level))),
-    canAssign: u.employee === 'U01002' && u.role === 'super_admin',
-    escalation: chief && u.employee === 'U01003',
+    canAssign: hasCapability(u, 'owner') && u.role === 'super_admin',
+    escalation: chief && hasCapability(u, 'recruitment_edit'),
   };
 }
 export async function organization(req: Request, u: any, db: any, json: any, fail: any) {
@@ -96,6 +99,7 @@ export async function organization(req: Request, u: any, db: any, json: any, fai
       )
       .all()
   ).results.filter((r: any) => r.category !== 'Arsip duplikat');
+  for (const row of rows) Object.assign(row, await withCapabilities(db, row));
   const own = rows.find((r: any) => r.id === u.id),
     team = new Set<string>([u.id]);
   if (['general_manager', 'manager', 'chief'].includes(context.level)) {
@@ -114,6 +118,7 @@ export async function organization(req: Request, u: any, db: any, json: any, fai
     .filter((r: any) => all || team.has(r.id) || (!!own?.division && r.division === own.division))
     .map((r: any) => ({
       ...r,
+      caps: undefined,
       department: department(r.division),
       level: canChief(r) ? 'chief' : r.level || 'staff',
       levelLabel: levelLabels[canChief(r) ? 'chief' : r.level || 'staff'],
