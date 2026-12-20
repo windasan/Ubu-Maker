@@ -1,0 +1,1244 @@
+/* The authenticated Maker shell. Feature forms keep their existing layout. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+body.maker-app {
+  --ubu-bg: #f8f1e1;
+  --ubu-bg-deep: #f0e7d5;
+  --ubu-surface: #fcf8f0;
+  --ubu-teal: #085c5a;
+  --ubu-teal-dark: #043a39;
+  --ubu-teal-soft: #e7f0e9;
+  --ubu-line: #e7dcc5;
+  --ubu-ink: #0d2b2a;
+  --ubu-ink-soft: #4e6a68;
+  --ubu-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --maker-gold: #d9a75a;
+  --maker-sidebar: 242px;
+  --maker-sky: linear-gradient(112deg, #085c5a 0%, #0a7477 56%, #007c92 100%);
+  background: #f8f1e1;
+  font-family: var(--ubu-font);
+  line-height: 1.5;
+}
+.maker-app :is(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid #d9a75a;
+  outline-offset: 4px;
+}
+.maker-app [hidden] {
+  display: none !important;
+}
+.maker-app > .maker-app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 58px;
+  height: 58px;
+  padding: 0 14px;
+  gap: 10px;
+  border-bottom: 1px solid #e7dcc5;
+  background: #fcf8f0e8;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.maker-app .maker-mobile-brand {
+  gap: 8px;
+  flex-shrink: 1;
+  min-width: 0;
+  font-size: 13px;
+  letter-spacing: -0.45px;
+}
+.maker-app .maker-mobile-brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex: none;
+}
+.maker-app .maker-mobile-brand small {
+  font-size: 9px;
+  letter-spacing: 0.05px;
+  margin-top: 3px;
+}
+.maker-app .maker-breadcrumb,
+.maker-app .maker-moods,
+.maker-app .maker-clock {
+  display: none;
+}
+.maker-utility,
+.maker-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+}
+.maker-app .maker-website {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #085c5a2b;
+  border-radius: 99px;
+  background: #ffffffad;
+  box-shadow: inset 0 1px 0 #fff;
+  color: #085c5a;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.maker-live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px #10b98110;
+  flex: none;
+}
+.maker-globe {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.6s ease;
+  flex: none;
+}
+.maker-website:hover .maker-globe {
+  transform: rotate(180deg);
+}
+.maker-web-desktop {
+  display: none;
+}
+.maker-web-arrow {
+  font-size: 13px;
+  line-height: 1;
+}
+.maker-app .maker-header-install {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.maker-app #install-ubu {
+  height: 34px;
+  min-height: 34px;
+  margin: 0;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #d9a75a8c;
+  border-radius: 99px;
+  background: linear-gradient(120deg, #085c5a, #007c92 68%, #0d8c9e);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 3px 9px #085c5a20;
+  position: relative;
+  overflow: hidden;
+}
+.maker-app #install-ubu svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.maker-app #install-ubu::after {
+  content: '';
+  position: absolute;
+  inset: -60% -110%;
+  background: linear-gradient(110deg, transparent 43%, #f3d39250 49%, transparent 55%);
+  transform: translateX(-70%);
+  animation: maker-install-sheen 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.maker-app #install-ubu:disabled {
+  opacity: 1;
+  background: #e3efe9;
+  color: #085c5a;
+  border-color: #c6ddd1;
+  box-shadow: none;
+}
+.maker-app #install-ubu:disabled::after {
+  display: none;
+}
+.maker-app #install-help {
+  position: absolute;
+  right: 12px;
+  top: 54px;
+  width: min(340px, calc(100vw - 24px));
+  padding: 18px;
+  border: 1px solid #e7dcc5;
+  border-radius: 16px;
+  background: #fcf8f0;
+  box-shadow: 0 12px 40px #043a3926;
+  color: #0d2b2a;
+  font-size: 13px;
+  white-space: normal;
+  line-height: 1.7;
+  z-index: 110;
+}
+.maker-app main {
+  max-width: 1100px;
+  padding: 18px 14px 90px;
+  margin: auto;
+}
+.maker-app .maker-sidebar {
+  display: none;
+}
+.maker-app .maker-dashboard {
+  padding-bottom: 0;
+}
+.maker-app .maker-hero {
+  height: 136px;
+  min-height: 136px;
+  padding: 15px 17px 26px;
+  gap: 8px;
+  background: var(--maker-sky);
+  border-radius: 20px;
+  isolation: isolate;
+  box-shadow: 0 12px 24px #085c5a1c;
+}
+.maker-app .maker-hero::after {
+  display: none;
+}
+.maker-app .maker-hero-text {
+  align-self: center;
+  z-index: 2;
+}
+.maker-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  color: #fff;
+  font:
+    600 8px/1.2 'JetBrains Mono',
+    monospace;
+  letter-spacing: 1.3px;
+}
+.maker-mood-chip {
+  font:
+    600 8px/1.2 'Plus Jakarta Sans',
+    sans-serif;
+  letter-spacing: 0;
+  padding: 3px 7px;
+  background: #ffffff17;
+  border: 1px solid #ffffff25;
+  border-radius: 99px;
+}
+.maker-app .maker-dashboard .maker-greeting {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.maker-app .maker-greeting h2 {
+  font-size: 23px;
+  letter-spacing: -0.9px;
+  line-height: 1.2;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  gap: 5px;
+  max-width: 100%;
+}
+.maker-app .maker-greeting .greeting-name {
+  white-space: nowrap;
+}
+.maker-app .maker-greeting .greeting-wave {
+  font-size: 20px;
+}
+.maker-app .maker-greeting .greeting-role {
+  font-size: 8px;
+  padding: 3px 7px;
+  border: 1px solid #fff3;
+  line-height: 1.2;
+  max-width: 115px;
+}
+.maker-app .maker-dashboard .maker-greeting-note {
+  font-size: 10.5px;
+  line-height: 1.5;
+  margin: 6px 0 0;
+  max-width: 94%;
+  color: #f8f1e1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.maker-app .maker-hero #logout {
+  min-height: 27px;
+  padding: 4px 9px;
+  font-size: 9px;
+  align-self: flex-start;
+  margin-top: 2px;
+  z-index: 3;
+}
+.maker-landscape {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--maker-sky);
+}
+.maker-landscape > [data-parallax] {
+  position: absolute;
+  will-change: transform;
+  transform-origin: center;
+  pointer-events: none;
+}
+.maker-sky {
+  inset: -30%;
+  background: radial-gradient(ellipse at 22% 10%, #b5e3d425, transparent 60%);
+}
+.maker-dot-grid {
+  inset: -30px;
+  background-image: radial-gradient(#f8f1e140 0.7px, transparent 0.9px);
+  background-size: 18px 18px;
+  opacity: 0.3;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.maker-mandala {
+  right: -40px;
+  top: -78px;
+  width: 250px;
+  height: 250px;
+  opacity: 0.24;
+  mix-blend-mode: screen;
+}
+.maker-mandala img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) contrast(2) invert(1);
+}
+.maker-hills {
+  bottom: -1px;
+  left: -3%;
+  width: 106%;
+  height: 82px;
+}
+.maker-villa {
+  right: -5px;
+  bottom: -1px;
+  width: 83%;
+  height: 81px;
+  opacity: 0.6;
+}
+.maker-gold-particles {
+  inset: 0;
+}
+.maker-gold-particles i {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  height: 3px;
+  width: 3px;
+  background: #d9a75a;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: maker-particle 5s ease-in-out var(--delay) infinite;
+}
+.maker-app.maker-session:not(.maker-home-view) .maker-hero {
+  display: none;
+}
+.maker-app .maker-dashboard > #content {
+  background: #fcf8f0;
+  border-color: #e7dcc5;
+  box-shadow: 0 8px 26px #043a3907;
+  padding: 17px;
+  margin: 14px 0;
+  border-radius: 19px;
+  min-width: 0;
+}
+.maker-app.maker-home-view .maker-dashboard > #content {
+  position: relative;
+  margin-top: -14px;
+  padding: 18px 13px 14px;
+  z-index: 4;
+}
+.maker-app .home-intro {
+  margin: 0 0 12px;
+}
+.maker-app .home-intro h3 {
+  font-size: 17px;
+  letter-spacing: -0.6px;
+  line-height: 1.3;
+  margin: 0 0 4px;
+  color: #0d2b2a;
+}
+.maker-app .home-intro p {
+  font-size: 10px;
+  line-height: 1.4;
+  margin: 0;
+  color: #4e6a68;
+}
+.maker-app .home-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.maker-app .home-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 11px;
+  min-height: 64px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e7dcc5;
+  border-radius: 14px;
+  background: #fcf8f0;
+  color: #0d2b2a;
+  box-shadow: 0 2px 2px #043a3903;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.maker-app .home-tile:hover {
+  transform: translateY(-2px);
+  border-color: #85b4a9;
+  box-shadow: 0 6px 14px #043a390c;
+}
+.maker-app .home-tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: #e9eee4;
+  color: #085c5a;
+  flex: none;
+}
+.maker-app .home-tile-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.maker-app .home-tile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+.maker-app .home-tile-text b {
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+.maker-app .home-tile-text small {
+  font-size: 9px;
+  line-height: 1.45;
+  color: #4e6a68;
+  font-weight: 500;
+}
+.maker-app .home-tile-arrow {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #e7dcc5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.maker-app .home-tile-arrow svg {
+  width: 12px;
+  height: 12px;
+}
+.maker-app .home-tile.is-primary {
+  min-height: 83px;
+  border: 1px solid #0c7378;
+  background: linear-gradient(115deg, #085c5a, #007c92);
+  color: #fff;
+}
+.maker-app .home-tile.is-primary::after {
+  content: '';
+  position: absolute;
+  right: -30px;
+  top: -45px;
+  height: 150px;
+  width: 150px;
+  background: url('/icons/icon-512.png') center/contain no-repeat;
+  opacity: 0.14;
+  mix-blend-mode: screen;
+  filter: grayscale(1) contrast(2) invert(1);
+  pointer-events: none;
+}
+.maker-app .home-tile.is-primary .home-tile-icon {
+  background: #ffffff1c;
+  color: #fff;
+  border: 1px solid #ffffff25;
+}
+.maker-app .home-tile.is-primary .home-tile-text b {
+  font-size: 14px;
+}
+.maker-app .home-tile.is-primary .home-tile-text small {
+  color: #f8f1e1db;
+}
+.maker-app .home-tile.is-primary .home-tile-arrow {
+  border-color: #ffffff40;
+  background: #ffffff0d;
+}
+.home-signoff {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #7a8475;
+  font-size: 9px;
+  letter-spacing: 0.2px;
+  margin: 16px 0 0;
+}
+.home-signoff span {
+  height: 1px;
+  width: 23px;
+  background: #d9a75a66;
+}
+.maker-app .maker-navigation {
+  position: fixed;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(66px + env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  border: 1px solid #e7dcc5;
+  border-bottom: 0;
+  border-radius: 21px 21px 0 0;
+  background: #fcf8f0f2;
+  box-shadow: 0 -6px 24px #043a3909;
+  backdrop-filter: blur(16px);
+}
+.maker-app .maker-navigation button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 0;
+  height: 52px;
+  padding: 6px 1px;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: #53706c;
+  font-size: 9px;
+  font-weight: 700;
+  box-shadow: none;
+  line-height: 1.2;
+}
+.maker-app .maker-navigation button svg {
+  width: 19px;
+  height: 19px;
+}
+.maker-app .maker-navigation button[aria-current='page'] {
+  color: #fff;
+  background: #085c5a;
+  box-shadow: 0 4px 12px #085c5a20;
+}
+.maker-app .maker-account-logout {
+  margin-top: 10px;
+}
+.maker-app[data-maker-mood='senja'] {
+  --maker-sky: linear-gradient(115deg, #714f43, #426d62 48%, #0b606b);
+}
+.maker-app[data-maker-mood='senja'] .maker-sky {
+  background: radial-gradient(ellipse at 85% 0%, #f3d39250, transparent 55%);
+}
+.maker-app[data-maker-mood='malam'] {
+  --maker-sky: linear-gradient(115deg, #032726, #043a39 55%, #073a50);
+}
+.maker-app[data-maker-mood='malam'] .maker-gold-particles i {
+  box-shadow: 0 0 7px #d9a75a66;
+}
+@keyframes maker-install-sheen {
+  0%,
+  65% {
+    transform: translateX(-70%);
+  }
+  95%,
+  100% {
+    transform: translateX(70%);
+  }
+}
+@keyframes maker-particle {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-7px);
+    opacity: 0.8;
+  }
+}
+@media (min-width: 1000px) {
+  .maker-app.maker-session {
+    padding-left: var(--maker-sidebar);
+  }
+  .maker-app.maker-rail {
+    --maker-sidebar: 74px;
+  }
+  .maker-app > .maker-app-header {
+    height: 56px;
+    min-height: 56px;
+    padding: 0 28px;
+    gap: 20px;
+  }
+  .maker-app.maker-session .maker-mobile-brand {
+    display: none;
+  }
+  .maker-app.maker-session .maker-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 11px;
+    min-width: 0;
+  }
+  .maker-breadcrumb > span:first-child {
+    color: #71817a;
+    white-space: nowrap;
+  }
+  .maker-breadcrumb > span:nth-child(2) {
+    color: #c3c8b9;
+  }
+  .maker-breadcrumb strong {
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .maker-utility {
+    gap: 18px;
+    margin-left: auto;
+  }
+  .maker-app.maker-session .maker-moods {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border: 1px solid #e7dcc5;
+    padding: 3px;
+    border-radius: 99px;
+    background: #f2ecde;
+  }
+  .maker-app .maker-moods button {
+    min-height: 0;
+    margin: 0;
+    padding: 5px 10px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #6d7a70;
+    font-size: 10px;
+    line-height: 1.2;
+    border-radius: 99px;
+  }
+  .maker-app .maker-moods button[aria-pressed='true'] {
+    background: #fcf8f0;
+    color: #085c5a;
+    box-shadow: 0 1px 3px #043a3910;
+  }
+  .maker-app.maker-session .maker-clock {
+    display: block;
+    font:
+      500 10px/1.4 'JetBrains Mono',
+      monospace;
+    color: #4e6a68;
+    white-space: nowrap;
+  }
+  .maker-app .maker-website {
+    height: 34px;
+    padding: 0 5px 0 13px;
+    gap: 7px;
+    border-color: #085c5a1a;
+    background: linear-gradient(110deg, #e8f1e9, #fcf8f0);
+    font-size: 10px;
+  }
+  .maker-web-desktop {
+    display: inline;
+  }
+  .maker-web-mobile {
+    display: none;
+  }
+  .maker-web-desktop b {
+    font-weight: 500;
+    color: #5b8275;
+  }
+  .maker-web-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #085c5a20;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    background: #fcf8f0;
+  }
+  .maker-app.maker-session .maker-header-install #install-ubu {
+    display: none;
+  }
+  .maker-app main {
+    max-width: 1280px;
+    padding: 28px 32px 40px;
+  }
+  .maker-app .maker-hero {
+    height: 156px;
+    min-height: 156px;
+    padding: 23px 27px 36px;
+    border-radius: 23px;
+  }
+  .maker-hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.6px;
+    margin-bottom: 10px;
+  }
+  .maker-mood-chip {
+    font-size: 9px;
+    padding: 4px 9px;
+  }
+  .maker-app .maker-greeting h2 {
+    font-size: 31px;
+    letter-spacing: -1.2px;
+  }
+  .maker-app .maker-greeting .greeting-wave {
+    font-size: 27px;
+  }
+  .maker-app .maker-greeting .greeting-role {
+    font-size: 10px;
+    padding: 4px 10px;
+    max-width: 180px;
+  }
+  .maker-app .maker-dashboard .maker-greeting-note {
+    font-size: 12px;
+    max-width: 75%;
+    margin-top: 8px;
+  }
+  .maker-app .maker-hero #logout {
+    min-height: 30px;
+    padding: 5px 12px;
+    font-size: 10px;
+    margin-top: 2px;
+  }
+  .maker-mandala {
+    right: 66px;
+    top: -95px;
+    width: 330px;
+    height: 330px;
+    opacity: 0.2;
+  }
+  .maker-hills {
+    height: 108px;
+  }
+  .maker-villa {
+    height: 119px;
+    right: 0;
+    width: 100%;
+  }
+  .maker-app .maker-dashboard > #content {
+    padding: 24px;
+  }
+  .maker-app.maker-home-view .maker-dashboard > #content {
+    margin-top: -18px;
+    padding: 24px 23px 20px;
+    border-radius: 22px;
+  }
+  .maker-app .home-intro {
+    margin-bottom: 18px;
+  }
+  .maker-app .home-intro h3 {
+    font-size: 21px;
+    margin-bottom: 5px;
+  }
+  .maker-app .home-intro p {
+    font-size: 11px;
+  }
+  .maker-app .home-tiles {
+    grid-template-columns: 1.08fr 1fr 1fr;
+    grid-auto-rows: minmax(118px, auto);
+    gap: 12px;
+  }
+  .maker-app .home-tile {
+    min-height: 118px;
+    padding: 17px;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .maker-app .home-tile-icon {
+    height: 36px;
+    width: 36px;
+  }
+  .maker-app .home-tile-text {
+    width: calc(100% - 50px);
+    flex: 1;
+    align-self: center;
+  }
+  .maker-app .home-tile-text b {
+    font-size: 13px;
+  }
+  .maker-app .home-tile-text small {
+    font-size: 10px;
+    max-width: 170px;
+  }
+  .maker-app .home-tile-arrow {
+    position: absolute;
+    right: 14px;
+    bottom: 13px;
+    height: 22px;
+    width: 22px;
+  }
+  .maker-app .home-tile.is-primary {
+    grid-column: auto;
+    grid-row: span 2;
+    min-height: 248px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 25px 23px;
+  }
+  .maker-app .home-tile.is-primary .home-tile-icon {
+    height: 46px;
+    width: 46px;
+    border-radius: 14px;
+  }
+  .maker-app .home-tile.is-primary .home-tile-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .maker-app .home-tile.is-primary .home-tile-text {
+    width: 100%;
+    flex: 0;
+    align-self: initial;
+    gap: 8px;
+  }
+  .maker-app .home-tile.is-primary .home-tile-text b {
+    font-size: 22px;
+    letter-spacing: -0.6px;
+    max-width: 180px;
+  }
+  .maker-app .home-tile.is-primary .home-tile-text small {
+    font-size: 11px;
+    max-width: 170px;
+    line-height: 1.6;
+  }
+  .maker-app .home-tile.is-primary .home-tile-arrow {
+    right: 21px;
+    bottom: 20px;
+    width: 30px;
+    height: 30px;
+  }
+  .maker-app .home-tile.is-primary::after {
+    height: 230px;
+    width: 230px;
+    right: -65px;
+    top: -55px;
+    opacity: 0.16;
+  }
+  .maker-app .home-signoff {
+    font-size: 10px;
+    margin-top: 20px;
+  }
+  .maker-app .maker-navigation {
+    display: none;
+  }
+  .maker-app.maker-session .maker-sidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--maker-sidebar);
+    background: #043a39;
+    color: #f8f1e1;
+    z-index: 110;
+    overflow: hidden;
+    border-right: 1px solid #085c5a;
+  }
+  .maker-sidebar-watermark {
+    position: absolute;
+    left: -103px;
+    bottom: 65px;
+    opacity: 0.04;
+    width: 320px;
+    height: 320px;
+    pointer-events: none;
+    filter: grayscale(1) contrast(2) invert(1);
+    mix-blend-mode: screen;
+  }
+  .maker-sidebar-brand {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 92px;
+    padding: 22px 17px 18px;
+    gap: 8px;
+  }
+  .maker-sidebar-brand a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #fcf8f0;
+    min-width: 0;
+  }
+  .maker-sidebar-brand img {
+    border-radius: 12px;
+    background: #fcf8f0;
+    width: 40px;
+    height: 40px;
+    flex: none;
+  }
+  .maker-sidebar-brand a > span {
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    letter-spacing: -0.4px;
+  }
+  .maker-sidebar-brand small {
+    display: block;
+    margin-top: 4px;
+    font-size: 9px;
+    font-weight: 400;
+    color: #a1c1b7;
+    letter-spacing: 0;
+  }
+  .maker-app .maker-sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid #ffffff22;
+    border-radius: 7px;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    background: #ffffff06;
+    color: #b5cdc1;
+    box-shadow: none;
+  }
+  .maker-sidebar-toggle svg {
+    width: 14px;
+    height: 14px;
+    transform: rotate(180deg);
+  }
+  .maker-sidebar-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    padding: 0 12px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #267269 transparent;
+  }
+  .maker-nav-caption {
+    margin: 7px 11px 11px;
+    font:
+      500 8px/1.4 'JetBrains Mono',
+      monospace;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #8fb0a5;
+    white-space: nowrap;
+  }
+  .maker-side-main,
+  .maker-side-quick {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+  .maker-app .maker-sidebar nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 41px;
+    width: 100%;
+    padding: 10px 12px;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #c2d5ca;
+    box-shadow: none;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+  .maker-app .maker-sidebar nav button svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .maker-app .maker-sidebar nav button:hover {
+    background: #ffffff0c;
+    color: #fcf8f0;
+  }
+  .maker-app .maker-sidebar nav button[aria-current='page'] {
+    background: #fcf8f0;
+    color: #085c5a;
+    font-weight: 800;
+    box-shadow: 0 3px 8px #03272624;
+  }
+  .maker-app .maker-sidebar .maker-side-quick button {
+    min-height: 33px;
+    padding-block: 7px;
+    font-size: 10px;
+  }
+  .maker-nav-caption + .maker-side-quick {
+    margin-bottom: 0;
+  }
+  .maker-sidebar-bottom {
+    padding: 14px 15px 17px;
+    position: relative;
+    border-top: 1px solid #ffffff12;
+  }
+  .maker-app .maker-sidebar-install {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px;
+    margin: 0 0 15px;
+    border: 1px solid #d9a75a61;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #085c5a, #007c92);
+    box-shadow:
+      inset 0 1px 0 #ffffff17,
+      0 5px 15px #03272626;
+    color: #fcf8f0;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .maker-sidebar-install::after {
+    content: '';
+    position: absolute;
+    inset: -80% -90%;
+    background: linear-gradient(110deg, transparent 43%, #f3d39235 49%, transparent 55%);
+    animation: maker-install-sheen 4.5s ease-in-out infinite;
+  }
+  .maker-sidebar-install svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+  }
+  .maker-sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .maker-app .maker-sidebar-profile button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 0;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    background: none;
+    box-shadow: none;
+    border: 0;
+    color: #fcf8f0;
+    text-align: left;
+  }
+  .maker-sidebar-profile button:first-child {
+    flex: 1;
+  }
+  .maker-avatar {
+    height: 34px;
+    width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid #d9a75a66;
+    background: #d9a75a1a;
+    font-size: 11px;
+    font-weight: 800;
+    color: #f3d392;
+  }
+  .maker-profile-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .maker-profile-copy b {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .maker-profile-copy small {
+    font-size: 9px;
+    color: #97b8ac;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .maker-sidebar-profile [data-side-logout] {
+    width: 23px;
+    padding: 3px;
+    color: #a4c0b3;
+    flex: none;
+  }
+  .maker-sidebar-profile [data-side-logout] svg {
+    width: 17px;
+    height: 17px;
+  }
+  .maker-app.maker-rail .maker-sidebar-brand {
+    padding: 17px;
+    min-height: 101px;
+    align-items: flex-start;
+  }
+  .maker-rail .maker-sidebar-brand a > span,
+  .maker-rail .maker-sidebar nav button span,
+  .maker-rail .maker-nav-caption,
+  .maker-rail .maker-profile-copy,
+  .maker-rail [data-side-install-label],
+  .maker-rail .maker-sidebar-profile [data-side-logout] {
+    display: none;
+  }
+  .maker-rail .maker-sidebar-toggle {
+    position: absolute;
+    top: 66px;
+    left: 25px;
+  }
+  .maker-rail .maker-sidebar-toggle svg {
+    transform: none;
+  }
+  .maker-rail .maker-sidebar-scroll {
+    padding: 0 10px 10px;
+  }
+  .maker-app.maker-rail .maker-sidebar nav button {
+    justify-content: center;
+    padding: 12px;
+  }
+  .maker-rail .maker-sidebar-bottom {
+    padding: 13px 13px 17px;
+  }
+  .maker-app.maker-rail .maker-sidebar-install {
+    padding: 10px;
+    margin-bottom: 13px;
+  }
+  .maker-rail .maker-sidebar-profile button:first-child {
+    justify-content: center;
+  }
+  .maker-rail .maker-side-main {
+    margin-bottom: 21px;
+  }
+}
+@media (min-width: 720px) and (max-width: 999px) {
+  .maker-app main {
+    max-width: 760px;
+    padding-inline: 24px;
+  }
+  .maker-app .home-tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+  .maker-app .home-tile.is-primary {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 359px) {
+  .maker-app > .maker-app-header {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .maker-app .maker-mobile-brand {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .maker-app .maker-mobile-brand img {
+    height: 28px;
+    width: 28px;
+  }
+  .maker-header-actions {
+    gap: 4px;
+  }
+  .maker-app .maker-website,
+  .maker-app #install-ubu {
+    padding-inline: 8px;
+    gap: 4px;
+    font-size: 10px;
+  }
+  .maker-website .maker-live-dot {
+    display: none;
+  }
+  .maker-app .maker-greeting h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 719px) {
+  .maker-app .home-tiles:has(> .home-tile:nth-child(6)) .home-tile {
+    min-height: 60px;
+    padding-block: 10px;
+  }
+  .maker-app .home-tiles:has(> .home-tile:nth-child(6)) .home-tile.is-primary {
+    min-height: 76px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maker-app *,
+  .maker-app *::before,
+  .maker-app *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+  .maker-landscape > [data-parallax] {
+    will-change: auto;
+  }
+  .maker-website:hover .maker-globe {
+    transform: none;
+  }
+}
+@media print {
+  .maker-app .maker-sidebar,
+  .maker-app .maker-app-header {
+    display: none !important;
+  }
+  .maker-app.maker-session {
+    padding-left: 0;
+  }
+  .maker-app main {
+    padding: 0;
+  }
+  .maker-app .maker-landscape {
+    display: none;
+  }
+}

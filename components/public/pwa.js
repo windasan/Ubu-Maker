@@ -72,15 +72,29 @@
       };
       help.append(document.createElement('br'), copy);
     }
+    if (b.hasAttribute('data-compact-install')) {
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'secondary';
+      close.textContent = 'Tutup petunjuk';
+      close.onclick = () => {
+        help.hidden = true;
+      };
+      help.append(document.createElement('br'), close);
+    }
   }
   function bind() {
     const b = button(),
       done = standalone() || appInstalled;
-    b.textContent = done
+    const label = done
       ? 'Ubu Makers sudah terpasang'
       : ios
         ? 'Pasang di iPhone / iPad'
         : 'Install Ubu Makers';
+    if (b.hasAttribute('data-compact-install')) {
+      b.setAttribute('aria-label', label);
+      b.querySelector('[data-install-label]').textContent = done ? 'Terpasang ✓' : 'Install';
+    } else b.textContent = label;
     b.disabled = done;
     b.onclick = async () => {
       if (pending && !ios && !embedded) {

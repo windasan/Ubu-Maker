@@ -41,6 +41,7 @@ import {openElevate, mountElevateReminder} from './elevate.js';
 import {openCreativeBoard} from './creative-board.js';
 import './password-toggle.js';
 import {openAttendance} from './attendance.js';
+import {unmountMakerShell} from './maker-shell.js';
 const root = document.querySelector('#maker');
 let me = null;
 const remember = member => {
@@ -138,6 +139,7 @@ function demoReports(path, data) {
   }
 }
 async function login(message = '') {
+  unmountMakerShell();
   stopRouter();
   stopMakerMedia();
   root.innerHTML = `<section class="panel login"><h2>Halo, Ubu Maker 👋</h2><p class="login-hint">Masuk dengan Employee ID dan password. Untuk pertama kali, buka undangan WhatsApp atau email dari Ubu Maker.</p><form id="login">${input('employee', 'Employee ID', 'text', 'placeholder="U00001" autocomplete="username" autocapitalize="characters"')}${input('password', 'Password', 'password', 'autocomplete="current-password"')}<div class="login-actions"><button>Masuk</button><button type="button" class="secondary" id="register" ${localStorage.getItem('uvi-first-verified') === '1' ? 'hidden' : ''}>Verifikasi pertama</button><button type="button" class="text-button" id="forgot">Lupa password?</button></div></form><div id="status" role="status">${esc(message)}</div></section>`;
@@ -1009,6 +1011,7 @@ function activityLog() {
   load();
 }
 function handleRecovery(recovery) {
+  unmountMakerShell();
   stopRouter();
   session.previewKind = '';
   remember(null);

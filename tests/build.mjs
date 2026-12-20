@@ -163,6 +163,9 @@ try {
     ['/catalog.js', 'components/public/catalog.js'],
     ['/maker.js', 'components/maker/maker.js'],
     ['/maker.css', 'components/styles/maker.css'],
+    ['/maker-shell.css', 'components/styles/maker-shell.css'],
+    ['/fonts/plus-jakarta-sans-latin.woff2', 'public/fonts/plus-jakarta-sans-latin.woff2'],
+    ['/fonts/jetbrains-mono-latin.woff2', 'public/fonts/jetbrains-mono-latin.woff2'],
     ['/style.css', 'components/styles/style.css'],
     ['/sw.js', 'public/sw.js'],
     ...fs
