@@ -204,7 +204,7 @@ export async function onboarding(req: Request, path: string, b: any, h: any) {
         .trim()
         .toUpperCase(),
       token = String(b.token || '');
-    if (!/^U01[0-9]{3}$/.test(employee) || !/^([a-f0-9]{64})$/.test(token))
+    if (!/^[A-Z0-9_-]{2,50}$/.test(employee) || !/^([a-f0-9]{64})$/.test(token))
       fail('Undangan tidak valid atau sudah tidak berlaku.', 401);
     const pw = h.validPass(b.password),
       tokenHash = await h.hash(token),

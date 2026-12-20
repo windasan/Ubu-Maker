@@ -26,6 +26,19 @@ function clean(v: any, max: number) {
     .trim()
     .slice(0, max);
 }
+function invitationOrigin() {
+  const origin = (env as any).UBU_MAKER_ORIGIN || 'https://ubu.team.cryed.cloud';
+  if (!['https://ubu.team', 'https://ubu.team.cryed.cloud'].includes(origin))
+    fail('Alamat aplikasi belum dikonfigurasi oleh pengelola.', 503);
+  return origin;
+}
+function whatsappNumber(value: string) {
+  const phone = clean(value, 30)
+    .replace(/[\s()+-]/g, '')
+    .replace(/^0/, '62');
+  if (!/^[1-9]\d{7,14}$/.test(phone)) fail('Periksa nomor WhatsApp di Data HR.', 409);
+  return phone;
+}
 async function register(
   db: any,
   input: any,
@@ -147,6 +160,8 @@ async function invite(db: any, r: any, h: any, wa = false) {
     fail('Akun tidak memerlukan verifikasi awal.', 409);
   if (!wa && !hrEmailStatus(env).configured)
     fail('Email verifikasi belum diaktifkan oleh pengelola. Undangan belum dikirim.', 503);
+  const origin = wa ? invitationOrigin() : '',
+    phone = wa ? whatsappNumber(r.phone) : '';
   const token = h.random(),
     expires = now() + 86400,
     password = wa ? '' : recoveryPassword();
@@ -188,14 +203,16 @@ async function invite(db: any, r: any, h: any, wa = false) {
     ? {
         draft:
           'https://wa.me/' +
-          r.phone +
+          phone +
           '?text=' +
           encodeURIComponent(
             'Halo ' +
               r.name +
               ', silakan aktifkan akun pribadi Ubu Maker dalam 24 jam. ID ' +
               r.employee +
-              '. https://ubu.team/ubu-maker#activate=' +
+              '. ' +
+              origin +
+              '/ubu-maker#activate=' +
               token +
               '. Buat password pribadi Anda sendiri di tautan tersebut.',
           ),
@@ -266,11 +283,20 @@ export async function hrWork(req: Request, path: string, b: any, h: any) {
     if (!villaSender) fail('Akses undangan villa terbatas.', 403);
     const r = await db
       .prepare(
-        "SELECT r.*,o.expires,o.confirmed,o.password_changed,o.invite_token FROM hr_roster r JOIN employee_onboarding o ON o.member=r.member JOIN members m ON m.id=r.member WHERE r.id=? AND r.category LIKE 'Villa %' AND r.active=1 AND m.status='active'",
+        "SELECT r.*,o.expires,o.confirmed,o.password_changed,o.invite_token,o.employee onboarding_employee,m.status member_status FROM hr_roster r LEFT JOIN employee_onboarding o ON o.member=r.member LEFT JOIN members m ON m.id=r.member WHERE r.id=? AND r.category LIKE 'Villa %' AND r.active=1",
       )
       .bind(clean(b.id, 50))
       .first();
-    if (!r || r.confirmed || r.password_changed || !r.phone)
+    if (r && !r.member)
+      fail('Siapkan akun pegawai terlebih dahulu sebelum membuat undangan WhatsApp.', 409);
+    if (
+      !r ||
+      !r.onboarding_employee ||
+      r.member_status !== 'active' ||
+      r.confirmed ||
+      r.password_changed ||
+      !r.phone
+    )
       fail('Periksa status akun dan nomor WhatsApp.', 409);
     if (path === 'hr-work/villa-confirm') {
       const sent = now();
@@ -284,14 +310,15 @@ export async function hrWork(req: Request, path: string, b: any, h: any) {
       return json({ok: true});
     }
     if (r.expires > now() && !b.replace) fail('Undangan sebelumnya masih berlaku.', 409);
+    const origin = invitationOrigin(),
+      phone = whatsappNumber(r.phone);
     const token = h.random(),
-      password = recoveryPassword(),
       version = await h.hash(token);
     const saved = await db
       .prepare(
         'UPDATE employee_onboarding SET expires=?,sent=0,invite_hash=?,invite_token=? WHERE member=? AND expires=? AND invite_token IS ? AND confirmed=0 AND password_changed=0',
       )
-      .bind(-now(), await h.password(password), version, r.member, r.expires, r.invite_token)
+      .bind(-now(), 'whatsapp-activation', version, r.member, r.expires, r.invite_token)
       .run();
     if (!saved.meta.changes) fail('Draf berubah. Muat ulang daftar.', 409);
     const message =
@@ -299,15 +326,15 @@ export async function hrWork(req: Request, path: string, b: any, h: any) {
       r.name +
       ' 👋\nHR UVI mengundang Anda untuk verifikasi akun Ubu Makers.\n\nID pegawai: ' +
       r.employee +
-      '\nPassword sementara: ' +
-      password +
-      '\nTautan pribadi: https://ubu.team/ubu-maker#verify=' +
+      '\nTautan pribadi: ' +
+      origin +
+      '/ubu-maker#activate=' +
       token +
-      '\n\nUndangan berlaku 48 jam sejak pengiriman dikonfirmasi HR. Silakan buka tautan, masuk dengan data di atas, ganti password, lalu lengkapi verifikasi. Mohon simpan pesan ini untuk Anda sendiri. Terima kasih!';
+      '\n\nUndangan berlaku 48 jam sejak pengiriman dikonfirmasi HR. Buka tautan, masukkan ID pegawai dan buat password pribadi Anda sendiri, lalu masuk untuk melengkapi verifikasi. Mohon simpan pesan ini untuk Anda sendiri. Terima kasih!';
     return json({
       message,
       version,
-      url: 'https://wa.me/' + r.phone.replace(/^\+/, '') + '?text=' + encodeURIComponent(message),
+      url: 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message),
     });
   }
   if (path === 'hr-work/state' && !post) {

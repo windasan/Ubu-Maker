@@ -39,7 +39,8 @@ export async function openHrWork() {
   const section = (key, label, count, html, opened) =>
     `<details class="hr-fold" data-hr-section="${key}" ${opened.has(key) ? 'open' : ''}><summary><span>${label}</span>${count == null ? '' : `<small class="hr-count">${count}</small>`}</summary><div class="hr-fold-body">${html}</div></details>`;
   const current = () => Math.floor(Date.now() / 1000);
-  const canInvite = r => r.active && !r.confirmed && !r.password_changed && r.phone && r.employee;
+  const canInvite = r =>
+    r.active && r.member && !r.confirmed && !r.password_changed && r.phone && r.employee;
   function statusOf(r) {
     if (!r.active) return ['Nonaktif', 'muted'];
     if (r.confirmed) return ['Terverifikasi', 'good'];
@@ -318,11 +319,11 @@ export async function openHrWork() {
         ? '<button type="button" class="secondary" data-goto-villa>Buka undangan tuan rumah</button>'
         : '';
     const create =
-      key === 'staff' && r.active && !r.member
+      data.canEmployment && r.active && !r.member
         ? `<button type="button" data-id>${r.employee ? 'Siapkan akun' : 'Isi ID pegawai'}</button>`
         : '';
     const phone =
-      key === 'staff' && r.active && r.member && !r.email && !r.phone
+      r.active && r.member && !r.phone && (isVilla || !r.email)
         ? '<button type="button" class="secondary" data-phone>Isi WhatsApp</button>'
         : '';
     const invite =
@@ -339,7 +340,13 @@ export async function openHrWork() {
       key === 'staff' && data.canEmployment
         ? '<button type="button" class="secondary" data-employment>Ubah status pegawai</button>'
         : '';
-    dialog.innerHTML = `<h3>${esc(r.name)}</h3><p class="note">${[r.employee, staffGroup(r.category), r.unit].filter(Boolean).map(esc).join(' · ')}</p><p><span class="hr-state is-${tone}">${label}</span></p><div class="row">${inviteVilla}${confirmVilla}${villaLink}${create}${phone}${invite}${employment}<button type="button" class="secondary" data-close>Tutup</button></div><p role="status" data-dialog-status></p>`;
+    const setupHint =
+      key === 'villa' && !r.member
+        ? data.canEmployment
+          ? 'Siapkan akun pegawai terlebih dahulu. Setelah akun siap, undangan WhatsApp dapat dibuat.'
+          : 'Minta HR menyiapkan akun pegawai terlebih dahulu agar undangan WhatsApp dapat dibuat.'
+        : '';
+    dialog.innerHTML = `<h3>${esc(r.name)}</h3><p class="note">${[r.employee, staffGroup(r.category), r.unit].filter(Boolean).map(esc).join(' · ')}</p><p><span class="hr-state is-${tone}">${label}</span></p><div class="row">${inviteVilla}${confirmVilla}${villaLink}${create}${phone}${invite}${employment}<button type="button" class="secondary" data-close>Tutup</button></div><p role="status" data-dialog-status>${setupHint}</p>`;
     document.body.append(dialog);
     dialog.onclose = () => dialog.remove();
     const close = () => dialog.close(),
@@ -408,13 +415,20 @@ export async function openHrWork() {
       !confirm('Ganti undangan ' + r.name + '? Undangan sebelumnya akan berhenti berlaku.')
     )
       return;
-    const tab = window.open('', '_blank');
-    if (tab) tab.opener = null;
+    let tab = null;
+    try {
+      tab = window.open('', '_blank');
+      if (tab) tab.opener = null;
+    } catch {
+      // The prepared draft still provides a normal link when popups are blocked.
+    }
     b.disabled = true;
     try {
       const z = await api('hr-work/villa-draft', {id: r.id, replace});
-      if (tab) tab.location.replace(z.url);
-      if (!alive()) return;
+      if (!alive()) {
+        tab?.close();
+        return;
+      }
       dialog.close();
       r.expires = -current();
       r.version = z.version;
@@ -443,6 +457,11 @@ export async function openHrWork() {
       n.querySelector('[data-sent]').onclick = e =>
         send('villa-confirm', {id: r.id, version: z.version}, e.currentTarget);
       n.scrollIntoView({block: 'nearest'});
+      try {
+        if (tab && !tab.closed) tab.location.replace(z.url);
+      } catch {
+        tab?.close();
+      }
     } catch (e) {
       tab?.close();
       actionError(e, dialog);
@@ -477,6 +496,14 @@ export async function openHrWork() {
               : 'Perubahan tersimpan.';
       tell(ok, {focus: true});
       await refresh(ok);
+      if (path === 'complete-id' && alive()) {
+        const person = data.roster.find(r => r.id === payload.id);
+        if (person?.member)
+          showPerson(
+            person,
+            person.category.startsWith('Villa ') && data.villaSender ? 'villa' : 'staff',
+          );
+      }
     } catch (e) {
       actionError(e, dialog);
     } finally {
