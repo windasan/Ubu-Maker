@@ -31,7 +31,21 @@ Nama database/bucket dapat dilihat di dashboard D1/R2. Skrip menolak binding dev
 
 Atur secret **runtime** pada Worker tujuan, terpisah dari variabel build. Untuk presensi: `UBU_ATTENDANCE_APPS_SCRIPT_URL` dan `UBU_ATTENDANCE_SECRET`, memakai deployment `cyborged30s@gmail.com`. Secret lokal tidak otomatis disalin. Secret otomasi email tetap terpisah. `--keep-vars` mempertahankan variabel runtime yang telah dikonfigurasi melalui dashboard.
 
+Email verifikasi HR kini memakai `UBU_HR_EMAIL_APPS_SCRIPT_URL` dan `UBU_HR_EMAIL_SECRET`, juga milik `cyborged30s@gmail.com` sesuai permintaan pengguna; lihat [HR-EMAIL](HR-EMAIL.md). `UBU_MAKER_ORIGIN` disetel ke domain custom oleh skrip deployment. Konfigurasi recovery `UBU_APPS_SCRIPT_URL` / `UBU_AUTOMATION_SECRET` tidak diubah.
+
 Database tujuan harus memiliki schema/migrasi aplikasi yang sesuai. Penyiapan database remote dan migrasi data dilakukan terpisah setelah target ditinjau; jangan menjalankan seed akun contoh ke data staf produksi.
+
+## Membuat super admin pertama
+
+Jalankan dari terminal di folder checkout ini:
+
+```sh
+pnpm admin:bootstrap
+```
+
+Wrangler harus login sebagai `cyborged30s@gmail.com` (`pnpm exec wrangler login` bila diperlukan). Skrip menampilkan database/domain tujuan, meminta nama, Employee ID, email terdaftar, konfirmasi `BUAT`, lalu password baru dua kali. Password diketik tersembunyi, minimal 12 karakter dengan huruf besar, kecil, dan angka. Jangan berikan password lewat argumen perintah, SQL, file, atau chat.
+
+Skrip membuat satu akun `super_admin` aktif, grant administrasi eksplisit, dan audit dalam satu batch D1. Password disimpan dalam format PBKDF2 aplikasi. Proses berhenti jika sudah ada super admin, termasuk yang nonaktif, atau jika identitas sudah dipakai; tidak menaikkan akun staf yang sudah ada. Tidak ada endpoint bootstrap publik, default password admin, atau pengiriman email baru. Login memakai Employee ID dan password yang baru diketik; tidak perlu deploy ulang setelah akun dibuat.
 
 ## Error startup 10021
 

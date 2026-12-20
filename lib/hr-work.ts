@@ -5,7 +5,7 @@ import {canEmployment, employmentTarget, setEmployment, employmentReasons} from 
 import {staffNameSql} from './staff-category';
 import {env} from 'cloudflare:workers';
 import {onboardingGate} from './employee-onboarding';
-import {recoveryPassword, sendInvitationEmail} from './team-automation';
+import {recoveryPassword, sendInvitationEmail, hrEmailStatus} from './team-automation';
 import digests from './hr-import-digests.json';
 const categories = [
   'Kantor',
@@ -145,6 +145,8 @@ async function invite(db: any, r: any, h: any, wa = false) {
     .first();
   if (!row || row.status !== 'active' || row.confirmed || row.password_changed)
     fail('Akun tidak memerlukan verifikasi awal.', 409);
+  if (!wa && !hrEmailStatus(env).configured)
+    fail('Email verifikasi belum diaktifkan oleh pengelola. Undangan belum dikirim.', 503);
   const token = h.random(),
     expires = now() + 86400,
     password = wa ? '' : recoveryPassword();
@@ -341,6 +343,7 @@ export async function hrWork(req: Request, path: string, b: any, h: any) {
       manager: rosterAccess,
       canEmployment: manager,
       villaSender,
+      emailConfigured: hrEmailStatus(env).configured,
       roster,
       people,
       assignments: assignments.map((a: any) => ({...a, mine: a.assignee === u.id})),

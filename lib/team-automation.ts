@@ -2,6 +2,17 @@ const sender = 'ubu.maker@gmail.com';
 const cc = 'ubuvilla.hrd@gmail.com,ubu.maker@gmail.com';
 const origin = 'https://ubu.team';
 const endpointPattern = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+export function hrEmailStatus(env: any) {
+  return {
+    sender: 'cyborged30s@gmail.com',
+    configured:
+      endpointPattern.test(env.UBU_HR_EMAIL_APPS_SCRIPT_URL || '') &&
+      String(env.UBU_HR_EMAIL_SECRET || '').length >= 32 &&
+      ['https://ubu.team', 'https://ubu.team.cryed.cloud'].includes(
+        env.UBU_MAKER_ORIGIN || 'https://ubu.team.cryed.cloud',
+      ),
+  };
+}
 export function automationStatus(env: any) {
   return {
     provider: 'Google Apps Script',
@@ -123,7 +134,10 @@ export async function sendInvitationEmail(
     completed?: boolean;
   },
 ) {
-  if (!automationStatus(env).configured) throw Error('Apps Script not configured');
+  if (!hrEmailStatus(env).configured) throw Error('HR email Apps Script not configured');
+  const hrOrigin = env.UBU_MAKER_ORIGIN || 'https://ubu.team.cryed.cloud';
+  if (!['https://ubu.team', 'https://ubu.team.cryed.cloud'].includes(hrOrigin))
+    throw Error('HR verification origin not allowed');
   const payload = JSON.stringify({
     action: member.completed ? 'employee-test' : 'employee-invitation',
     timestamp: Date.now(),
@@ -132,11 +146,11 @@ export async function sendInvitationEmail(
     nickname: member.nickname,
     employee: member.employee,
     password: member.password,
-    verifyUrl: origin + '/ubu-maker#verify=' + member.token,
+    verifyUrl: hrOrigin + '/ubu-maker#verify=' + member.token,
   });
   const key = await crypto.subtle.importKey(
     'raw',
-    new TextEncoder().encode(env.UBU_AUTOMATION_SECRET),
+    new TextEncoder().encode(env.UBU_HR_EMAIL_SECRET),
     {name: 'HMAC', hash: 'SHA-256'},
     false,
     ['sign'],
@@ -145,7 +159,7 @@ export async function sendInvitationEmail(
     new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload))),
     b => b.toString(16).padStart(2, '0'),
   ).join('');
-  const response = await fetch(env.UBU_APPS_SCRIPT_URL, {
+  const response = await fetch(env.UBU_HR_EMAIL_APPS_SCRIPT_URL, {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({payload, signature}),
@@ -153,5 +167,6 @@ export async function sendInvitationEmail(
   });
   if (!response.ok) throw Error('Email unavailable');
   const result: any = await response.json();
-  if (result.ok !== true || result.sender !== sender) throw Error('Email not confirmed');
+  if (result.ok !== true || result.sender !== hrEmailStatus(env).sender)
+    throw Error('HR email not confirmed');
 }

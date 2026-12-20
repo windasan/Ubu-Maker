@@ -3,7 +3,7 @@ import {capabilityDefaults} from './capabilities';
 import {staffNameSql} from './staff-category';
 import {staffCategorySql} from './staff-category';
 import {env} from 'cloudflare:workers';
-import {automationStatus, recoveryPassword, sendInvitationEmail} from './team-automation';
+import {hrEmailStatus, recoveryPassword, sendInvitationEmail} from './team-automation';
 const E = () => env as any,
   db = () => E().DB,
   now = () => Math.floor(Date.now() / 1000);
@@ -472,7 +472,7 @@ export async function onboarding(req: Request, path: string, b: any, h: any) {
         .all()
     ).results;
     return json({
-      configured: automationStatus(E()).configured,
+      configured: hrEmailStatus(E()).configured,
       pilotOnly: false,
       rows: rows
         .filter((r: any) => r.category !== 'Arsip duplikat')
@@ -495,8 +495,11 @@ export async function onboarding(req: Request, path: string, b: any, h: any) {
   if (path === 'onboarding/invite' && req.method === 'POST') {
     if (u.role !== 'super_admin') fail('Khusus super admin.', 403);
     await h.limited(req, 'invite', 30, 3600);
-    if (!automationStatus(E()).configured)
-      fail('Apps Script ubu.maker@gmail.com belum terhubung. Tidak ada email yang dikirim.', 503);
+    if (!hrEmailStatus(E()).configured)
+      fail(
+        'Email verifikasi cyborged30s@gmail.com belum terhubung. Tidak ada email yang dikirim.',
+        503,
+      );
     const s = await db()
       .prepare(
         'SELECT o.*,m.status FROM employee_onboarding o JOIN members m ON m.id=o.member WHERE o.employee=?',

@@ -55,12 +55,14 @@ const mf = new Miniflare({
   outboundService: async request => {
     assert.equal(request.url, 'https://script.google.com/macros/s/test/exec');
     mail = JSON.parse((await request.json()).payload);
-    return new Response(JSON.stringify({ok: true, sender: 'ubu.maker@gmail.com'}));
+    return new Response(JSON.stringify({ok: true, sender: 'cyborged30s@gmail.com'}));
   },
   bindings: {
     UVI_IMPORT_KEY: 'test-import-key',
     UBU_APPS_SCRIPT_URL: 'https://script.google.com/macros/s/test/exec',
     UBU_AUTOMATION_SECRET: 'test-only-automation-secret-1234567890',
+    UBU_HR_EMAIL_APPS_SCRIPT_URL: 'https://script.google.com/macros/s/test/exec',
+    UBU_HR_EMAIL_SECRET: 'test-only-hr-email-secret-1234567890',
   },
 });
 try {

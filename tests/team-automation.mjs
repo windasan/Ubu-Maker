@@ -14,6 +14,7 @@ await build({
 });
 const {
   automationStatus,
+  hrEmailStatus,
   recoveryPassword,
   sendRecoveryEmail,
   sendRegistrationEmail,
@@ -32,7 +33,16 @@ assert.equal(
 const config = {
   UBU_APPS_SCRIPT_URL: 'https://script.google.com/macros/s/test/exec',
   UBU_AUTOMATION_SECRET: 'test-only-secret-12345678901234567890',
+  UBU_HR_EMAIL_APPS_SCRIPT_URL: 'https://script.google.com/macros/s/hr-test/exec',
+  UBU_HR_EMAIL_SECRET: 'separate-hr-only-secret-12345678901234567890',
 };
+assert.equal(
+  hrEmailStatus({
+    UBU_APPS_SCRIPT_URL: config.UBU_APPS_SCRIPT_URL,
+    UBU_AUTOMATION_SECRET: config.UBU_AUTOMATION_SECRET,
+  }).configured,
+  false,
+);
 let sent = [],
   cache = new Map(),
   locked = false,
@@ -66,13 +76,22 @@ const context = {
 };
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('public/automation/ubu-team.gs', 'utf8'), context);
+const hrContext = {
+  ...context,
+  Session: {getEffectiveUser: () => ({getEmail: () => 'cyborged30s@gmail.com'})},
+  PropertiesService: {getScriptProperties: () => ({getProperty: () => config.UBU_HR_EMAIL_SECRET})},
+};
+vm.createContext(hrContext);
+vm.runInContext(fs.readFileSync('public/automation/ubu-hr-email.gs', 'utf8'), hrContext);
 let envelope;
 const originalFetch = globalThis.fetch;
 try {
   globalThis.fetch = async (url, options) => {
-    assert.equal(url, config.UBU_APPS_SCRIPT_URL);
+    assert([config.UBU_APPS_SCRIPT_URL, config.UBU_HR_EMAIL_APPS_SCRIPT_URL].includes(url));
     envelope = JSON.parse(options.body);
-    const result = context.doPost({postData: {contents: options.body}});
+    const result = (url === config.UBU_HR_EMAIL_APPS_SCRIPT_URL ? hrContext : context).doPost({
+      postData: {contents: options.body},
+    });
     return new Response(JSON.stringify(result));
   };
   await sendRecoveryEmail(
@@ -146,6 +165,45 @@ try {
   assert(sent[2].body.includes('#verify=' + 'b'.repeat(64)));
   assert(sent[2].body.includes('24 jam'));
   assert(sent[2].body.includes('Villa777'));
+  assert(sent[2].body.includes('https://ubu.team.cryed.cloud/ubu-maker#verify='));
+  assert.equal(sent[2].replyTo, 'cyborged30s@gmail.com');
+  assert.equal(
+    hrContext.doPost({postData: {contents: JSON.stringify(envelope)}}).ok,
+    true,
+    'HR retry acknowledges an already sent nonce without duplicate mail',
+  );
+  assert.equal(sent.length, 3);
+  const hrPayload = JSON.parse(envelope.payload);
+  const signedHr = data => {
+    const payload = JSON.stringify(data);
+    return {
+      postData: {
+        contents: JSON.stringify({
+          payload,
+          signature: createHmac('sha256', config.UBU_HR_EMAIL_SECRET).update(payload).digest('hex'),
+        }),
+      },
+    };
+  };
+  assert.equal(
+    hrContext.doPost(
+      signedHr({
+        ...hrPayload,
+        verifyUrl: 'https://evil.test/ubu-maker#verify=' + 'b'.repeat(64),
+        nonce: crypto.randomUUID(),
+      }),
+    ).ok,
+    false,
+  );
+  assert.equal(
+    hrContext.doPost(
+      signedHr({...hrPayload, action: 'password-recovery', nonce: crypto.randomUUID()}),
+    ).ok,
+    false,
+  );
+  hrContext.Session = {getEffectiveUser: () => ({getEmail: () => 'ubu.maker@gmail.com'})};
+  assert.equal(hrContext.doPost(signedHr({...hrPayload, nonce: crypto.randomUUID()})).ok, false);
+  assert.equal(sent.length, 3);
   globalThis.fetch = async () => new Response(JSON.stringify({ok: false}));
   await assert.rejects(() =>
     sendRecoveryEmail(config, {email: 'registered@example.test', nickname: 'Test'}, 'a'.repeat(64)),

@@ -46,7 +46,7 @@ config.main = path.resolve(path.dirname(source), config.main);
 config.assets.directory = path.resolve(path.dirname(source), config.assets.directory);
 config.d1_databases = [{binding: 'DB', database_name: databaseName, database_id: databaseId}];
 config.r2_buckets = [{binding: 'BUCKET', bucket_name: bucketName}];
-config.vars = {};
+config.vars = {UBU_MAKER_ORIGIN: 'https://' + targetDefaults.customDomain};
 config.workers_dev = true;
 config.preview_urls = false;
 if (targetDefaults.customDomain)

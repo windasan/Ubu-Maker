@@ -50,6 +50,12 @@ const context = vm.createContext({
 });
 const modules = await loadMakerModules(['core', 'directory-tools', 'hr-work'], context);
 const directory = modules['directory-tools'];
+assert.equal(
+  modules['hr-work'].isUncertainHrAction({status: 503, message: 'Email belum diaktifkan'}),
+  false,
+);
+assert.equal(modules['hr-work'].isUncertainHrAction({kind: 'network'}), true);
+assert.equal(modules['hr-work'].isUncertainHrAction({kind: 'response', status: 503}), true);
 for (const [input, expected] of [
   ['Kantor', 'Office'],
   ['Office', 'Office'],
@@ -126,6 +132,16 @@ assert(host.innerHTML.includes('Pegawai & audit platform'));
 for (const group of ['Office', 'Tuan rumah'])
   assert(host.innerHTML.includes(`data-staff="${group}"`));
 assert(host.innerHTML.includes('<option >Internship</option>'));
+await openHrWork(async () => ({
+  manager: true,
+  villaSender: true,
+  canEmployment: true,
+  emailConfigured: false,
+  roster,
+  people: [],
+  assignments: [],
+}));
+assert(host.innerHTML.includes('Email verifikasi belum diaktifkan oleh pengelola'));
 assert(!/data-hr-section="[^"]+" open/.test(host.innerHTML));
 assert(
   host.innerHTML.includes('data-ledger="staff"') && host.innerHTML.includes('data-ledger="villa"'),

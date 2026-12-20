@@ -4,6 +4,9 @@ import {esc, api, session} from './core.js';
 import {openHrDesk} from './hr-desk.js';
 import {openEmployment} from './employment.js';
 
+export const isUncertainHrAction = e =>
+  e?.kind === 'network' || (e?.kind === 'response' && (e.status === 200 || e.status >= 500));
+
 export async function openHrWork() {
   const host = document.querySelector('#content');
   const view = Symbol('hr-work');
@@ -47,10 +50,7 @@ export async function openHrWork() {
     if (!r.phone && !r.email) return ['Belum ada kontak', 'pending'];
     return ['Belum verifikasi', 'pending'];
   }
-  const waiting = e =>
-    e?.kind === 'network' ||
-    (e?.kind === 'response' && (e.status === 200 || e.status >= 500)) ||
-    [502, 503, 504].includes(e?.status);
+  const waiting = isUncertainHrAction;
   async function readState() {
     for (let i = 0; i < 2; i++) {
       try {
@@ -58,7 +58,12 @@ export async function openHrWork() {
           signal: globalThis.AbortSignal?.timeout?.(10000),
         });
       } catch (e) {
-        if (i || !waiting(e) || globalThis.navigator?.onLine === false) throw e;
+        if (
+          i ||
+          (!waiting(e) && ![502, 503, 504].includes(e?.status)) ||
+          globalThis.navigator?.onLine === false
+        )
+          throw e;
         await new Promise(resolve => setTimeout(resolve, 320));
         if (!alive()) throw e;
       }
@@ -228,7 +233,9 @@ export async function openHrWork() {
           'staff',
           'Pegawai baru & verifikasi',
           x.roster.length,
-          ledger(x.roster, 'staff'),
+          (x.emailConfigured === false
+            ? '<p class="message error">Email verifikasi belum diaktifkan oleh pengelola. Pengiriman undangan email belum tersedia.</p>'
+            : '') + ledger(x.roster, 'staff'),
           opened,
         )
       : '';
@@ -326,7 +333,7 @@ export async function openHrWork() {
       !r.password_changed &&
       !(isVilla && r.phone) &&
       (r.email || r.phone)
-        ? `<button type="button" data-invite>${r.email ? 'Kirim email verifikasi' : 'Siapkan undangan WA'}</button>`
+        ? `<button type="button" data-invite${r.email && data.emailConfigured === false ? ' disabled' : ''}>${r.email ? 'Kirim email verifikasi' : 'Siapkan undangan WA'}</button>`
         : '';
     const employment =
       key === 'staff' && data.canEmployment

@@ -28,6 +28,9 @@ export type RuntimeEnv = {
   UBU_AUTOMATION_SECRET?: string;
   UBU_ATTENDANCE_APPS_SCRIPT_URL?: string;
   UBU_ATTENDANCE_SECRET?: string;
+  UBU_HR_EMAIL_APPS_SCRIPT_URL?: string;
+  UBU_HR_EMAIL_SECRET?: string;
+  UBU_MAKER_ORIGIN?: string;
 };
 export const E = () => env as unknown as RuntimeEnv;
 export const db = () => E().DB;
